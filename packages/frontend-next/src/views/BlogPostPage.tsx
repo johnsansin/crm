@@ -7,9 +7,15 @@ import type { BlogPost } from '@/data/blogPosts'
 import { blogPosts } from '@/data/blogPosts'
 
 export function BlogPostPage({ post }: { post: BlogPost }) {
-  const related = blogPosts
-    .filter(p => p.slug !== post.slug && p.category === post.category)
-    .slice(0, 3)
+  // Prefer same-category siblings, then fall back to recent posts. 7 of the 18
+  // posts sit alone in their category, and without the fallback those pages
+  // linked to nothing, leaving them as isolated nodes with no crawl path to
+  // the rest of the blog.
+  const sameCategory = blogPosts.filter(p => p.slug !== post.slug && p.category === post.category)
+  const related = [
+    ...sameCategory,
+    ...blogPosts.filter(p => p.slug !== post.slug && !sameCategory.includes(p)),
+  ].slice(0, 3)
 
   return (
     <SiteLayout>
@@ -83,7 +89,9 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
 
           {related.length > 0 && (
             <div className="mt-12">
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">More in {post.category}</h3>
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">
+                {sameCategory.length > 0 ? `More in ${post.category}` : 'More from the blog'}
+              </h3>
               <div className="space-y-3">
                 {related.map(p => (
                   <Link
