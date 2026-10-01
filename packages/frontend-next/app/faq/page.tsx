@@ -14,16 +14,26 @@ const faqs = [
 ]
 
 export const metadata: Metadata = {
-  title: 'FAQ',
-  description: 'Frequently asked questions about BizForce CRM. Get answers about features, pricing, security, getting started, and more.',
+  title: 'CRM FAQ — Pricing, Security & Setup Answers',
+  description: 'Answers about BizForce CRM pricing, features, security and setup. Learn how to import contacts, automate workflows and get your team running in three steps.',
   keywords: ['BizForce FAQ', 'CRM questions', 'CRM help', 'CRM pricing questions', 'CRM features'],
   alternates: {
     canonical: 'https://bizforce-crm.online/faq',
   },
   openGraph: {
-    title: 'FAQ — BizForce CRM',
-    description: 'Frequently asked questions about BizForce CRM features, pricing, and security.',
+    type: 'website',
+    locale: 'en_US',
+    siteName: 'BizForce CRM',
+    title: 'CRM FAQ — Pricing, Security & Setup Answers | BizForce CRM',
+    description: 'Answers about BizForce CRM pricing, features, security and setup. Learn how to import contacts, automate workflows and get your team running in three steps.',
     url: 'https://bizforce-crm.online/faq',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BizForce CRM FAQ' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'CRM FAQ — Pricing, Security & Setup Answers | BizForce CRM',
+    description: 'Frequently asked questions about BizForce CRM features, pricing, and security.',
+    images: ['/og-image.png'],
   },
 }
 

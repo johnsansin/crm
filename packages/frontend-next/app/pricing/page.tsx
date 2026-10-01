@@ -13,17 +13,26 @@ const faqs = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Pricing',
-  description: 'Simple, transparent pricing for BizForce CRM. Start free with up to 3 users, or upgrade to Growth at $29/user/month. 14-day free trial, no credit card required.',
+  title: 'CRM Pricing — Free Plan & Growth from $29/user/month',
+  description: 'Simple, transparent CRM pricing. Start free with up to 3 users, or upgrade to Growth at $29 per user/month. 14-day free trial, no credit card required.',
   keywords: ['CRM pricing', 'CRM plans', 'free CRM', 'CRM cost', 'business CRM pricing', 'CRM per user', 'CRM subscription'],
   alternates: {
     canonical: 'https://bizforce-crm.online/pricing',
   },
   openGraph: {
-    title: 'Pricing — BizForce CRM',
-    description: 'Simple, transparent pricing for BizForce CRM. Start free, upgrade as you grow.',
+    type: 'website',
+    locale: 'en_US',
+    siteName: 'BizForce CRM',
+    title: 'CRM Pricing — Free Plan & Growth from $29/user/month | BizForce CRM',
+    description: 'Simple, transparent CRM pricing. Start free with up to 3 users, or upgrade to Growth at $29 per user/month. 14-day free trial, no credit card required.',
     url: 'https://bizforce-crm.online/pricing',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'BizForce CRM Pricing Plans' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'CRM Pricing — Free Plan & Growth from $29/user/month | BizForce CRM',
+    description: 'Simple, transparent pricing for BizForce CRM. Start free, upgrade as you grow.',
+    images: ['/og-image.png'],
   },
 }
 

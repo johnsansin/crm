@@ -14,7 +14,8 @@ export const metadata: Metadata = {
     description: 'Sign in to your BizForce CRM account.',
     url: 'https://bizforce-crm.online/login',
   },
-  robots: { index: false, follow: true },
+  // X-Robots-Tag from proxy.ts is the single source of truth; a static
+  // meta tag here would only risk contradicting it on the `follow` value.
 }
 
 export default function Page() {

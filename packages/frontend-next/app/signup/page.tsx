@@ -14,7 +14,8 @@ export const metadata: Metadata = {
     description: 'Create your free BizForce CRM account in seconds. No credit card required.',
     url: 'https://bizforce-crm.online/signup',
   },
-  robots: { index: false, follow: true },
+  // X-Robots-Tag from proxy.ts is the single source of truth; a static
+  // meta tag here would only risk contradicting it on the `follow` value.
 }
 
 export default function Page() {

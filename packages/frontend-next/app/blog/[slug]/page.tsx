@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.description,
       url,
       type: 'article',
+      locale: 'en_US',
       publishedTime: post.isoDate,
       authors: [post.author],
       siteName: 'BizForce CRM',

@@ -34,8 +34,10 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/og-image.png',
+        secureUrl: 'https://bizforce-crm.online/og-image.png',
         width: 1200,
         height: 630,
+        type: 'image/png',
         alt: 'BizForce CRM — All-in-One CRM for Growing Businesses',
       },
     ],
@@ -46,17 +48,12 @@ export const metadata: Metadata = {
     description: 'Manage contacts, track sales, automate workflows, and grow your business with BizForce CRM.',
     images: ['/og-image.png'],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  // Intentionally no `robots` block: the absence of a meta robots tag means
+  // indexable, and proxy.ts sets X-Robots-Tag per request so authenticated
+  // module pages are excluded. Declaring `index: true` here would emit a static
+  // tag that contradicts that header, and resolving the directive from
+  // headers() would force dynamic rendering for every route.
+  // See proxy.ts for why the server cannot whitelist module names itself.
   alternates: {
     canonical: 'https://bizforce-crm.online',
   },
