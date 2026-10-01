@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<defs>
+<linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0369a1"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient>
+<linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient>
+<linearGradient id="vi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#4c1d95"/></linearGradient>
+<linearGradient id="em" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="100%" stop-color="#064e3b"/></linearGradient>
+<linearGradient id="ro" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#be123c"/><stop offset="100%" stop-color="#881337"/></linearGradient>
+<filter id="sh" x="-12%" y="-12%" width="124%" height="130%"><feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#0f172a" flood-opacity="0.20"/></filter>
+<filter id="sh2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+</defs>
+<g filter="url(#sh)"><rect width="1600" height="1000" rx="18" fill="#f8fafc"/></g>
+<rect width="1600" height="1000" rx="18" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+<path d="M0 18a18 18 0 0 1 18-18h1564a18 18 0 0 1 18 18v58H0z" fill="#fff"/>
+<line x1="0" y1="58" x2="1600" y2="58" stroke="#e2e8f0"/>
+<circle cx="28" cy="29.0" r="6.5" fill="#ff5f57"/>
+<circle cx="48" cy="29.0" r="6.5" fill="#febc2e"/>
+<circle cx="68" cy="29.0" r="6.5" fill="#28c840"/>
+<rect x="106" y="15" width="560" height="28" rx="14" fill="#f1f5f9"/>
+<circle cx="124" cy="29" r="6" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<text x="140" y="34" font-size="13" fill="#5b6a7d">bizforce-crm.online/invoices</text>
+<rect x="0" y="58" width="244" height="942" fill="#0f172a"/>
+<rect x="26" y="82" width="34" height="34" rx="9" fill="url(#hero)"/>
+<text x="43" y="105" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">B</text>
+<text x="70" y="105" font-size="17" font-weight="700" fill="#f8fafc">BizForce</text>
+<circle cx="38" cy="148" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="153" font-size="14.5" font-weight="500" fill="#94a3b8">Dashboard</text>
+<circle cx="38" cy="196" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="201" font-size="14.5" font-weight="500" fill="#94a3b8">Leads</text>
+<circle cx="38" cy="244" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="249" font-size="14.5" font-weight="500" fill="#94a3b8">Contacts</text>
+<circle cx="38" cy="292" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="297" font-size="14.5" font-weight="500" fill="#94a3b8">Accounts</text>
+<circle cx="38" cy="340" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="345" font-size="14.5" font-weight="500" fill="#94a3b8">Potentials</text>
+<rect x="14" y="368" width="216" height="40" rx="9" fill="#1e293b"/>
+<rect x="14" y="368" width="3.5" height="40" rx="2" fill="#38bdf8"/>
+<circle cx="38" cy="388" r="6.5" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+<circle cx="38" cy="388" r="2.6" fill="#38bdf8"/>
+<text x="58" y="393" font-size="14.5" font-weight="700" fill="#f8fafc">Invoices</text>
+<circle cx="38" cy="436" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="441" font-size="14.5" font-weight="500" fill="#94a3b8">Tickets</text>
+<circle cx="38" cy="484" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="489" font-size="14.5" font-weight="500" fill="#94a3b8">Reports</text>
+<rect x="244" y="58" width="1356" height="70" fill="#fff"/>
+<line x1="244" y1="128" x2="1600" y2="128" stroke="#e2e8f0"/>
+<text x="270" y="101" font-size="19" font-weight="700" fill="#0f172a">Invoices</text>
+<circle cx="1496" cy="93" r="17" fill="url(#hero)"/>
+<text x="1496" y="98" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">SH</text>
+<text x="1464" y="90" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="end">Sajjad</text>
+<text x="1464" y="105" font-size="10.5" fill="#64748b" text-anchor="end">Super Admin</text>
+<rect x="244" y="128" width="1356" height="872" fill="#f8fafc"/>
+<g filter="url(#sh2)"><rect x="270" y="154" width="1304" height="104" rx="14" fill="#fff"/></g>
+<text x="294.0" y="194" font-size="11" font-weight="700" letter-spacing="0.7" fill="#64748b">TOTAL INVOICED</text>
+<text x="294.0" y="230" font-size="26" font-weight="800" fill="#0f172a">$612,480</text>
+<circle cx="562.0" cy="206" r="13" fill="#10b981" fill-opacity="0.15"/>
+<line x1="596.0" y1="172" x2="596.0" y2="240" stroke="#f1f5f9"/>
+<text x="620.0" y="194" font-size="11" font-weight="700" letter-spacing="0.7" fill="#64748b">PAID</text>
+<text x="620.0" y="230" font-size="26" font-weight="800" fill="#0f172a">$428,900</text>
+<circle cx="888.0" cy="206" r="13" fill="#3b82f6" fill-opacity="0.15"/>
+<line x1="922.0" y1="172" x2="922.0" y2="240" stroke="#f1f5f9"/>
+<text x="946.0" y="194" font-size="11" font-weight="700" letter-spacing="0.7" fill="#64748b">OUTSTANDING</text>
+<text x="946.0" y="230" font-size="26" font-weight="800" fill="#0f172a">$148,300</text>
+<circle cx="1214.0" cy="206" r="13" fill="#f59e0b" fill-opacity="0.15"/>
+<line x1="1248.0" y1="172" x2="1248.0" y2="240" stroke="#f1f5f9"/>
+<text x="1272.0" y="194" font-size="11" font-weight="700" letter-spacing="0.7" fill="#64748b">OVERDUE</text>
+<text x="1272.0" y="230" font-size="26" font-weight="800" fill="#0f172a">$35,280</text>
+<circle cx="1540.0" cy="206" r="13" fill="#f43f5e" fill-opacity="0.15"/>
+<rect x="270" y="276" width="240" height="38" rx="10" fill="#fff" stroke="#e2e8f0"/>
+<circle cx="292" cy="295" r="6.5" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<text x="308" y="300" font-size="13" fill="#64748b">Search invoices...</text>
+<rect x="1456" y="278" width="118" height="36" rx="9" fill="url(#em)"/>
+<text x="1515" y="301" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">+ New Invoice</text>
+<g filter="url(#sh2)"><rect x="270" y="332" width="1304" height="460" rx="14" fill="#fff"/></g>
+<rect x="270" y="332" width="1304" height="44" rx="14" fill="#f8fafc"/>
+<rect x="270" y="362" width="1304" height="14" fill="#f8fafc"/>
+<line x1="270" y1="376" x2="1574" y2="376" stroke="#e2e8f0"/>
+<text x="286" y="360" font-size="11.5" font-weight="700" letter-spacing="0.5" fill="#64748b">INVOICE #</text>
+<text x="506" y="360" font-size="11.5" font-weight="700" letter-spacing="0.5" fill="#64748b">CUSTOMER</text>
+<text x="776" y="360" font-size="11.5" font-weight="700" letter-spacing="0.5" fill="#64748b">ISSUED</text>
+<text x="976" y="360" font-size="11.5" font-weight="700" letter-spacing="0.5" fill="#64748b">DUE</text>
+<text x="1176" y="360" font-size="11.5" font-weight="700" letter-spacing="0.5" fill="#64748b">AMOUNT</text>
+<text x="1406" y="360" font-size="11.5" font-weight="700" letter-spacing="0.5" fill="#64748b">STATUS</text>
+<line x1="270" y1="376" x2="1574" y2="376" stroke="#f1f5f9"/>
+<text x="286" y="407.0" font-size="13.5" fill="#0f172a">INV-2041</text>
+<text x="506" y="407.0" font-size="13.5" fill="#0f172a">Acme Corp</text>
+<text x="776" y="407.0" font-size="13" fill="#64748b">12 Sep 2026</text>
+<text x="976" y="407.0" font-size="13" fill="#64748b">26 Sep 2026</text>
+<text x="1176" y="407.0" font-size="13.5" fill="#0f172a">$24,800</text>
+<rect x="1406" y="391.0" width="58" height="22" rx="11" fill="#10b981" fill-opacity="0.14"/>
+<text x="1435.0" y="406.0" font-size="11.5" font-weight="600" fill="#065f46" text-anchor="middle">Paid</text>
+<line x1="270" y1="428" x2="1574" y2="428" stroke="#f1f5f9"/>
+<text x="286" y="459.0" font-size="13.5" fill="#0f172a">INV-2040</text>
+<text x="506" y="459.0" font-size="13.5" fill="#0f172a">Globex Industries</text>
+<text x="776" y="459.0" font-size="13" fill="#64748b">13 Sep 2026</text>
+<text x="976" y="459.0" font-size="13" fill="#64748b">27 Sep 2026</text>
+<text x="1176" y="459.0" font-size="13.5" fill="#0f172a">$18,500</text>
+<rect x="1406" y="443.0" width="58" height="22" rx="11" fill="#10b981" fill-opacity="0.14"/>
+<text x="1435.0" y="458.0" font-size="11.5" font-weight="600" fill="#065f46" text-anchor="middle">Paid</text>
+<line x1="270" y1="480" x2="1574" y2="480" stroke="#f1f5f9"/>
+<text x="286" y="511.0" font-size="13.5" fill="#0f172a">INV-2039</text>
+<text x="506" y="511.0" font-size="13.5" fill="#0f172a">Initech</text>
+<text x="776" y="511.0" font-size="13" fill="#64748b">14 Sep 2026</text>
+<text x="976" y="511.0" font-size="13" fill="#64748b">28 Sep 2026</text>
+<text x="1176" y="511.0" font-size="13.5" fill="#0f172a">$42,000</text>
+<rect x="1406" y="495.0" width="88" height="22" rx="11" fill="#f59e0b" fill-opacity="0.14"/>
+<text x="1450.0" y="510.0" font-size="11.5" font-weight="600" fill="#92400e" text-anchor="middle">Pending</text>
+<line x1="270" y1="532" x2="1574" y2="532" stroke="#f1f5f9"/>
+<text x="286" y="563.0" font-size="13.5" fill="#0f172a">INV-2038</text>
+<text x="506" y="563.0" font-size="13.5" fill="#0f172a">Stark Media</text>
+<text x="776" y="563.0" font-size="13" fill="#64748b">15 Sep 2026</text>
+<text x="976" y="563.0" font-size="13" fill="#64748b">29 Sep 2026</text>
+<text x="1176" y="563.0" font-size="13.5" fill="#0f172a">$9,200</text>
+<rect x="1406" y="547.0" width="58" height="22" rx="11" fill="#10b981" fill-opacity="0.14"/>
+<text x="1435.0" y="562.0" font-size="11.5" font-weight="600" fill="#065f46" text-anchor="middle">Paid</text>
+<line x1="270" y1="584" x2="1574" y2="584" stroke="#f1f5f9"/>
+<text x="286" y="615.0" font-size="13.5" fill="#0f172a">INV-2037</text>
+<text x="506" y="615.0" font-size="13.5" fill="#0f172a">Hooli Corp</text>
+<text x="776" y="615.0" font-size="13" fill="#64748b">16 Sep 2026</text>
+<text x="976" y="615.0" font-size="13" fill="#64748b">30 Sep 2026</text>
+<text x="1176" y="615.0" font-size="13.5" fill="#0f172a">$31,500</text>
+<rect x="1406" y="599.0" width="84" height="22" rx="11" fill="#f43f5e" fill-opacity="0.14"/>
+<text x="1448.0" y="614.0" font-size="11.5" font-weight="600" fill="#be123c" text-anchor="middle">Overdue</text>
+<line x1="270" y1="636" x2="1574" y2="636" stroke="#f1f5f9"/>
+<text x="286" y="667.0" font-size="13.5" fill="#0f172a">INV-2036</text>
+<text x="506" y="667.0" font-size="13.5" fill="#0f172a">Wayne Enterprises</text>
+<text x="776" y="667.0" font-size="13" fill="#64748b">17 Sep 2026</text>
+<text x="976" y="667.0" font-size="13" fill="#64748b">31 Sep 2026</text>
+<text x="1176" y="667.0" font-size="13.5" fill="#0f172a">$56,000</text>
+<rect x="1406" y="651.0" width="58" height="22" rx="11" fill="#10b981" fill-opacity="0.14"/>
+<text x="1435.0" y="666.0" font-size="11.5" font-weight="600" fill="#065f46" text-anchor="middle">Paid</text>
+<line x1="270" y1="688" x2="1574" y2="688" stroke="#f1f5f9"/>
+<text x="286" y="719.0" font-size="13.5" fill="#0f172a">INV-2035</text>
+<text x="506" y="719.0" font-size="13.5" fill="#0f172a">Umbrella Labs</text>
+<text x="776" y="719.0" font-size="13" fill="#64748b">18 Sep 2026</text>
+<text x="976" y="719.0" font-size="13" fill="#64748b">32 Sep 2026</text>
+<text x="1176" y="719.0" font-size="13.5" fill="#0f172a">$12,700</text>
+<rect x="1406" y="703.0" width="62" height="22" rx="11" fill="#475569" fill-opacity="0.14"/>
+<text x="1437.0" y="718.0" font-size="11.5" font-weight="600" fill="#475569" text-anchor="middle">Draft</text>
+<line x1="270" y1="740" x2="1574" y2="740" stroke="#f1f5f9"/>
+<text x="286" y="771.0" font-size="13.5" fill="#0f172a">INV-2034</text>
+<text x="506" y="771.0" font-size="13.5" fill="#0f172a">Vandelay Inc</text>
+<text x="776" y="771.0" font-size="13" fill="#64748b">19 Sep 2026</text>
+<text x="976" y="771.0" font-size="13" fill="#64748b">33 Sep 2026</text>
+<text x="1176" y="771.0" font-size="13.5" fill="#0f172a">$38,600</text>
+<rect x="1406" y="755.0" width="88" height="22" rx="11" fill="#f59e0b" fill-opacity="0.14"/>
+<text x="1450.0" y="770.0" font-size="11.5" font-weight="600" fill="#92400e" text-anchor="middle">Pending</text>
+<rect x="270" y="332" width="1304" height="460" rx="14" fill="none" stroke="#e2e8f0"/>
+<text x="286" y="826" font-size="12.5" fill="#64748b">Showing 1-8 of 2,041 invoices</text>
+<text x="1558" y="826" font-size="12.5" fill="#64748b" text-anchor="end">Page 1 of 256</text>
+</svg>

@@ -39,6 +39,18 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
             </span>
           </div>
 
+          <div className="mt-7 overflow-hidden rounded-2xl border border-slate-200/60 dark:border-white/10 shadow-lg shadow-sky-200/40 dark:shadow-indigo-950/40">
+            <img
+              src={post.cover}
+              alt={`${post.category} — ${post.title}`}
+              width={1200}
+              height={630}
+              loading="eager"
+              decoding="async"
+              className="w-full h-auto block"
+            />
+          </div>
+
           <div className="mt-8 p-4 rounded-xl bg-sky-50 dark:bg-slate-800/60 border border-sky-100 dark:border-white/10 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             {post.excerpt}
           </div>

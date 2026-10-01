@@ -16,8 +16,11 @@
 #
 set -euo pipefail
 
-PROJECT="${BIZFORCE_PROJECT:-/tmp/opencode/crm}"
-COMPOSE_FILE="$PROJECT/compose.yaml"
+PROJECT="${BIZFORCE_PROJECT:-/home/sajjad/crm-live}"
+COMPOSE_FILE="$PROJECT/compose.prod.yml"
+HOST_MONITORING="$PROJECT/deploy/compose.host-monitoring.yaml"
+COMPOSE_ARGS=(-f "$COMPOSE_FILE")
+[ -f "$HOST_MONITORING" ] && COMPOSE_ARGS+=(-f "$HOST_MONITORING")
 APP_ORIGIN="https://bizforce-crm.online"
 DO_BUILD=0
 for a in "$@"; do [ "$a" = "--build" ] && DO_BUILD=1; done
@@ -43,12 +46,12 @@ cd "$PROJECT"
 # 2. (Optional) rebuild images.
 if [ "$DO_BUILD" = "1" ]; then
   log "Building backend + frontend images (no-cache)..."
-  docker compose -f "$COMPOSE_FILE" build --no-cache backend frontend
+  docker compose "${COMPOSE_ARGS[@]}" build --no-cache backend frontend
 fi
 
 # 3. Bring services up in dependency order (database, then the rest).
 log "Starting database..."
-docker compose -f "$COMPOSE_FILE" up -d database
+docker compose "${COMPOSE_ARGS[@]}" up -d database
 log "Waiting for database health..."
 for i in $(seq 1 60); do
   st=$(docker inspect --format '{{.State.Health.Status}}' bizforce-crm-database-1 2>/dev/null || echo starting)
@@ -58,11 +61,11 @@ for i in $(seq 1 60); do
 done
 
 log "Starting backend..."
-docker compose -f "$COMPOSE_FILE" up -d backend
+docker compose "${COMPOSE_ARGS[@]}" up -d backend
 log "Starting frontend..."
-docker compose -f "$COMPOSE_FILE" up -d frontend
+docker compose "${COMPOSE_ARGS[@]}" up -d frontend
 log "Starting nginx..."
-docker compose -f "$COMPOSE_FILE" up -d nginx
+docker compose "${COMPOSE_ARGS[@]}" up -d nginx
 
 # 4. Wait for HTTP endpoints.
 log "Waiting for application endpoints..."
@@ -89,7 +92,7 @@ if cert_exists; then
   log "TLS certificates present."
 else
   log "No TLS cert found — requesting a new certificate (webserver must be reachable)..."
-  docker compose -f "$COMPOSE_FILE" run --rm certbot \
+  docker compose "${COMPOSE_ARGS[@]}" run --rm certbot \
     certonly --webroot --webroot-path=/var/www/certbot \
     -d bizforce-crm.online -d www.bizforce-crm.online --email sajjad@bizforce-crm.online \
     --agree-tos --no-eff-email || log "WARN: initial certificate request failed"
@@ -97,8 +100,8 @@ fi
 docker exec bizforce-crm-nginx-1 nginx -s reload >/dev/null 2>&1 || log "WARN: nginx reload skipped"
 
 # 6. Ensure the daily certbot renewal cron entry exists.
-CRON="0 3 * * * docker run --rm -v $PROJECT/certs:/etc/letsencrypt -v $PROJECT/certbot-www:/var/www/certbot certbot/certbot renew --quiet"
-if ! (crontab -l 2>/dev/null | grep -qF "$PROJECT/certs:/etc/letsencrypt"); then
+CRON="0 3 * * * docker run --rm -v /opt/bizforce-crm/certs:/etc/letsencrypt -v /opt/bizforce-crm/certbot-www:/var/www/certbot certbot/certbot renew --quiet"
+if ! (crontab -l 2>/dev/null | grep -qF "/opt/bizforce-crm/certs:/etc/letsencrypt"); then
   ( crontab -l 2>/dev/null; echo "$CRON" ) | crontab -
   log "Added certbot renewal cron"
 fi

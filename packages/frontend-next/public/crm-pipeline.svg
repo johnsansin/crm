@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<defs>
+<linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0369a1"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient>
+<linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient>
+<linearGradient id="vi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#4c1d95"/></linearGradient>
+<linearGradient id="em" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="100%" stop-color="#064e3b"/></linearGradient>
+<linearGradient id="ro" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#be123c"/><stop offset="100%" stop-color="#881337"/></linearGradient>
+<filter id="sh" x="-12%" y="-12%" width="124%" height="130%"><feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#0f172a" flood-opacity="0.20"/></filter>
+<filter id="sh2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+</defs>
+<g filter="url(#sh)"><rect width="1600" height="1000" rx="18" fill="#f8fafc"/></g>
+<rect width="1600" height="1000" rx="18" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+<path d="M0 18a18 18 0 0 1 18-18h1564a18 18 0 0 1 18 18v58H0z" fill="#fff"/>
+<line x1="0" y1="58" x2="1600" y2="58" stroke="#e2e8f0"/>
+<circle cx="28" cy="29.0" r="6.5" fill="#ff5f57"/>
+<circle cx="48" cy="29.0" r="6.5" fill="#febc2e"/>
+<circle cx="68" cy="29.0" r="6.5" fill="#28c840"/>
+<rect x="106" y="15" width="560" height="28" rx="14" fill="#f1f5f9"/>
+<circle cx="124" cy="29" r="6" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<text x="140" y="34" font-size="13" fill="#5b6a7d">bizforce-crm.online/potentials</text>
+<rect x="0" y="58" width="244" height="942" fill="#0f172a"/>
+<rect x="26" y="82" width="34" height="34" rx="9" fill="url(#hero)"/>
+<text x="43" y="105" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">B</text>
+<text x="70" y="105" font-size="17" font-weight="700" fill="#f8fafc">BizForce</text>
+<circle cx="38" cy="148" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="153" font-size="14.5" font-weight="500" fill="#94a3b8">Dashboard</text>
+<circle cx="38" cy="196" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="201" font-size="14.5" font-weight="500" fill="#94a3b8">Leads</text>
+<circle cx="38" cy="244" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="249" font-size="14.5" font-weight="500" fill="#94a3b8">Contacts</text>
+<circle cx="38" cy="292" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="297" font-size="14.5" font-weight="500" fill="#94a3b8">Accounts</text>
+<rect x="14" y="320" width="216" height="40" rx="9" fill="#1e293b"/>
+<rect x="14" y="320" width="3.5" height="40" rx="2" fill="#38bdf8"/>
+<circle cx="38" cy="340" r="6.5" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+<circle cx="38" cy="340" r="2.6" fill="#38bdf8"/>
+<text x="58" y="345" font-size="14.5" font-weight="700" fill="#f8fafc">Potentials</text>
+<circle cx="38" cy="388" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="393" font-size="14.5" font-weight="500" fill="#94a3b8">Invoices</text>
+<circle cx="38" cy="436" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="441" font-size="14.5" font-weight="500" fill="#94a3b8">Tickets</text>
+<circle cx="38" cy="484" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="489" font-size="14.5" font-weight="500" fill="#94a3b8">Reports</text>
+<rect x="244" y="58" width="1356" height="70" fill="#fff"/>
+<line x1="244" y1="128" x2="1600" y2="128" stroke="#e2e8f0"/>
+<text x="270" y="101" font-size="19" font-weight="700" fill="#0f172a">Sales Pipeline</text>
+<circle cx="1496" cy="93" r="17" fill="url(#hero)"/>
+<text x="1496" y="98" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">SH</text>
+<text x="1464" y="90" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="end">Sajjad</text>
+<text x="1464" y="105" font-size="10.5" fill="#64748b" text-anchor="end">Super Admin</text>
+<rect x="244" y="128" width="1356" height="872" fill="#f8fafc"/>
+<rect x="1424" y="156" width="150" height="34" rx="9" fill="#fff" stroke="#e2e8f0"/>
+<text x="1499" y="178" font-size="13" font-weight="600" fill="#64748b" text-anchor="middle">This quarter</text>
+<rect x="270.0" y="208" width="246.4" height="766" rx="14" fill="#eef2f7" fill-opacity="0.7" stroke="#e2e8f0"/>
+<circle cx="292.0" cy="234" r="5" fill="#3b82f6"/>
+<text x="306.0" y="239" font-size="13.5" font-weight="700" fill="#0f172a">New Leads</text>
+<rect x="476.4" y="223" width="24" height="20" rx="7" fill="#fff" stroke="#e2e8f0"/>
+<text x="488.4" y="238" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">11</text>
+<text x="286.0" y="268" font-size="11.5" font-weight="700" fill="#5b6a7d">$184,200</text>
+<g filter="url(#sh2)"><rect x="282.0" y="288" width="222.4" height="104" rx="11" fill="#fff"/></g>
+<rect x="282.0" y="288" width="222.4" height="4" rx="2" fill="#3b82f6"/>
+<text x="296.0" y="318" font-size="13" font-weight="700" fill="#0f172a">Globex Platform Licence</text>
+<text x="296.0" y="338" font-size="11.5" fill="#64748b">Acme Corp</text>
+<text x="296.0" y="366" font-size="14.5" font-weight="800" fill="#1d4ed8">$24,800</text>
+<circle cx="478.4" cy="362" r="12" fill="#8b5cf6" fill-opacity="0.16"/>
+<text x="478.4" y="366" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">SK</text>
+<g filter="url(#sh2)"><rect x="282.0" y="404" width="222.4" height="104" rx="11" fill="#fff"/></g>
+<rect x="282.0" y="404" width="222.4" height="4" rx="2" fill="#3b82f6"/>
+<text x="296.0" y="434" font-size="13" font-weight="700" fill="#0f172a">Odoo Migration</text>
+<text x="296.0" y="454" font-size="11.5" fill="#64748b">Initech</text>
+<text x="296.0" y="482" font-size="14.5" font-weight="800" fill="#1d4ed8">$18,500</text>
+<circle cx="478.4" cy="478" r="12" fill="#8b5cf6" fill-opacity="0.16"/>
+<text x="478.4" y="482" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">SK</text>
+<g filter="url(#sh2)"><rect x="282.0" y="520" width="222.4" height="104" rx="11" fill="#fff"/></g>
+<rect x="282.0" y="520" width="222.4" height="4" rx="2" fill="#3b82f6"/>
+<text x="296.0" y="550" font-size="13" font-weight="700" fill="#0f172a">Annual Renewal</text>
+<text x="296.0" y="570" font-size="11.5" fill="#64748b">Wayne Ent.</text>
+<text x="296.0" y="598" font-size="14.5" font-weight="800" fill="#1d4ed8">$9,200</text>
+<circle cx="478.4" cy="594" r="12" fill="#8b5cf6" fill-opacity="0.16"/>
+<text x="478.4" y="598" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">SK</text>
+<rect x="534.4" y="208" width="246.4" height="766" rx="14" fill="#eef2f7" fill-opacity="0.7" stroke="#e2e8f0"/>
+<circle cx="556.4" cy="234" r="5" fill="#8b5cf6"/>
+<text x="570.4" y="239" font-size="13.5" font-weight="700" fill="#0f172a">Qualified</text>
+<rect x="740.8" y="223" width="24" height="20" rx="7" fill="#fff" stroke="#e2e8f0"/>
+<text x="752.8" y="238" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">8</text>
+<text x="550.4" y="268" font-size="11.5" font-weight="700" fill="#5b6a7d">$162,400</text>
+<g filter="url(#sh2)"><rect x="546.4" y="288" width="222.4" height="104" rx="11" fill="#fff"/></g>
+<rect x="546.4" y="288" width="222.4" height="4" rx="2" fill="#8b5cf6"/>
+<text x="560.4" y="318" font-size="13" font-weight="700" fill="#0f172a">ERP Rollout Phase 2</text>
+<text x="560.4" y="338" font-size="11.5" fill="#64748b">Stark Ind.</text>
+<text x="560.4" y="366" font-size="14.5" font-weight="800" fill="#6d28d9">$42,000</text>
+<circle cx="742.8" cy="362" r="12" fill="#8b5cf6" fill-opacity="0.16"/>
+<text x="742.8" y="366" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">SK</text>
+<g filter="url(#sh2)"><rect x="546.4" y="404" width="222.4" height="104" rx="11" fill="#fff"/></g>
+<rect x="546.4" y="404" width="222.4" height="4" rx="2" fill="#8b5cf6"/>
+<text x="560.4" y="434" font-size="13" font-weight="700" fill="#0f172a">CRM Implementation</text>
+<text x="560.4" y="454" font-size="11.5" fill="#64748b">Hooli</text>
+<text x="560.4" y="482" font-size="14.5" font-weight="800" fill="#6d28d9">$31,500</text>
+<circle cx="742.8" cy="478" r="12" fill="#8b5cf6" fill-opacity="0.16"/>
+<text x="742.8" y="482" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">SK</text>
+<g filter="url(#sh2)"><rect x="546.4" y="520" width="222.4" height="104" rx="11" fill="#fff"/></g>
+<rect x="546.4" y="520" width="222.4" height="4" rx="2" fill="#8b5cf6"/>
+<text x="560.4" y="550" font-size="13" font-weight="700" fill="#0f172a">Support Retainer</text>
+<text x="560.4" y="570" font-size="11.5" fill="#64748b">Globex</text>
+<text x="560.4" y="598" font-size="14.5" font-weight="800" fill="#6d28d9">$14,400</text>
+<circle cx="742.8" cy="594" r="12" fill="#8b5cf6" fill-opacity="0.16"/>
+<text x="742.8" y="598" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">SK</text>
+<rect x="798.8" y="208" width="246.4" height="766" rx="14" fill="#eef2f7" fill-opacity="0.7" stroke="#e2e8f0"/>
+<circle cx="820.8" cy="234" r="5" fill="#f59e0b"/>
+<text x="834.8" y="239" font-size="13.5" font-weight="700" fill="#0f172a">Proposal</text>
+<rect x="1005.2" y="223" width="24" height="20" rx="7" fill="#fff" stroke="#e2e8f0"/>
+<text x="1017.2" y="238" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">6</text>
+<text x="814.8" y="268" font-size="11.5" font-weight="700" fill="#5b6a7d">$148,900</text>
+<g filter="url(#sh2)"><rect x="810.8" y="288" width="222.4" height="104" rx="11" fill="#fff"/></g>
+<rect x="810.8" y="288" width="222.4" height="4" rx="2" fill="#f59e0b"/>
+<text x="824.8" y="318" font-size="13" font-weight="700" fill="#0f172a">Enterprise Suite</text>
+<text x="824.8" y="338" font-size="11.5" fill="#64748b">Umbrella Labs</text>
+<text x="824.8" y="366" font-size="14.5" font-weight="800" fill="#92400e">$56,000</text>
+<circle cx="1007.2" cy="362" r="12" fill="#8b5cf6" fill-opacity="0.16"/>
+<text x="1007.2" y="366" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">SK</text>
+<g filter="url(#sh2)"><rect x="810.8" y="404" width="222.4" height="104" rx="11" fill="#fff"/></g>
+<rect x="810.8" y="404" width="222.4" height="4" rx="2" fill="#f59e0b"/>
+<text x="824.8" y="434" font-size="13" font-weight="700" fill="#0f172a">Data Warehouse</text>
+<text x="824.8" y="454" font-size="11.5" fill="#64748b">Initech</text>
+<text x="824.8" y="482" font-size="14.5" font-weight="800" fill="#92400e">$38,600</text>
+<circle cx="1007.2" cy="478" r="12" fill="#8b5cf6" fill-opacity="0.16"/>
+<text x="1007.2" y="482" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">SK</text>
+<g filter="url(#sh2)"><rect x="810.8" y="520" width="222.4" height="104" rx="11" fill="#fff"/></g>
+<rect x="810.8" y="520" width="222.4" height="4" rx="2" fill="#f59e0b"/>
+<text x="824.8" y="550" font-size="13" font-weight="700" fill="#0f172a">Team Training</text>
+<text x="824.8" y="570" font-size="11.5" fill="#64748b">Acme Corp</text>
+<text x="824.8" y="598" font-size="14.5" font-weight="800" fill="#92400e">$12,700</text>
+<circle cx="1007.2" cy="594" r="12" fill="#8b5cf6" fill-opacity="0.16"/>
+<text x="1007.2" y="598" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">SK</text>
+<rect x="1063.1999999999998" y="208" width="246.4" height="766" rx="14" fill="#eef2f7" fill-opacity="0.7" stroke="#e2e8f0"/>
+<circle cx="1085.1999999999998" cy="234" r="5" fill="#f43f5e"/>
+<text x="1099.1999999999998" y="239" font-size="13.5" font-weight="700" fill="#0f172a">Negotiation</text>
+<rect x="1269.6" y="223" width="24" height="20" rx="7" fill="#fff" stroke="#e2e8f0"/>
+<text x="1281.6" y="238" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">4</text>
+<text x="1079.1999999999998" y="268" font-size="11.5" font-weight="700" fill="#5b6a7d">$96,800</text>
+<g filter="url(#sh2)"><rect x="1075.1999999999998" y="288" width="222.4" height="104" rx="11" fill="#fff"/></g>
+<rect x="1075.1999999999998" y="288" width="222.4" height="4" rx="2" fill="#f43f5e"/>
+<text x="1089.1999999999998" y="318" font-size="13" font-weight="700" fill="#0f172a">Multi-Year Licence</text>
+<text x="1089.1999999999998" y="338" font-size="11.5" fill="#64748b">Stark Ind.</text>
+<text x="1089.1999999999998" y="366" font-size="14.5" font-weight="800" fill="#be123c">$48,000</text>
+<circle cx="1271.6" cy="362" r="12" fill="#8b5cf6" fill-opacity="0.16"/>
+<text x="1271.6" y="366" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">SK</text>
+<g filter="url(#sh2)"><rect x="1075.1999999999998" y="404" width="222.4" height="104" rx="11" fill="#fff"/></g>
+<rect x="1075.1999999999998" y="404" width="222.4" height="4" rx="2" fill="#f43f5e"/>
+<text x="1089.1999999999998" y="434" font-size="13" font-weight="700" fill="#0f172a">Add-on Modules</text>
+<text x="1089.1999999999998" y="454" font-size="11.5" fill="#64748b">Hooli</text>
+<text x="1089.1999999999998" y="482" font-size="14.5" font-weight="800" fill="#be123c">$28,400</text>
+<circle cx="1271.6" cy="478" r="12" fill="#8b5cf6" fill-opacity="0.16"/>
+<text x="1271.6" y="482" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">SK</text>
+<rect x="1327.6" y="208" width="246.4" height="766" rx="14" fill="#eef2f7" fill-opacity="0.7" stroke="#e2e8f0"/>
+<circle cx="1349.6" cy="234" r="5" fill="#10b981"/>
+<text x="1363.6" y="239" font-size="13.5" font-weight="700" fill="#0f172a">Closed Won</text>
+<rect x="1534.0" y="223" width="24" height="20" rx="7" fill="#fff" stroke="#e2e8f0"/>
+<text x="1546.0" y="238" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">7</text>
+<text x="1343.6" y="268" font-size="11.5" font-weight="700" fill="#5b6a7d">$124,500</text>
+<g filter="url(#sh2)"><rect x="1339.6" y="288" width="222.4" height="104" rx="11" fill="#fff"/></g>
+<rect x="1339.6" y="288" width="222.4" height="4" rx="2" fill="#10b981"/>
+<text x="1353.6" y="318" font-size="13" font-weight="700" fill="#0f172a">Cloud Migration</text>
+<text x="1353.6" y="338" font-size="11.5" fill="#64748b">Wayne Ent.</text>
+<text x="1353.6" y="366" font-size="14.5" font-weight="800" fill="#065f46">$62,000</text>
+<circle cx="1536.0" cy="362" r="12" fill="#8b5cf6" fill-opacity="0.16"/>
+<text x="1536.0" y="366" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">SK</text>
+<g filter="url(#sh2)"><rect x="1339.6" y="404" width="222.4" height="104" rx="11" fill="#fff"/></g>
+<rect x="1339.6" y="404" width="222.4" height="4" rx="2" fill="#10b981"/>
+<text x="1353.6" y="434" font-size="13" font-weight="700" fill="#0f172a">Onboarding Package</text>
+<text x="1353.6" y="454" font-size="11.5" fill="#64748b">Globex</text>
+<text x="1353.6" y="482" font-size="14.5" font-weight="800" fill="#065f46">$34,500</text>
+<circle cx="1536.0" cy="478" r="12" fill="#8b5cf6" fill-opacity="0.16"/>
+<text x="1536.0" y="482" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">SK</text>
+<g filter="url(#sh2)"><rect x="1339.6" y="520" width="222.4" height="104" rx="11" fill="#fff"/></g>
+<rect x="1339.6" y="520" width="222.4" height="4" rx="2" fill="#10b981"/>
+<text x="1353.6" y="550" font-size="13" font-weight="700" fill="#0f172a">API Integration</text>
+<text x="1353.6" y="570" font-size="11.5" fill="#64748b">Acme Corp</text>
+<text x="1353.6" y="598" font-size="14.5" font-weight="800" fill="#065f46">$28,000</text>
+<circle cx="1536.0" cy="594" r="12" fill="#8b5cf6" fill-opacity="0.16"/>
+<text x="1536.0" y="598" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">SK</text>
+</svg>

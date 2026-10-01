@@ -13,6 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getBlogPostBySlug(slug)
   if (!post) return {}
   const url = `https://bizforce-crm.online/blog/${post.slug}`
+  const ogImage = `https://bizforce-crm.online/og?slug=${post.slug}`
   return {
     title: post.title,
     description: post.description,
@@ -26,13 +27,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.isoDate,
       authors: [post.author],
       siteName: 'BizForce CRM',
-      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: post.title }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description: post.description,
-      images: ['/og-image.png'],
+      images: [ogImage],
     },
     robots: { index: true, follow: true },
   }
@@ -59,7 +60,7 @@ export default async function Page({ params }: Props) {
         author={post.author}
         authorRole={post.authorRole}
         url={url}
-        image="/og-image.png"
+        image={`/og?slug=${post.slug}`}
       />
       <BreadcrumbJsonLd items={[
         { name: 'Home', url: 'https://bizforce-crm.online' },

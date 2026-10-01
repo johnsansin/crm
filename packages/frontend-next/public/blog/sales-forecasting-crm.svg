@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Sales article cover for sales forecasting crm">
+<defs>
+<linearGradient id="g15876ba9" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#0d9488"/></linearGradient>
+<linearGradient id="g15876ba9s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<pattern id="g15876ba9d" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ffffff" fill-opacity="0.16"/></pattern>
+<radialGradient id="g15876ba9r" cx="0.78" cy="0.22" r="0.75"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#g15876ba9)"/>
+<rect width="1200" height="630" fill="url(#g15876ba9d)"/>
+<rect width="1200" height="630" fill="url(#g15876ba9r)"/>
+<circle cx="797" cy="406" r="133" fill="#ffffff" fill-opacity="0.141"/>
+<circle cx="161" cy="251" r="110" fill="#ffffff" fill-opacity="0.076"/>
+<circle cx="180" cy="107" r="245" fill="#ffffff" fill-opacity="0.086"/>
+<circle cx="944" cy="384" r="254" fill="#ffffff" fill-opacity="0.115"/>
+<circle cx="511" cy="411" r="99" fill="#ffffff" fill-opacity="0.09"/>
+<circle cx="1010" cy="120" r="70" fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="2"/>
+<circle cx="1010" cy="120" r="122" fill="none" stroke="#ffffff" stroke-opacity="0.21" stroke-width="2"/>
+<circle cx="1010" cy="120" r="174" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+<circle cx="1010" cy="120" r="226" fill="none" stroke="#ffffff" stroke-opacity="0.11" stroke-width="2"/>
+<g transform="rotate(18 336 315)"><rect x="120" y="-260" width="150" height="1150" fill="url(#g15876ba9s)"/></g>
+<text x="72" y="500" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="5" fill="#ffffff" fill-opacity="0.96">SALES</text>
+<rect x="72" y="524" width="132" height="6" rx="3" fill="#ffffff" fill-opacity="0.85"/>
+<g transform="translate(72,96)"><rect width="46" height="46" rx="12" fill="#ffffff" fill-opacity="0.92"/><path d="M14 15 h18 a3 3 0 0 1 3 3 v10 a3 3 0 0 1 -3 3 h-11 l-7 6 v-6 a3 3 0 0 1 -3 -3 v-10 a3 3 0 0 1 3 -3 z" fill="#0d9488" fill-opacity="0.95"/></g>
+<text x="134" y="127" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff" fill-opacity="0.95">BizForce CRM</text>
+</svg>

@@ -90,6 +90,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(post.isoDate),
     changeFrequency: 'yearly',
     priority: 0.7,
+    // Point at the rasterised OG route: Google Image Search does not index SVG.
+    images: [`${baseUrl}/og?slug=${post.slug}`],
   }))
 
   return [...staticPages, ...blogPages]

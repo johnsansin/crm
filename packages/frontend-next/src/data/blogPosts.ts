@@ -8,6 +8,7 @@ export interface BlogPost {
   title: string
   excerpt: string
   description: string
+  cover: string
   category: string
   date: string
   isoDate: string
@@ -21,6 +22,7 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     slug: 'what-is-crm',
+    cover: '/blog/what-is-crm.svg',
     title: 'What is CRM? A Complete Guide to Customer Relationship Management',
     excerpt: 'CRM (Customer Relationship Management) is a strategy and technology for managing all your company relationships and interactions with customers. Learn how CRM can transform your business.',
     description: 'A complete beginner-friendly guide explaining what CRM is, how it works, the core benefits, types of CRM systems, and how to choose the right one for your business.',
@@ -77,6 +79,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'best-crm-for-small-business',
+    cover: '/blog/best-crm-for-small-business.svg',
     title: 'Best CRM for Small Business in 2026: Top Picks & Comparison',
     excerpt: 'Looking for the best CRM for your small business? We compare the top CRM solutions on pricing, features, ease of use, and value to help you make the right choice.',
     description: 'A comparison of the best CRM solutions for small businesses in 2026, covering pricing, features, ease of use, integrations, and how to choose the right one.',
@@ -124,6 +127,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'sales-pipeline-management',
+    cover: '/blog/sales-pipeline-management.svg',
     title: 'Sales Pipeline Management: How to Close More Deals in Less Time',
     excerpt: 'Master sales pipeline management with proven strategies. Learn how to track deals, forecast revenue, and optimize your sales process for maximum conversions.',
     description: 'Learn how to build, manage, and optimize a sales pipeline. Covers deal stages, pipeline hygiene, forecasting, and strategies to close more deals faster.',
@@ -178,6 +182,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'workflow-automation-crm',
+    cover: '/blog/workflow-automation-crm.svg',
     title: 'How to Automate Your Business Workflows with CRM',
     excerpt: 'Stop wasting time on repetitive tasks. Learn how CRM workflow automation can streamline your processes, reduce errors, and save your team 20+ hours per week.',
     description: 'A practical guide to automating business workflows with CRM. Covers lead routing, email automation, task assignment, and the hours saved by removing manual work.',
@@ -225,6 +230,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'crm-integration-guide',
+    cover: '/blog/crm-integration-guide.svg',
     title: 'CRM Integration Guide: Connect All Your Business Tools',
     excerpt: 'Learn how to integrate your CRM with Gmail, Google Calendar, Twilio, and webhooks to create a unified business ecosystem.',
     description: 'An introduction to CRM integrations covering email, calendars, payments, and third-party tools — and how connecting them creates a unified business ecosystem.',
@@ -272,6 +278,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'customer-retention-strategies',
+    cover: '/blog/customer-retention-strategies.svg',
     title: '10 Customer Retention Strategies That Actually Work',
     excerpt: 'Acquiring a new customer costs 5x more than retaining one. Discover proven customer retention strategies powered by CRM data and automation.',
     description: 'Ten proven customer retention strategies, from onboarding and personalization to loyalty programs, powered by CRM data and automation.',
@@ -320,6 +327,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'lead-management-best-practices',
+    cover: '/blog/lead-management-best-practices.svg',
     title: 'Lead Management Best Practices: From First Contact to Closed Deal',
     excerpt: 'Effective lead management is the backbone of any successful sales team. Learn how to capture, qualify, and convert leads faster with CRM-powered lead scoring and nurture workflows.',
     description: 'Best practices for lead management covering capture, qualification, scoring, nurturing, and conversion with CRM automation.',
@@ -374,6 +382,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'ai-crm-future',
+    cover: '/blog/ai-crm-future.svg',
     title: 'How AI is Transforming CRM in 2026 and Beyond',
     excerpt: 'Artificial intelligence is revolutionizing customer relationship management. From predictive analytics to automated data entry, discover how AI-powered CRM features can give your business a competitive edge.',
     description: 'Explore how AI is transforming CRM in 2026, from predictive analytics and automated data entry to smart insights and personalized customer experiences.',
@@ -428,6 +437,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'email-marketing-crm',
+    cover: '/blog/email-marketing-crm.svg',
     title: 'Email Marketing with CRM: A Complete Guide to Higher Conversions',
     excerpt: 'Learn how to leverage your CRM data to create highly targeted email campaigns that convert. From segmentation to automation, master email marketing with CRM integration.',
     description: 'A guide to email marketing with CRM, covering segmentation, personalization, automation, and how to measure campaign conversions.',
@@ -482,6 +492,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'multi-organization-crm',
+    cover: '/blog/multi-organization-crm.svg',
     title: 'Managing Multiple Organizations with One CRM Platform',
     excerpt: 'Running multiple subsidiaries or business units? Learn how a multi-organization CRM setup can centralize your operations while maintaining data isolation and role-based access control.',
     description: 'Learn how a multi-organization CRM centralizes operations across subsidiaries while maintaining data isolation and role-based access control.',
@@ -536,6 +547,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'crm-data-migration',
+    cover: '/blog/crm-data-migration.svg',
     title: 'CRM Data Migration: How to Switch Without Losing Data',
     excerpt: 'Switching CRMs can be daunting. This step-by-step guide covers data export, mapping, import, and validation to ensure a seamless migration with zero data loss.',
     description: 'A step-by-step guide to migrating data to a new CRM, covering export, cleaning, mapping, import, and validation with zero data loss.',
@@ -590,6 +602,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'sales-forecasting-crm',
+    cover: '/blog/sales-forecasting-crm.svg',
     title: 'Sales Forecasting with CRM: Predict Revenue with Confidence',
     excerpt: 'Accurate sales forecasting is critical for business planning. Learn how CRM data, pipeline analytics, and AI-powered insights can help you forecast revenue with 95%+ accuracy.',
     description: 'How to use CRM data, pipeline analytics, and AI insights to forecast sales revenue with confidence and improve planning.',
@@ -644,6 +657,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'customer-support-crm',
+    cover: '/blog/customer-support-crm.svg',
     title: 'Delivering Exceptional Customer Support with CRM',
     excerpt: 'Great customer support builds loyalty and drives referrals. Learn how CRM tools like ticketing, live chat, knowledge bases, and SLA tracking can transform your support operations.',
     description: 'How to deliver exceptional customer support with CRM, covering ticketing, live chat, knowledge bases, SLAs, and customer satisfaction measurement.',
@@ -698,6 +712,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'hubspot-alternative',
+    cover: '/blog/hubspot-alternative.svg',
     title: 'HubSpot Alternative for Small Business: Save Money Without Sacrificing Features',
     excerpt: 'HubSpot pricing adds up fast. Discover the best HubSpot alternatives for small business — including BizForce CRM — that deliver comparable features at a fraction of the cost.',
     description: 'Looking for a HubSpot alternative? Compare pricing, features, and value for small businesses, and see why BizForce CRM is a cost-effective alternative with free and low-cost plans.',
@@ -753,6 +768,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'free-crm-with-ai',
+    cover: '/blog/free-crm-with-ai.svg',
     title: 'Best Free CRM with AI in 2026: Get Enterprise Features for $0',
     excerpt: 'AI-powered CRM no longer requires a big budget. Discover the best free CRMs with AI assistance, automation, and smart insights — and how BizForce delivers them on a free plan.',
     description: 'Find the best free CRM with AI features in 2026. Compare free plans with AI assistance, workflow automation, and smart insights for growing businesses.',
@@ -808,6 +824,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'crm-pricing-guide',
+    cover: '/blog/crm-pricing-guide.svg',
     title: 'CRM Pricing Explained: How Much Should You Really Pay in 2026?',
     excerpt: 'CRM pricing ranges from free to hundreds per month per user. Here is how CRM pricing works, what hidden costs to watch for, and how to get the best value for your budget.',
     description: 'A complete guide to CRM pricing in 2026, explaining per-user pricing, hidden costs, plan tiers, and how to choose the best value CRM for your business.',
@@ -863,6 +880,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'crm-for-small-business-owners',
+    cover: '/blog/crm-for-small-business-owners.svg',
     title: 'Why Every Small Business Owner Needs a CRM (Even If You Sell to 50 Customers)',
     excerpt: 'Think you are too small for a CRM? Here is why even small business owners benefit, how a free CRM earns its keep, and a practical 7-day plan to get started.',
     description: 'A practical guide showing small business owners why they need a CRM, with a 7-day setup plan and real examples of how free CRM tools pay for themselves.',
@@ -918,6 +936,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'what-is-agentic-crm',
+    cover: '/blog/what-is-agentic-crm.svg',
     title: 'What is an Agentic CRM? How AI Agents Are Changing Customer Management',
     excerpt: 'Agentic CRM takes traditional customer management further by letting AI agents score leads, make decisions, and take actions automatically. Learn how it works and why 2026 is the year it matters.',
     description: 'A clear guide to agentic CRM: what AI agents do inside a CRM, how autonomous lead decisions and intelligent intake work, and how to keep human oversight with agentic features.',

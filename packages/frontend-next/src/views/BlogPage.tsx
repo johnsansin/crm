@@ -27,17 +27,20 @@ const categoryMeta: Record<string, { icon: string; gradient: string; chip: strin
   'AI & Technology': { icon: '🤖', gradient: 'from-indigo-500 to-blue-600', chip: 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300' },
   Enterprise: { icon: '🏢', gradient: 'from-slate-500 to-slate-700', chip: 'bg-slate-200 dark:bg-slate-700/50 text-slate-700 dark:text-slate-300' },
   Support: { icon: '🎧', gradient: 'from-fuchsia-500 to-pink-600', chip: 'bg-fuchsia-100 dark:bg-fuchsia-900/50 text-fuchsia-700 dark:text-fuchsia-300' },
+  Comparisons: { icon: '⚖️', gradient: 'from-sky-500 to-violet-600', chip: 'bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300' },
+  'Small Business': { icon: '🏪', gradient: 'from-orange-500 to-rose-600', chip: 'bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300' },
 }
 
 const categories = ['All', ...Array.from(new Set(blogPosts.map(p => p.category)))]
 
-function ArticleCard({ slug, title, excerpt, category, date, readTime, featured }: {
+function ArticleCard({ slug, title, excerpt, category, date, readTime, cover, featured }: {
   slug: string
   title: string
   excerpt: string
   category: string
   date: string
   readTime: string
+  cover: string
   featured?: boolean
 }) {
   const meta = categoryMeta[category] || categoryMeta['CRM Basics']
@@ -50,17 +53,20 @@ function ArticleCard({ slug, title, excerpt, category, date, readTime, featured 
           : 'hover:shadow-xl hover:shadow-sky-300/50 dark:hover:shadow-sky-900/40 hover:border-sky-300 dark:hover:border-sky-600/50 hover:-translate-y-1'
       }`}
     >
-      <div className={`relative overflow-hidden ${featured ? 'h-40 sm:h-48' : 'h-32'}`}>
-        <div className={`absolute inset-0 bg-gradient-to-br ${meta.gradient} opacity-90`} />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 to-transparent" />
-        <div className="absolute -top-1/2 left-1/4 w-1/2 h-[200%] rotate-12 bg-gradient-to-b from-white/15 to-transparent" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-4xl sm:text-5xl drop-shadow-lg group-hover:scale-110 transition-transform duration-300">
-          {meta.icon}
-        </div>
-        <div className="absolute bottom-3 left-3 text-xs font-semibold text-white/90">{category}</div>
+      <div className="relative overflow-hidden aspect-[1200/630] bg-slate-100 dark:bg-slate-800">
+        <img
+          src={cover}
+          alt={`${category} — ${title}`}
+          width={1200}
+          height={630}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
       </div>
       <div className="flex flex-col flex-1 p-5 sm:p-6">
-        <div className="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400 mb-3 flex-wrap">
+        <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-3 flex-wrap">
+          <span className={`px-2 py-0.5 rounded-full font-semibold ${meta.chip}`}>{category}</span>
           <span className="flex items-center gap-1"><Calendar size={12} /> {date}</span>
           <span className="flex items-center gap-1"><Clock size={12} /> {readTime}</span>
         </div>
@@ -185,6 +191,7 @@ export function BlogPage() {
                   category={hero.category}
                   date={hero.date}
                   readTime={hero.readTime}
+                  cover={hero.cover}
                   featured
                 />
               )}
@@ -199,6 +206,7 @@ export function BlogPage() {
                     category={post.category}
                     date={post.date}
                     readTime={post.readTime}
+                    cover={post.cover}
                   />
                 ))}
               </div>

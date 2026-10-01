@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Illustration of the BizForce CRM dashboard interface">
+<defs>
+<linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0369a1"/><stop offset="55%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient>
+<linearGradient id="em" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+<linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>
+<linearGradient id="vi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
+<linearGradient id="ro" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#e11d48"/></linearGradient>
+<filter id="sh" x="-12%" y="-12%" width="124%" height="130%"><feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#0f172a" flood-opacity="0.20"/></filter>
+<filter id="sh2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+</defs>
+<g filter="url(#sh)"><rect width="1600" height="980" rx="18" fill="#f8fafc"/></g>
+<rect width="1600" height="980" rx="18" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+<path d="M0 18a18 18 0 0 1 18-18h1564a18 18 0 0 1 18 18v58H0z" fill="#ffffff"/>
+<line x1="0" y1="58" x2="1600" y2="58" stroke="#e2e8f0" stroke-width="1"/>
+<circle cx="28" cy="29.0" r="6.5" fill="#ff5f57"/>
+<circle cx="48" cy="29.0" r="6.5" fill="#febc2e"/>
+<circle cx="68" cy="29.0" r="6.5" fill="#28c840"/>
+<rect x="106" y="15" width="560" height="28" rx="14" fill="#f1f5f9"/>
+<circle cx="124" cy="29" r="6" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<text x="140" y="34" font-size="13" fill="#5b6a7d">bizforce-crm.online/dashboard</text>
+<rect x="0" y="58" width="244" height="922" fill="#0f172a"/>
+<rect x="26" y="82" width="34" height="34" rx="9" fill="url(#hero)"/>
+<text x="43" y="105" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">B</text>
+<text x="70" y="105" font-size="17" font-weight="700" fill="#f8fafc">BizForce</text>
+<rect x="14" y="128" width="216" height="40" rx="9" fill="#1e293b"/>
+<rect x="14" y="128" width="3.5" height="40" rx="2" fill="#38bdf8"/>
+<circle cx="38" cy="148" r="6.5" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+<circle cx="38" cy="148" r="2.6" fill="#38bdf8"/>
+<text x="58" y="153" font-size="14.5" font-weight="700" fill="#f8fafc">Dashboard</text>
+<circle cx="38" cy="196" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="201" font-size="14.5" font-weight="500" fill="#94a3b8">Leads</text>
+<circle cx="38" cy="244" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="249" font-size="14.5" font-weight="500" fill="#94a3b8">Contacts</text>
+<circle cx="38" cy="292" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="297" font-size="14.5" font-weight="500" fill="#94a3b8">Accounts</text>
+<circle cx="38" cy="340" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="345" font-size="14.5" font-weight="500" fill="#94a3b8">Potentials</text>
+<circle cx="38" cy="388" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="393" font-size="14.5" font-weight="500" fill="#94a3b8">Invoices</text>
+<circle cx="38" cy="436" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="441" font-size="14.5" font-weight="500" fill="#94a3b8">Tickets</text>
+<circle cx="38" cy="484" r="6.5" fill="none" stroke="#475569" stroke-width="2"/>
+<text x="58" y="489" font-size="14.5" font-weight="500" fill="#94a3b8">Reports</text>
+<rect x="244" y="58" width="1356" height="66" fill="#ffffff"/>
+<line x1="244" y1="124" x2="1600" y2="124" stroke="#e2e8f0" stroke-width="1"/>
+<text x="270" y="98" font-size="19" font-weight="700" fill="#0f172a">Dashboard</text>
+<rect x="494" y="78" width="180" height="26" rx="13" fill="#f1f5f9"/>
+<text x="510" y="95" font-size="12" fill="#5b6a7d">Search anything...</text>
+<circle cx="1496" cy="91" r="17" fill="url(#hero)"/>
+<text x="1496" y="96" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">SH</text>
+<text x="1464" y="88" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="end">Sajjad</text>
+<text x="1464" y="103" font-size="10.5" fill="#64748b" text-anchor="end">Super Admin</text>
+<g filter="url(#sh2)"><rect x="270" y="150" width="305" height="132" rx="14" fill="#ffffff"/></g>
+<rect x="270" y="150" width="305" height="4" rx="2" fill="url(#em)"/>
+<rect x="519" y="172" width="34" height="34" rx="9" fill="#059669" fill-opacity="0.14"/>
+<circle cx="536" cy="189" r="9" fill="none" stroke="#059669" stroke-width="2.4"/>
+<text x="290" y="184" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#64748b">TOTAL REVENUE</text>
+<text x="290" y="224" font-size="30" font-weight="800" fill="#0f172a">$284,900</text>
+<text x="290" y="248" font-size="12" fill="#64748b">MRR: $31,240</text>
+<g filter="url(#sh2)"><rect x="595" y="150" width="305" height="132" rx="14" fill="#ffffff"/></g>
+<rect x="595" y="150" width="305" height="4" rx="2" fill="url(#bl)"/>
+<rect x="844" y="172" width="34" height="34" rx="9" fill="#2563eb" fill-opacity="0.14"/>
+<circle cx="861" cy="189" r="9" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+<text x="615" y="184" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#64748b">PIPELINE VALUE</text>
+<text x="615" y="224" font-size="30" font-weight="800" fill="#0f172a">$612,480</text>
+<text x="615" y="248" font-size="12" fill="#64748b">24 open deals</text>
+<g filter="url(#sh2)"><rect x="920" y="150" width="305" height="132" rx="14" fill="#ffffff"/></g>
+<rect x="920" y="150" width="305" height="4" rx="2" fill="url(#vi)"/>
+<rect x="1169" y="172" width="34" height="34" rx="9" fill="#7c3aed" fill-opacity="0.14"/>
+<circle cx="1186" cy="189" r="9" fill="none" stroke="#7c3aed" stroke-width="2.4"/>
+<text x="940" y="184" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#64748b">NEW LEADS</text>
+<text x="940" y="224" font-size="30" font-weight="800" fill="#0f172a">348</text>
+<text x="940" y="248" font-size="12" fill="#64748b">18% conversion rate</text>
+<g filter="url(#sh2)"><rect x="1245" y="150" width="305" height="132" rx="14" fill="#ffffff"/></g>
+<rect x="1245" y="150" width="305" height="4" rx="2" fill="url(#ro)"/>
+<rect x="1494" y="172" width="34" height="34" rx="9" fill="#e11d48" fill-opacity="0.14"/>
+<circle cx="1511" cy="189" r="9" fill="none" stroke="#e11d48" stroke-width="2.4"/>
+<text x="1265" y="184" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#64748b">OPEN TICKETS</text>
+<text x="1265" y="224" font-size="30" font-weight="800" fill="#0f172a">27</text>
+<text x="1265" y="248" font-size="12" fill="#64748b">94% resolution rate</text>
+<g filter="url(#sh2)"><rect x="270" y="302" width="700" height="316" rx="14" fill="#ffffff"/></g>
+<text x="294" y="336" font-size="15.5" font-weight="700" fill="#0f172a">Sales pipeline funnel</text>
+<text x="946" y="336" font-size="12" fill="#64748b" text-anchor="end">This quarter</text>
+<text x="294" y="380" font-size="13" font-weight="500" fill="#64748b">New Leads</text>
+<rect x="420" y="366" width="400" height="20" rx="10" fill="#f1f5f9"/>
+<rect x="420" y="366" width="400" height="20" rx="10" fill="#3b82f6"/>
+<text x="836" y="381" font-size="13" font-weight="700" fill="#0f172a">128</text>
+<text x="294" y="422" font-size="13" font-weight="500" fill="#64748b">Qualified</text>
+<rect x="420" y="408" width="400" height="20" rx="10" fill="#f1f5f9"/>
+<rect x="420" y="408" width="262" height="20" rx="10" fill="#0ea5e9"/>
+<text x="836" y="423" font-size="13" font-weight="700" fill="#0f172a">84</text>
+<text x="294" y="464" font-size="13" font-weight="500" fill="#64748b">Proposal</text>
+<rect x="420" y="450" width="400" height="20" rx="10" fill="#f1f5f9"/>
+<rect x="420" y="450" width="162" height="20" rx="10" fill="#8b5cf6"/>
+<text x="836" y="465" font-size="13" font-weight="700" fill="#0f172a">52</text>
+<text x="294" y="506" font-size="13" font-weight="500" fill="#64748b">Negotiation</text>
+<rect x="420" y="492" width="400" height="20" rx="10" fill="#f1f5f9"/>
+<rect x="420" y="492" width="96" height="20" rx="10" fill="#10b981"/>
+<text x="836" y="507" font-size="13" font-weight="700" fill="#0f172a">31</text>
+<text x="294" y="548" font-size="13" font-weight="500" fill="#64748b">Closed Won</text>
+<rect x="420" y="534" width="400" height="20" rx="10" fill="#f1f5f9"/>
+<rect x="420" y="534" width="56" height="20" rx="10" fill="#059669"/>
+<text x="836" y="549" font-size="13" font-weight="700" fill="#0f172a">18</text>
+<line x1="294" y1="560" x2="946" y2="560" stroke="#e2e8f0"/>
+<text x="294" y="590" font-size="12" fill="#64748b">Win rate</text>
+<text x="946" y="590" font-size="13" font-weight="700" fill="#065f46" text-anchor="end">28.4%</text>
+<g filter="url(#sh2)"><rect x="990" y="302" width="584" height="316" rx="14" fill="#ffffff"/></g>
+<text x="1014" y="336" font-size="15.5" font-weight="700" fill="#0f172a">Activity feed</text>
+<circle cx="1028" cy="370" r="15" fill="#10b981" fill-opacity="0.16"/>
+<text x="1028" y="374" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">SH</text>
+<text x="1054" y="368" font-size="13" font-weight="600" fill="#0f172a">Sajjad Hussain</text>
+<text x="1054" y="386" font-size="11.5" fill="#64748b">closed a deal · Acme Corp</text>
+<text x="1550" y="370" font-size="11" fill="#64748b" text-anchor="end">2m</text>
+<circle cx="1028" cy="420" r="15" fill="#3b82f6" fill-opacity="0.16"/>
+<text x="1028" y="424" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">AK</text>
+<text x="1054" y="418" font-size="13" font-weight="600" fill="#0f172a">Ayesha Khan</text>
+<text x="1054" y="436" font-size="11.5" fill="#64748b">added 14 new leads</text>
+<text x="1550" y="420" font-size="11" fill="#64748b" text-anchor="end">18m</text>
+<circle cx="1028" cy="470" r="15" fill="#8b5cf6" fill-opacity="0.16"/>
+<text x="1028" y="474" font-size="10.5" font-weight="700" fill="#6d28d9" text-anchor="middle">MR</text>
+<text x="1054" y="468" font-size="13" font-weight="600" fill="#0f172a">Muhammad Raza</text>
+<text x="1054" y="486" font-size="11.5" fill="#64748b">sent quote · Globex</text>
+<text x="1550" y="470" font-size="11" fill="#64748b" text-anchor="end">1h</text>
+<circle cx="1028" cy="520" r="15" fill="#f43f5e" fill-opacity="0.16"/>
+<text x="1028" y="524" font-size="10.5" font-weight="700" fill="#be123c" text-anchor="middle">FN</text>
+<text x="1054" y="518" font-size="13" font-weight="600" fill="#0f172a">Fatima Noor</text>
+<text x="1054" y="536" font-size="11.5" fill="#64748b">resolved ticket #4412</text>
+<text x="1550" y="520" font-size="11" fill="#64748b" text-anchor="end">3h</text>
+<circle cx="1028" cy="570" r="15" fill="#3b82f6" fill-opacity="0.16"/>
+<text x="1028" y="574" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">ZU</text>
+<text x="1054" y="568" font-size="13" font-weight="600" fill="#0f172a">Zain Ul Abidin</text>
+<text x="1054" y="586" font-size="11.5" fill="#64748b">updated opportunity</text>
+<text x="1550" y="570" font-size="11" fill="#64748b" text-anchor="end">5h</text>
+<g filter="url(#sh2)"><rect x="270" y="638" width="700" height="316" rx="14" fill="#ffffff"/></g>
+<text x="294" y="670" font-size="15.5" font-weight="700" fill="#0f172a">Lead sources</text>
+<circle cx="378" cy="810.0" r="52" fill="none" stroke="#f1f5f9" stroke-width="18"/>
+<circle cx="378" cy="810.0" r="52" fill="none" stroke="#10b981" stroke-width="18" stroke-dasharray="124.2 202.6" stroke-dashoffset="0.0" transform="rotate(-90 378 810.0)" stroke-linecap="butt"/>
+<circle cx="378" cy="810.0" r="52" fill="none" stroke="#3b82f6" stroke-width="18" stroke-dasharray="88.2 238.5" stroke-dashoffset="-124.2" transform="rotate(-90 378 810.0)" stroke-linecap="butt"/>
+<circle cx="378" cy="810.0" r="52" fill="none" stroke="#8b5cf6" stroke-width="18" stroke-dasharray="62.1 264.6" stroke-dashoffset="-212.4" transform="rotate(-90 378 810.0)" stroke-linecap="butt"/>
+<circle cx="378" cy="810.0" r="52" fill="none" stroke="#f43f5e" stroke-width="18" stroke-dasharray="52.3 274.4" stroke-dashoffset="-274.4" transform="rotate(-90 378 810.0)" stroke-linecap="butt"/>
+<text x="378" y="812.0" font-size="19" font-weight="800" fill="#0f172a" text-anchor="middle">1,204</text>
+<text x="378" y="829.0" font-size="10" fill="#64748b" text-anchor="middle">total leads</text>
+<rect x="480" y="772.0" width="11" height="11" rx="3" fill="#10b981"/>
+<text x="500" y="782.0" font-size="12.5" fill="#64748b">Referral</text>
+<text x="946" y="782.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">38%</text>
+<rect x="480" y="806.0" width="11" height="11" rx="3" fill="#3b82f6"/>
+<text x="500" y="816.0" font-size="12.5" fill="#64748b">Website</text>
+<text x="946" y="816.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">27%</text>
+<rect x="480" y="840.0" width="11" height="11" rx="3" fill="#8b5cf6"/>
+<text x="500" y="850.0" font-size="12.5" fill="#64748b">Social</text>
+<text x="946" y="850.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">19%</text>
+<rect x="480" y="874.0" width="11" height="11" rx="3" fill="#f43f5e"/>
+<text x="500" y="884.0" font-size="12.5" fill="#64748b">Email</text>
+<text x="946" y="884.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">16%</text>
+<g filter="url(#sh2)"><rect x="990" y="638" width="584" height="316" rx="14" fill="#ffffff"/></g>
+<text x="1014" y="670" font-size="15.5" font-weight="700" fill="#0f172a">Ticket overview</text>
+<text x="1014" y="711" font-size="12.5" fill="#64748b">Open</text>
+<rect x="1100" y="698" width="434" height="16" rx="8" fill="#f1f5f9"/>
+<rect x="1100" y="698" width="63" height="16" rx="8" fill="#f43f5e"/>
+<text x="1546" y="711" font-size="12.5" font-weight="700" fill="#0f172a">27</text>
+<text x="1014" y="745" font-size="12.5" fill="#64748b">In Progress</text>
+<rect x="1100" y="732" width="434" height="16" rx="8" fill="#f1f5f9"/>
+<rect x="1100" y="732" width="32" height="16" rx="8" fill="#fb923c"/>
+<text x="1546" y="745" font-size="12.5" font-weight="700" fill="#0f172a">14</text>
+<text x="1014" y="779" font-size="12.5" fill="#64748b">Pending</text>
+<rect x="1100" y="766" width="434" height="16" rx="8" fill="#f1f5f9"/>
+<rect x="1100" y="766" width="21" height="16" rx="8" fill="#3b82f6"/>
+<text x="1546" y="779" font-size="12.5" font-weight="700" fill="#0f172a">9</text>
+<text x="1014" y="813" font-size="12.5" fill="#64748b">Closed</text>
+<rect x="1100" y="800" width="434" height="16" rx="8" fill="#f1f5f9"/>
+<rect x="1100" y="800" width="434" height="16" rx="8" fill="#10b981"/>
+<text x="1546" y="813" font-size="12.5" font-weight="700" fill="#0f172a">186</text>
+</svg>
