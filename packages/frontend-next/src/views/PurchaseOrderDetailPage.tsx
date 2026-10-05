@@ -331,7 +331,7 @@ export function PurchaseOrderDetailPage() {
   }
 
   async function handlePdf() {
-    try { await api.openAuthenticatedFile(`/purchaseorders/${id}/pdf`) }
+    try { await api.openAuthenticatedFile(`/purchaseorders/${id}/pdf?format=pdf`) }
     catch (e: any) { addToast({ title: 'PDF preview failed', description: e.message, variant: 'destructive' }) }
   }
 

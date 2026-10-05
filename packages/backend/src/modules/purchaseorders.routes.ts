@@ -5,7 +5,7 @@ import { requireModulePermission } from '../lib/module-permissions'
 import { renderReport, escapeHtml, resolveReportLogo } from './report'
 import { getOrgSetting } from '../lib/settings'
 import { sendMail, getSmtpConfig } from '../lib/mailer'
-import { pdfAttachmentFromRoute } from '../lib/pdf'
+import { pdfAttachmentFromRoute, htmlToPdf, wantsPdf, sendPdfResponse } from '../lib/pdf'
 
 const purchaseOrdersRouter = Router()
 
@@ -50,6 +50,7 @@ purchaseOrdersRouter.get('/:id/pdf', async (req, res, next) => {
       logoUrl: await resolveReportLogo(company?.logo), template,
     })
     res.setHeader('Content-Type', 'text/html')
+    if (wantsPdf(req)) return sendPdfResponse(res, await htmlToPdf(html), `${po.purchaseOrderNo || po.id}.pdf`)
     res.setHeader('Content-Disposition', `inline; filename="${po.purchaseOrderNo || po.id}.html"`)
     res.send(html)
   } catch (err) { next(err) }

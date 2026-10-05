@@ -156,7 +156,7 @@ export function ModuleListPage() {
 
   const handleBulkPdf = () => {
     const ids = Array.from(selectedIds)
-    ids.forEach(id => { void api.openAuthenticatedFile(`/${mod}/${id}/pdf`) })
+    ids.forEach(id => { void api.openAuthenticatedFile(`/${mod}/${id}/pdf?format=pdf`) })
   }
 
   const handleRowEmail = (record: any) => {
@@ -176,7 +176,7 @@ export function ModuleListPage() {
   }
 
   const handleRowPdf = (record: any) => {
-    void api.openAuthenticatedFile(`/${mod}/${record.id}/pdf`)
+    void api.openAuthenticatedFile(`/${mod}/${record.id}/pdf?format=pdf`)
   }
 
   const handleRowDuplicate = (record: any) => {

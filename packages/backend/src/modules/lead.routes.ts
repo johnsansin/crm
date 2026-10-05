@@ -8,7 +8,7 @@ import { notifyFollowersAndAssignee } from '../lib/notify'
 import { checkOrganizationLimit } from '../lib/organization-limits'
 import { renderReport, escapeHtml, resolveReportLogo } from './report'
 import { sendMail, getSmtpConfig } from '../lib/mailer'
-import { pdfAttachmentFromRoute } from '../lib/pdf'
+import { pdfAttachmentFromRoute, htmlToPdf, wantsPdf, sendPdfResponse } from '../lib/pdf'
 
 export const leadRouter = Router()
 
@@ -92,6 +92,7 @@ leadRouter.get('/:id/pdf', async (req, res, next) => {
       logoUrl: await resolveReportLogo(company?.logo), template,
     })
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
+    if (wantsPdf(req)) return sendPdfResponse(res, await htmlToPdf(html), `${lead.leadNo || lead.id}.pdf`)
     res.setHeader('Content-Disposition', `inline; filename="${lead.leadNo || lead.id}.html"`)
     res.send(html)
   } catch (err) { next(err) }

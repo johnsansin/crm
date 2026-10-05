@@ -612,7 +612,7 @@ export const api = {
       const res = await fetch(`${API_BASE}/reports/export`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-        body: JSON.stringify({ ...report, rows }),
+        body: JSON.stringify({ ...report, rows, format: 'pdf' }),
       })
       if (!res.ok) {
         let msg = `Export failed (${res.status})`

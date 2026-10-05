@@ -16,7 +16,7 @@ import { dialViaPbx } from './pbx.routes'
 import { evaluateConditions } from '../lib/settings'
 import { getOrgSetting } from '../lib/settings'
 import { requireModulePermission, requireTenant } from '../lib/module-permissions'
-import { htmlToPdf } from '../lib/pdf'
+import { htmlToPdf, wantsPdf, sendPdfResponse } from '../lib/pdf'
 
 export const extrasRouter = Router()
 const JWT_SECRET = signingSecret('JWT_SECRET', 'bizforce-jwt-secret-dev-2026')
@@ -974,6 +974,7 @@ extrasRouter.get('/portal/invoices/:id/pdf', async (req: any, res, next) => {
       logoUrl: await resolveReportLogo(company?.logo),
       template,
     })
+    if (wantsPdf(req)) return sendPdfResponse(res, await htmlToPdf(html), `invoice-${inv.invoiceNo || inv.id}.pdf`)
     res.setHeader('Content-Type', 'text/html')
     res.setHeader('Content-Disposition', `inline; filename="${inv.invoiceNo || inv.id}.html"`)
     res.send(html)
@@ -998,6 +999,8 @@ extrasRouter.post('/reports/export', authMiddleware, requireTenant, requireModul
     }
 
     const html = renderReportHtml(report, list, company?.name || 'BizForce CRM')
+    const safeName = (name || 'report').replace(/[^a-zA-Z0-9-_]/g, '_')
+    if (format === 'pdf') return sendPdfResponse(res, await htmlToPdf(html), `${safeName}.pdf`)
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
     res.setHeader('Content-Disposition', `inline; filename="${(name || 'report').replace(/[^a-zA-Z0-9-_]/g, '_')}.html"`)
     res.send(html)

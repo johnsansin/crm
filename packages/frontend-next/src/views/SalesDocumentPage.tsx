@@ -536,7 +536,7 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
   }
 
   async function handlePdf() {
-    try { await api.openAuthenticatedFile(`/${module}/${id}/pdf`) }
+    try { await api.openAuthenticatedFile(`/${module}/${id}/pdf?format=pdf`) }
     catch (e: any) { addToast({ title: 'PDF preview failed', description: e.message, variant: 'destructive' }) }
   }
 

@@ -2,7 +2,7 @@ import { Router } from 'express'
 import { prisma } from '../lib/prisma'
 import { authMiddleware } from '../middleware/auth'
 import { requireModulePermission } from '../lib/module-permissions'
-import { pdfAttachmentFromRoute } from '../lib/pdf'
+import { pdfAttachmentFromRoute, htmlToPdf, wantsPdf, sendPdfResponse } from '../lib/pdf'
 import { renderReport, escapeHtml, resolveReportLogo } from './report'
 import { getOrgSetting } from '../lib/settings'
 import { sendMail, getSmtpConfig } from '../lib/mailer'
@@ -386,6 +386,7 @@ salesOrdersRouter.get('/:id/pdf', async (req, res, next) => {
     })
 
     res.setHeader('Content-Type', 'text/html')
+    if (wantsPdf(req)) return sendPdfResponse(res, await htmlToPdf(html), `${so.salesOrderNo || so.id}.pdf`)
     res.setHeader('Content-Disposition', `inline; filename="${so.salesOrderNo || so.id}.html"`)
     res.send(html)
   } catch (err) { next(err) }

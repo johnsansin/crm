@@ -408,7 +408,7 @@ export function QuotationsPage() {
   }
 
   async function handlePdf() {
-    try { await api.openAuthenticatedFile(`/quotations/${id}/pdf`) }
+    try { await api.openAuthenticatedFile(`/quotations/${id}/pdf?format=pdf`) }
     catch (e: any) { addToast({ title: 'PDF preview failed', description: e.message, variant: 'destructive' }) }
   }
 

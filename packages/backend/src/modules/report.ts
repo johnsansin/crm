@@ -77,7 +77,13 @@ export interface ReportOptions {
 export function renderReport(opts: ReportOptions): string {
   const template = opts.template?.isActive === false ? { showLogo: false, showCompanyName: true } : (opts.template || {})
   const accent = /^#[0-9a-f]{6}$/i.test(template.accentColor || '') ? template.accentColor : '#1a1a2e'
-  const font = ['Arial', 'Helvetica', 'Georgia', 'Times New Roman'].includes(template.fontFamily || '') ? template.fontFamily : 'Arial'
+  const fontChoices: Record<string, string> = {
+    Arial: `'Arial','Liberation Sans','Arimo',sans-serif`,
+    Helvetica: `'Helvetica','Liberation Sans','Arial',sans-serif`,
+    Georgia: `'Georgia','DejaVu Serif','Liberation Serif',serif`,
+    'Times New Roman': `'Times New Roman','Liberation Serif','Tinos',serif`,
+  }
+  const font = fontChoices[template.fontFamily || ''] || fontChoices.Arial
   const itemsHtml = opts.items
     .map((item, i) => {
       const desc = item.description
@@ -115,10 +121,10 @@ export function renderReport(opts: ReportOptions): string {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(opts.docNo || opts.title)}</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:'${font}',Arial,sans-serif;margin:0;padding:28px;background:#f4f6f9;color:#172033;line-height:1.5}
+body{font-family:${font};margin:0;padding:28px;background:#f4f6f9;color:#172033;line-height:1.5}
 .report{max-width:920px;margin:0 auto;background:#fff;border:1px solid #e5e9f0;border-radius:18px;padding:38px;box-shadow:0 18px 50px rgba(23,32,51,.10);overflow:hidden}
 .document-actions{position:sticky;top:0;z-index:20;display:flex;justify-content:flex-end;gap:8px;max-width:920px;margin:0 auto 16px;padding:10px;background:rgba(255,255,255,.96);border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 4px 18px rgba(15,23,42,.08)}
-.document-actions button{appearance:none;border:0;border-radius:7px;padding:9px 15px;background:${accent};color:#fff;font:600 13px '${font}',Arial,sans-serif;cursor:pointer}
+.document-actions button{appearance:none;border:0;border-radius:7px;padding:9px 15px;background:${accent};color:#fff;font-size:13px;font-weight:600;font-family:${font};cursor:pointer}
 .document-actions button.secondary{background:#fff;color:${accent};border:1px solid ${accent}}
 .print-letterhead,.print-footer{display:none}
 .header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:24px;margin:-38px -38px 26px;padding:34px 38px 30px;border-top:7px solid ${accent};border-bottom:1px solid #e7ebf1;background:linear-gradient(135deg,#fff 0%,#f8fafc 100%)}
@@ -180,16 +186,18 @@ body{padding:10px}.report{padding:22px;border-radius:12px}.header{margin:-22px -
 @media print{
 @page{size:A4;margin:10mm}
 html,body{width:auto;height:auto;overflow:visible}
-body{margin:0;padding:0;background:#fff;font-size:10.5px;line-height:1.35}.report{max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;padding:0;overflow:visible}
+body{margin:0;padding:0;background:#fff;font-size:11.5px;line-height:1.4}.report{max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;padding:0;overflow:visible}
 .document-actions{display:none!important}
 .print-letterhead,.print-footer{display:none!important}
 .header{margin:0 0 5mm;padding:5mm 5mm 4mm;border-top-width:2mm;page-break-inside:avoid;break-inside:avoid}
-.company-logo{max-width:42mm;max-height:17mm}.company{font-size:17px}.title{font-size:21px}.brand{min-width:45mm}
+.company-logo{max-width:38mm;max-height:13mm;width:auto;height:auto}.company{font-size:17px}.title{font-size:21px}.brand{min-width:45mm}
 .meta-box{margin:0 0 5mm;border-spacing:3mm 0}.meta-box td{padding:3.5mm}
-.items-table{margin:0 0 4mm;border-radius:2mm}.items-table thead{display:table-header-group}.items-table th{padding:2.5mm 1.5mm;font-size:8px}.items-table td{padding:2.5mm 1.5mm;font-size:9px}
+.items-table{margin:0 0 4mm;border-radius:2mm;overflow:visible}.items-table thead{display:table-header-group}.items-table th{padding:2mm 1.5mm;font-size:9px;letter-spacing:.03em}.items-table td{padding:2mm 1.5mm;font-size:10px}
 .items-table tr,.section,.totals{page-break-inside:avoid;break-inside:avoid}
-.totals{max-width:82mm}.totals td{padding:2mm 3mm}.totals tr.grand td{font-size:13px;padding-top:2.5mm;padding-bottom:2.5mm}
-.section{margin-top:4mm;padding:3.5mm}.footer{margin-top:6mm;padding-top:3mm;font-size:8px}
+.totals{max-width:82mm;overflow:visible}.totals td{padding:2mm 3mm}.totals tr.grand td{font-size:14px;padding-top:2.5mm;padding-bottom:2.5mm}
+.section{margin-top:4mm;padding:3.5mm}.section .label{font-size:11.5px}.section p{font-size:11.5px}
+.detail .k{font-size:9px}.detail .v{font-size:11px}
+.footer{margin-top:6mm;padding-top:3mm;font-size:9px}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style></head><body>

@@ -89,7 +89,7 @@ export function PosPage() {
       setDiscounts({})
       setEditingInvoice(null)
       addToast({ title: editingInvoice ? 'Sale updated' : 'Sale completed', description: 'The receipt and inventory quantities were updated.', variant: 'success' })
-      await api.openAuthenticatedFile(response.thermalReceiptUrl || `/pos/sales/${response.data.id}/thermal-receipt`)
+      await api.openAuthenticatedFile(`${response.thermalReceiptUrl || `/pos/sales/${response.data.id}/thermal-receipt`}?format=pdf`)
       await load()
     } catch (err: any) { addToast({ title: 'Checkout failed', description: err.message, variant: 'destructive' }) }
     finally { setCheckingOut(false) }
