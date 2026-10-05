@@ -15,6 +15,36 @@ export interface BlogSummary {
 
 export const blogSummaries: BlogSummary[] = [
   {
+    slug: 'how-to-import-contacts-into-crm',
+    cover: '/blog/how-to-import-contacts-into-crm.svg',
+    title: 'How to Import Contacts into a CRM Without Creating Duplicates',
+    excerpt: 'Moving contacts from Excel or an old CRM? Learn how to prepare a spreadsheet, map columns to fields, and import without ending up with duplicate records.',
+    category: 'Buying Guide',
+    date: 'October 3, 2026',
+    isoDate: '2026-10-03',
+    readTime: '8 min read',
+  },
+  {
+    slug: 'crm-vs-spreadsheet',
+    cover: '/blog/crm-vs-spreadsheet.svg',
+    title: 'CRM vs Spreadsheet: When to Make the Switch (and When Not To)',
+    excerpt: 'Spreadsheets work fine until they quietly start losing information. Here are the five signs it is time to switch to a CRM, and an honest test for whether you need one yet.',
+    category: 'Small Business',
+    date: 'October 2, 2026',
+    isoDate: '2026-10-02',
+    readTime: '8 min read',
+  },
+  {
+    slug: 'crm-adoption-guide',
+    cover: '/blog/crm-adoption-guide.svg',
+    title: 'How to Get Your Team to Actually Use the CRM (Adoption Guide)',
+    excerpt: 'A CRM nobody opens is worse than the spreadsheet it replaced. The five reasons teams resist, a rollout plan that survives real life, and how to measure adoption honestly.',
+    category: 'Sales',
+    date: 'October 1, 2026',
+    isoDate: '2026-10-01',
+    readTime: '9 min read',
+  },
+  {
     slug: 'what-is-agentic-crm',
     cover: '/blog/what-is-agentic-crm.svg',
     title: 'What is an Agentic CRM? How AI Agents Are Changing Customer Management',
