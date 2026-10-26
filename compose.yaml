@@ -52,6 +52,7 @@ services:
       FACEBOOK_CLIENT_SECRET: ${FACEBOOK_CLIENT_SECRET:-}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       SITE_NOTIFY_EMAIL: ${SITE_NOTIFY_EMAIL:-sajjad@bizforce-crm.online}
+      WHATSAPP_AUTH_KEY: ${WHATSAPP_AUTH_KEY:-}
     volumes:
       - backend_uploads:/app/packages/backend/uploads
       - backend_private:/app/packages/backend/private

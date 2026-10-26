@@ -53,9 +53,11 @@ import { i18nRouter } from './modules/i18n.routes'
 import { portalRouter } from './modules/portal.routes'
 import { aiRouter } from './modules/ai.routes'
 import { supportRouter, adminSupportRouter } from './modules/support.routes'
+import { whatsappRouter } from './modules/whatsapp.routes'
 import { errorHandler } from './middleware/errorHandler'
 import { setupModules, getModuleConfig } from './modules/moduleSetup'
 import { startCron } from './lib/cron'
+import { restoreWhatsApp } from './lib/whatsapp'
 import { prisma } from './lib/prisma'
 import { sendMail, getSmtpConfig } from './lib/mailer'
 import { resolveSocialForcePermissions } from './socialforce/module'
@@ -274,6 +276,7 @@ app.use('/api/webhooks', emailWebhookRouter)
 app.use('/api/i18n', i18nRouter)
 app.use('/api/ai', aiRouter)
 app.use('/api/support', supportRouter)
+app.use('/api/whatsapp', whatsappRouter)
 // Legacy backup files may exist under uploads/backups. Never expose database dumps publicly.
 app.use('/uploads/backups', (_req, res) => res.status(404).json({ error: 'Not found' }))
 app.use('/uploads', express.static(path.resolve(process.cwd(), 'uploads'), {
@@ -337,6 +340,7 @@ server.listen(PORT, () => {
   console.log(`BizForce CRM Backend running on port ${PORT}`)
   seedModules()
   startCron()
+  restoreWhatsApp().catch(err => console.error('[WHATSAPP] restore failed', err?.message))
 })
 
 export default app

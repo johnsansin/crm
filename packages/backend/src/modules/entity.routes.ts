@@ -259,6 +259,12 @@ function missingRequiredFields(modelName: string, data: any): string[] {
 function emptyRequiredFields(modelName: string, data: any): string[] {
   return requiredModelFields(modelName).filter((f) => f in data && (data[f] == null || data[f] === ''))
 }
+function leadNameError(data: any): string | null {
+  if (!String(data.firstName || '').trim() && !String(data.lastName || '').trim()) {
+    return 'Provide at least one of first name or last name'
+  }
+  return null
+}
 
 async function getCustomFieldDefs(companyId: string | undefined, moduleName: string) {
   if (!companyId) return []
@@ -856,6 +862,10 @@ export function entityRouter(moduleName: string): Router {
       delete data.images
       const poLineItems = data.lineItems
       delete data.lineItems
+      if (modelName === 'lead') {
+        const nameError = leadNameError(data)
+        if (nameError) return res.status(400).json({ error: nameError })
+      }
       const missing = missingRequiredFields(modelName, data)
       if (missing.length) {
         return res.status(400).json({ error: `Missing required field(s): ${missing.join(', ')}` })
@@ -970,6 +980,10 @@ export function entityRouter(moduleName: string): Router {
       delete data.images
       const poLineItems = data.lineItems
       delete data.lineItems
+      if (modelName === 'lead') {
+        const nameError = leadNameError({ ...before, ...data })
+        if (nameError) return res.status(400).json({ error: nameError })
+      }
       const emptyReq = emptyRequiredFields(modelName, data)
       if (emptyReq.length) {
         return res.status(400).json({ error: `Field(s) cannot be empty: ${emptyReq.join(', ')}` })

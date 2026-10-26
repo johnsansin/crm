@@ -32,6 +32,8 @@ import { TermsSettings } from '@/views/settings/TermsSettings'
 import { IntegrationSettings } from '@/views/settings/IntegrationSettings'
 import { CustomViewsSettings } from '@/views/settings/CustomViewsSettings'
 import { ChatWidgetSettings } from '@/views/settings/ChatWidgetSettings'
+import { WhatsAppSettings } from '@/views/settings/WhatsAppSettings'
+import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 import { AdminDataSettings } from '@/views/settings/AdminDataSettings'
 import { SsoSettings } from '@/views/settings/SsoSettings'
 import { SocialLoginSettings } from '@/views/settings/SocialLoginSettings'
@@ -59,6 +61,13 @@ const TINTS: Record<string, string> = {
   potentials: 'from-emerald-500 to-teal-700',
   data: 'from-teal-500 to-emerald-700',
   announcements: 'from-pink-500 to-rose-600',
+  whatsapp: 'from-emerald-500 to-green-600',
+  'whatsapp-platform': 'from-teal-600 to-emerald-700',
+  chat: 'from-sky-500 to-cyan-600',
+  sso: 'from-indigo-500 to-blue-700',
+  sociallogin: 'from-blue-500 to-rose-500',
+  datatools: 'from-slate-500 to-teal-600',
+  views: 'from-purple-500 to-fuchsia-600',
   integrations: 'from-cyan-500 to-teal-600',
   tags: 'from-amber-400 to-orange-600',
   menu: 'from-violet-500 to-indigo-700',
@@ -86,7 +95,7 @@ const CATEGORIES = [
   {
     label: 'Communication',
     blurb: 'Keep your team informed',
-    keys: ['announcements', 'chat'],
+    keys: ['announcements', 'chat', 'whatsapp', 'whatsapp-platform'],
   },
   {
     label: 'Integrations & Security',
@@ -121,6 +130,8 @@ const settingSections = [
   { key: 'announcements', label: 'Announcements', icon: Megaphone, desc: 'Announcements, notifications, and holidays' },
   { key: 'integrations', label: 'Integrations', icon: PlugZap, desc: 'REST API keys, customer portal, Google sync, picklist dependencies, layout editor, payment reminders' },
   { key: 'chat', label: 'Chat Widget', icon: MessageCircle, desc: 'Configure the website chat widget name, colors, messages, and position' },
+  { key: 'whatsapp', label: 'WhatsApp', icon: WhatsAppIcon, desc: 'Link your organisation WhatsApp number by scanning a QR code' },
+  { key: 'whatsapp-platform', label: 'Platform WhatsApp', icon: WhatsAppIcon, desc: 'Link a platform-wide WhatsApp number by scanning a QR code' },
   { key: 'sso', label: 'SAML SSO', icon: ShieldCheck, desc: 'Enterprise single sign-on through your identity provider' },
   { key: 'sociallogin', label: 'Social Login', icon: UserCircle, desc: 'Google and Facebook sign-in buttons on the login and signup pages' },
   { key: 'datatools', label: 'Data Tools', icon: Database, desc: 'Related lists, report schedules, user profiles, and file attachments' },
@@ -137,7 +148,12 @@ export function SettingsPage() {
   const [activeSection, setActiveSection] = useState<string | null>(null)
   const [search, setSearch] = useState('')
   const { theme, toggleTheme, accent, setAccent } = useTheme()
-  const visibleSections = settingSections
+  const user = useAuthStore(s => s.user)
+  const visibleSections = settingSections.filter(s => {
+    if (s.key === 'whatsapp') return !!user?.isAdmin && !!user?.companyId
+    if (s.key === 'whatsapp-platform') return !!user?.isSuperAdmin
+    return true
+  })
   const filtered = visibleSections.filter(s =>
     s.label.toLowerCase().includes(search.toLowerCase()) ||
     s.desc.toLowerCase().includes(search.toLowerCase())
@@ -188,6 +204,8 @@ export function SettingsPage() {
         {activeSection === 'menu' && <MenuSettings />}
         {activeSection === 'views' && <CustomViewsSettings />}
         {activeSection === 'chat' && <ChatWidgetSettings />}
+        {activeSection === 'whatsapp' && <WhatsAppSettings scope="organisation" />}
+        {activeSection === 'whatsapp-platform' && <WhatsAppSettings scope="platform" />}
         {activeSection === 'sso' && <SsoSettings />}
         {activeSection === 'sociallogin' && <SocialLoginSettings />}
         {activeSection === 'datatools' && <AdminDataSettings />}
@@ -263,7 +281,7 @@ export function SettingsPage() {
                   className="group text-left p-4 rounded-2xl border bg-card hover:shadow-lg hover:shadow-indigo-500/5 hover:-translate-y-0.5 hover:border-primary/40 transition-all duration-200"
                 >
                   <div className="flex items-start gap-3.5">
-                    <div className={`shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br ${TINTS[s.key]} text-white flex items-center justify-center shadow-md shadow-black/5 group-hover:scale-105 transition-transform`}>
+                    <div className={`shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br ${TINTS[s.key] || 'from-primary to-indigo-600'} text-white flex items-center justify-center shadow-md shadow-black/5 group-hover:scale-105 transition-transform`}>
                       <s.icon size={20} />
                     </div>
                     <div className="flex-1 min-w-0">

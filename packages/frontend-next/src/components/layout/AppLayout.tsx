@@ -24,6 +24,7 @@ import { Input } from '@/components/ui/input'
 const SupportChatWidget = dynamic(() => import('@/components/support/SupportChatWidget').then(module => module.SupportChatWidget), { ssr: false })
 const OnboardingTour = dynamic(() => import('@/components/OnboardingTour').then(module => module.OnboardingTour), { ssr: false })
 const QuickStartModal = dynamic(() => import('@/components/QuickStartModal').then(module => module.QuickStartModal), { ssr: false })
+const WhatsAppLinkPrompt = dynamic(() => import('@/components/WhatsAppLinkPrompt').then(module => module.WhatsAppLinkPrompt), { ssr: false })
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator
 } from '@/components/ui/dropdown-menu'
@@ -470,6 +471,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       </div>
       {user && !user.hasCompletedQuickStart && <QuickStartModal />}
       {user && user.hasCompletedQuickStart && !user.hasCompletedOnboarding && <OnboardingTour />}
+      {user && user.hasCompletedQuickStart && user.hasCompletedOnboarding && <WhatsAppLinkPrompt />}
       {supportReady && (user?.isAdmin || user?.isSuperAdmin) && <SupportChatWidget />}
       <LiveTranslation />
     </div>

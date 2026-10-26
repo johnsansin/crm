@@ -126,7 +126,7 @@ leadRouter.get('/:id/conversion-info', async (req, res, next) => {
     res.json({
       lead,
       potentialInfo: {
-        potentialName: lead.company,
+        potentialName: lead.company || [lead.firstName, lead.lastName].filter(Boolean).join(' ') || null,
         amount: lead.annualRevenue || null,
         closingDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
         stage: null,
@@ -148,7 +148,8 @@ leadRouter.post('/:id/convert', async (req, res, next) => {
     if (lead.isConverted) return res.status(400).json({ error: 'Lead already converted' })
 
     const pi = req.body.potentialInfo || {}
-    const accountName = pi.accountName || lead.company
+    const leadName = [lead.firstName, lead.lastName].filter(Boolean).join(' ').trim()
+    const accountName = pi.accountName || lead.company || leadName || 'Unnamed account'
     const assignedTo = req.body.assignedTo || lead.assignedTo || req.user!.userId
     const companyId = req.user!.companyId || null
     const mods = req.body.modules || {}
@@ -216,8 +217,8 @@ leadRouter.post('/:id/convert', async (req, res, next) => {
           data: applyMap('contact', {
             contactNo: await nextSequenceNumber('Contact', companyId),
             salutation: lead.salutation,
-            firstName: lead.firstName,
-            lastName: lead.lastName,
+            firstName: lead.firstName || '',
+            lastName: lead.lastName || '',
             title: lead.title,
             email: lead.email,
             secondaryEmail: lead.secondaryEmail,
@@ -283,7 +284,7 @@ leadRouter.post('/:id/convert', async (req, res, next) => {
       })
       notifyFollowersAndAssignee({
         moduleName: 'leads', recordId: lead.id, assigneeId: lead.assignedTo,
-        title: `Lead converted: ${lead.firstName || ''} ${lead.lastName || ''}`.trim() || lead.company,
+        title: `Lead converted: ${lead.firstName || ''} ${lead.lastName || ''}`.trim() || lead.company || 'Lead',
         message: newValue,
         link: result.potential ? `/potentials/${result.potential.id}` : `/leads/${lead.id}`,
         companyId: req.user!.companyId, actorId: req.user!.userId,

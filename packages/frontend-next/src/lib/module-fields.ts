@@ -76,9 +76,9 @@ export const fieldConfigs: Record<string, ModuleField[]> = {
   ],
   leads: [
     { name: 'salutation', type: 'select' },
-    { name: 'firstName', type: 'text', required: true },
-    { name: 'lastName', type: 'text', required: true },
-    { name: 'company', type: 'text', required: true },
+    { name: 'firstName', type: 'text' },
+    { name: 'lastName', type: 'text' },
+    { name: 'company', type: 'text' },
     { name: 'assignedTo', type: 'user-select', required: true },
     { name: 'title', type: 'text' },
     { name: 'email', type: 'email' },

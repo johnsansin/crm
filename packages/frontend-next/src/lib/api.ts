@@ -871,4 +871,9 @@ export const api = {
   aiSuggestActions: (recordId: string) => request<{ data: any }>('/ai/suggest-actions', { method: 'POST', body: JSON.stringify({ recordId }) }),
   aiGenerateEmail: (data: any) => request<{ data: any }>('/ai/generate-email', { method: 'POST', body: JSON.stringify(data) }),
   aiInsights: () => request<{ data: any }>('/ai/insights'),
+
+  // ---- WhatsApp ----
+  whatsappStatus: (scope: 'platform' | 'organisation') => request<any>(`/whatsapp/${scope}`),
+  whatsappConnect: (scope: 'platform' | 'organisation') => request<any>(`/whatsapp/${scope}/connect`, { method: 'POST' }),
+  whatsappDisconnect: (scope: 'platform' | 'organisation') => request<any>(`/whatsapp/${scope}`, { method: 'DELETE' }),
 }
