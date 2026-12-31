@@ -21,6 +21,79 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'how-to-set-up-a-crm',
+    cover: '/blog/how-to-set-up-a-crm.svg',
+    title: 'How to Set Up a CRM for Your Small Business (Step by Step)',
+    excerpt: 'Setting up a CRM does not have to be a big project. This step-by-step guide shows how to define your pipeline, import contacts, connect your channels, and get your team using it in the first week.',
+    description: 'A practical step-by-step guide to setting up a CRM for a small business: define goals, configure your pipeline, import contacts, connect email and channels, automate follow-ups, and measure adoption.',
+    category: 'CRM Basics',
+    date: 'December 30, 2026',
+    isoDate: '2026-12-30',
+    readTime: '9 min read',
+    keywords: ['how to set up a CRM', 'CRM setup checklist', 'small business CRM setup', 'CRM implementation steps', 'configure CRM pipeline'],
+    author: 'Sajjad Hussain',
+    authorRole: 'Founder, BizForce CRM',
+    sections: [
+      {
+        heading: 'Start With the Outcome, Not the Settings',
+        paragraphs: [
+          'The fastest way to get lost in a CRM setup is to start by exploring every setting. A better approach is to decide what problem the CRM must solve in the first month. For most small businesses that is one of three things: stop losing follow-ups, see a clear sales pipeline, or keep customer conversations in one place.',
+          'Pick one primary outcome and one or two supporting ones. Write them down before you configure anything. This becomes your setup checklist and, later, the yardstick for whether the CRM is actually helping.',
+          'It also keeps the rollout small. A CRM that solves one real problem on day one gets used. A CRM configured to solve every possible problem someday usually gets ignored.',
+        ],
+      },
+      {
+        heading: 'Step 1: Map Your Real Sales Process',
+        paragraphs: [
+          'Before creating fields or importing data, sketch how a lead becomes a customer in your business today. Keep it honest and simple: where leads come from, what qualifies them, the stages a deal moves through, and what "won" or "lost" means.',
+          'Turn that sketch into pipeline stages with plain names your team already uses. Five to seven stages are usually enough. If two stages would trigger the same action from a salesperson, they should probably be one stage.',
+          'Define the minimum information needed at each stage. For example, a new lead might only need a name and contact detail, while a qualified deal needs a value, an expected close date, and a next step. Requiring only what matters keeps data clean without slowing people down.',
+        ],
+      },
+      {
+        heading: 'Step 2: Clean and Import Your Contacts',
+        paragraphs: [
+          'Gather contacts from the places they live now: spreadsheets, email inboxes, old tools, and business cards. Put them into a single CSV, then clean the obvious issues before importing. Remove duplicates, standardise phone number formats, and make sure every row has at least one reliable identifier such as an email address or phone number.',
+          'Import a small sample first, around 20 to 50 records, and check the result. Confirm names, companies, emails, and owners landed in the right fields. A small test catches mapping mistakes before they affect your whole database.',
+          'When the sample looks right, import the full list and assign owners. Every active contact should have someone responsible for it, otherwise follow-ups fall into the gap between "everyone" and "no one".',
+        ],
+      },
+      {
+        heading: 'Step 3: Connect Email, Calendar, and Channels',
+        paragraphs: [
+          'A CRM becomes useful when it captures activity automatically. Connect the business email inbox so conversations attach to the right contact. Connect calendars so meetings show up without manual entry. If you use calls, forms, or chat, connect those channels next.',
+          'The goal is to reduce typing, not create more of it. When emails and meetings log themselves, your team spends time selling instead of updating records, and managers can trust that the timeline reflects reality.',
+          'Set up a shared inbox or routing rule for new enquiries. New leads should land in the CRM and notify the right person immediately, because response speed is one of the easiest wins a CRM can deliver.',
+        ],
+      },
+      {
+        heading: 'Step 4: Automate the First Follow-Ups',
+        paragraphs: [
+          'Start with a few automations that prevent obvious drops. A new lead can trigger an owner assignment, a welcome email, and a task to follow up within a set time. A deal that sits idle for several days can trigger a reminder. A won deal can trigger an onboarding task.',
+          'Keep automations simple and visible at first. Each one should have a clear trigger, a clear action, and an owner who can review the result. You can add complexity later, after the basics are reliable.',
+          'Test every automation with a real record before turning it on for the whole team. A broken welcome email or a misrouted lead damages trust quickly, and trust is hard to rebuild during a rollout.',
+        ],
+      },
+      {
+        heading: 'Step 5: Train for the Daily Workflow',
+        paragraphs: [
+          'Train people on the few actions they will do every day: add or update a contact, move a deal, log an outcome, and complete a follow-up task. A short role-based walkthrough beats a long feature tour.',
+          'Create a simple "definition of done" for records. For example, every deal must have an owner, stage, value, and next step date. When the rule is clear, reports become useful and managers do not have to chase missing details.',
+          'Run the first week as a guided pilot. Review the pipeline together, fix confusing stages, and answer questions while the habit is forming. Small adjustments in week one prevent messy data in month three.',
+        ],
+      },
+      {
+        heading: 'Step 6: Check the Numbers and Improve',
+        paragraphs: [
+          'After the first couple of weeks, review a handful of signals: are new leads being captured, are follow-up tasks completed on time, do deals have next steps, and can you see pipeline value by stage? These checks show whether the CRM is part of the workflow or just another login.',
+          'Ask the team where the CRM feels slow or confusing. Friction usually points to a field that should be optional, a stage that is unclear, or an automation that needs tuning. Fix those issues quickly so the system keeps earning trust.',
+          'Once the basics are stable, add the next layer: reports, lead scoring, templates, or deeper integrations. A CRM setup is not a one-day event. It is a small system you improve as your process becomes clearer.',
+          'If you want a low-risk way to start, set up BizForce CRM with your real pipeline and a small set of contacts, then expand once the daily workflow feels natural.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'crm-adoption-guide',
     cover: '/blog/crm-adoption-guide.svg',
     title: 'How to Get Your Team to Actually Use the CRM (Adoption Guide)',

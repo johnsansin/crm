@@ -15,6 +15,16 @@ export interface BlogSummary {
 
 export const blogSummaries: BlogSummary[] = [
   {
+    slug: 'how-to-set-up-a-crm',
+    cover: '/blog/how-to-set-up-a-crm.svg',
+    title: 'How to Set Up a CRM for Your Small Business (Step by Step)',
+    excerpt: 'Setting up a CRM does not have to be a big project. This step-by-step guide shows how to define your pipeline, import contacts, connect your channels, and get your team using it in the first week.',
+    category: 'CRM Basics',
+    date: 'December 30, 2026',
+    isoDate: '2026-12-30',
+    readTime: '9 min read',
+  },
+  {
     slug: 'how-to-import-contacts-into-crm',
     cover: '/blog/how-to-import-contacts-into-crm.svg',
     title: 'How to Import Contacts into a CRM Without Creating Duplicates',
