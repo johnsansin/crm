@@ -33,6 +33,7 @@ export async function whatsappStatus(scope: string) {
 
 async function openSocket(scope: string, s: Session) {
   const ba = await loadBaileys()
+  const { version } = await ba.fetchLatestBaileysVersion().catch(() => ({ version: undefined as any }))
   const read = async (name: string) => {
     const row = await prisma.whatsAppAuth.findUnique({ where: { scope_name: { scope, name } } })
     return row ? JSON.parse(decryptAuth(scope, name, row.encrypted), ba.BufferJSON.reviver) : null
@@ -52,6 +53,7 @@ async function openSocket(scope: string, s: Session) {
   const creds = await read('creds') || ba.initAuthCreds()
   if (!s.active) return
   const socket = ba.default({
+    version,
     auth: { creds, keys: {
       get: async (type: string, ids: string[]) => {
         const result: Record<string, any> = {}
