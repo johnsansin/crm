@@ -872,6 +872,31 @@ export const api = {
   aiGenerateEmail: (data: any) => request<{ data: any }>('/ai/generate-email', { method: 'POST', body: JSON.stringify(data) }),
   aiInsights: () => request<{ data: any }>('/ai/insights'),
 
+  // ---- GL / Finance ----
+  glMeta: () => request<any>('/gl/meta'),
+  glAccounts: (params?: Record<string, string>) => request<{ data: any[] }>(`/gl/accounts${params ? `?${new URLSearchParams(params)}` : ''}`),
+  glCreateAccount: (data: any) => request<any>('/gl/accounts', { method: 'POST', body: JSON.stringify(data) }),
+  glUpdateAccount: (id: string, data: any) => request<any>(`/gl/accounts/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  glDeleteAccount: (id: string) => request<any>(`/gl/accounts/${id}`, { method: 'DELETE' }),
+  glVouchers: (params?: Record<string, string>) => request<any>(`/gl/vouchers${params ? `?${new URLSearchParams(params)}` : ''}`),
+  glVoucher: (id: string) => request<any>(`/gl/vouchers/${id}`),
+  glCreateVoucher: (data: any) => request<any>('/gl/vouchers', { method: 'POST', body: JSON.stringify(data) }),
+  glUpdateVoucher: (id: string, data: any) => request<any>(`/gl/vouchers/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  glPostVoucher: (id: string) => request<any>(`/gl/vouchers/${id}/post`, { method: 'POST' }),
+  glUnlockVoucher: (id: string) => request<any>(`/gl/vouchers/${id}/unlock`, { method: 'POST' }),
+  glReport: (params?: { accountId?: string; from?: string; to?: string }) => {
+    const q = new URLSearchParams()
+    if (params?.accountId) q.set('accountId', params.accountId)
+    if (params?.from) q.set('from', params.from)
+    if (params?.to) q.set('to', params.to)
+    const qs = q.toString()
+    return request<any>(`/gl/report${qs ? `?${qs}` : ''}`)
+  },
+  glDeleteVoucher: (id: string) => request<any>(`/gl/vouchers/${id}`, { method: 'DELETE' }),
+  glReceivables: () => request<any>('/gl/receivables'),
+  invoiceGlPost: (invoiceId: string) => request<any>(`/invoices/${invoiceId}/gl-post`, { method: 'POST' }),
+  invoiceGlRevert: (invoiceId: string) => request<any>(`/invoices/${invoiceId}/gl-revert`, { method: 'POST' }),
+
   // ---- WhatsApp ----
   whatsappStatus: (scope: 'platform' | 'organisation') => request<any>(`/whatsapp/${scope}`),
   whatsappConnect: (scope: 'platform' | 'organisation') => request<any>(`/whatsapp/${scope}/connect`, { method: 'POST' }),

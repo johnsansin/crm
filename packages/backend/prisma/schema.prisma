@@ -951,6 +951,7 @@ model Invoice {
   contactId          String?
   salesOrderId       String?
   quoteId            String?
+  glVoucherId        String?
   billingStreet      String?   @db.VarChar(200)
   billingCity        String?   @db.VarChar(100)
   billingState       String?   @db.VarChar(100)
@@ -965,6 +966,7 @@ model Invoice {
   shippingPoBox      String?   @db.VarChar(50)
   assignedTo         String?
   createdBy          String?
+  updatedBy          String?
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
 
@@ -3091,4 +3093,79 @@ model WhatsAppAuth {
   connection WhatsAppConnection @relation(fields: [scope], references: [scope], onDelete: Cascade)
 
   @@id([scope, name])
+}
+
+model ChartOfAccount {
+  id             String            @id @default(uuid())
+  code           String            @db.VarChar(50)
+  name           String            @db.VarChar(200)
+  accountType    String            @db.VarChar(30)
+  subType        String?           @db.VarChar(100)
+  normalBalance  String            @default("DEBIT") @db.VarChar(10)
+  description    String?           @db.Text
+  parentId       String?
+  parent         ChartOfAccount?   @relation("GLAccountHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children       ChartOfAccount[]  @relation("GLAccountHierarchy")
+  isSystem       Boolean           @default(false)
+  isActive       Boolean           @default(true)
+  companyId      String?
+  createdBy      String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  voucherLines   GLVoucherLine[]
+
+  @@unique([companyId, code])
+  @@index([companyId, isActive])
+  @@index([companyId, accountType])
+}
+
+model GLVoucher {
+  id            String           @id @default(uuid())
+  voucherNo     String           @db.VarChar(50)
+  voucherType   String           @db.VarChar(30)
+  voucherDate   DateTime         @default(now())
+  reference     String?          @db.VarChar(200)
+  narration     String?          @db.Text
+  status        String           @default("DRAFT") @db.VarChar(20)
+  totalDebit    Decimal          @default(0) @db.Decimal(16, 2)
+  totalCredit   Decimal          @default(0) @db.Decimal(16, 2)
+  accountId     String?          @db.VarChar(100)
+  contactId     String?          @db.VarChar(100)
+  productId     String?          @db.VarChar(100)
+  vendorId      String?          @db.VarChar(100)
+  employeeId    String?          @db.VarChar(100)
+  postedAt      DateTime?
+  postedBy      String?
+  companyId     String?
+  createdBy     String?
+  updatedBy     String?
+  sourceInvoiceId String?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  lines         GLVoucherLine[]
+
+  @@unique([companyId, voucherNo])
+  @@index([companyId, voucherDate])
+  @@index([companyId, voucherType])
+  @@index([companyId, status])
+}
+
+model GLVoucherLine {
+  id            String           @id @default(uuid())
+  voucherId     String
+  voucher       GLVoucher        @relation(fields: [voucherId], references: [id], onDelete: Cascade)
+  glAccountId   String
+  glAccount     ChartOfAccount   @relation(fields: [glAccountId], references: [id], onDelete: Restrict)
+  lineNumber    Int              @default(0)
+  description   String?          @db.VarChar(300)
+  debit         Decimal          @default(0) @db.Decimal(16, 2)
+  credit        Decimal          @default(0) @db.Decimal(16, 2)
+  accountId     String?          @db.VarChar(100)
+  productId     String?          @db.VarChar(100)
+  companyId     String?
+  createdAt     DateTime         @default(now())
+
+  @@index([voucherId])
+  @@index([glAccountId])
+  @@index([companyId, glAccountId])
 }

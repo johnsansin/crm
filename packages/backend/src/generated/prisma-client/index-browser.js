@@ -965,6 +965,7 @@ exports.Prisma.InvoiceScalarFieldEnum = {
   contactId: 'contactId',
   salesOrderId: 'salesOrderId',
   quoteId: 'quoteId',
+  glVoucherId: 'glVoucherId',
   billingStreet: 'billingStreet',
   billingCity: 'billingCity',
   billingState: 'billingState',
@@ -979,6 +980,7 @@ exports.Prisma.InvoiceScalarFieldEnum = {
   shippingPoBox: 'shippingPoBox',
   assignedTo: 'assignedTo',
   createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   paymentTerms: 'paymentTerms',
@@ -2678,6 +2680,76 @@ exports.Prisma.NewsletterSubscriberScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.WhatsAppConnectionScalarFieldEnum = {
+  scope: 'scope',
+  enabled: 'enabled',
+  phone: 'phone',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.WhatsAppAuthScalarFieldEnum = {
+  scope: 'scope',
+  name: 'name',
+  encrypted: 'encrypted'
+};
+
+exports.Prisma.ChartOfAccountScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  accountType: 'accountType',
+  subType: 'subType',
+  normalBalance: 'normalBalance',
+  description: 'description',
+  parentId: 'parentId',
+  isSystem: 'isSystem',
+  isActive: 'isActive',
+  companyId: 'companyId',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.GLVoucherScalarFieldEnum = {
+  id: 'id',
+  voucherNo: 'voucherNo',
+  voucherType: 'voucherType',
+  voucherDate: 'voucherDate',
+  reference: 'reference',
+  narration: 'narration',
+  status: 'status',
+  totalDebit: 'totalDebit',
+  totalCredit: 'totalCredit',
+  accountId: 'accountId',
+  contactId: 'contactId',
+  productId: 'productId',
+  vendorId: 'vendorId',
+  employeeId: 'employeeId',
+  postedAt: 'postedAt',
+  postedBy: 'postedBy',
+  companyId: 'companyId',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  sourceInvoiceId: 'sourceInvoiceId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.GLVoucherLineScalarFieldEnum = {
+  id: 'id',
+  voucherId: 'voucherId',
+  glAccountId: 'glAccountId',
+  lineNumber: 'lineNumber',
+  description: 'description',
+  debit: 'debit',
+  credit: 'credit',
+  accountId: 'accountId',
+  productId: 'productId',
+  companyId: 'companyId',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2873,7 +2945,12 @@ exports.Prisma.ModelName = {
   WebhookEndpoint: 'WebhookEndpoint',
   WebhookLog: 'WebhookLog',
   WebsiteEnquiry: 'WebsiteEnquiry',
-  NewsletterSubscriber: 'NewsletterSubscriber'
+  NewsletterSubscriber: 'NewsletterSubscriber',
+  WhatsAppConnection: 'WhatsAppConnection',
+  WhatsAppAuth: 'WhatsAppAuth',
+  ChartOfAccount: 'ChartOfAccount',
+  GLVoucher: 'GLVoucher',
+  GLVoucherLine: 'GLVoucherLine'
 };
 
 /**

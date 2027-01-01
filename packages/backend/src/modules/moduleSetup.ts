@@ -471,6 +471,26 @@ const modules: Record<string, ModuleConfig> = {
     searchFields: ['role'],
     listFields: ['role', 'allocationPercent', 'hourlyRate', 'startDate'],
     relatedModules: ['projects']
+  },
+  chartofaccounts: {
+    modelName: '',
+    label: 'Chart of Accounts',
+    parent: 'Finance',
+    icon: 'BookOpen',
+    sequence: 160,
+    searchFields: ['code', 'name'],
+    listFields: ['code', 'name', 'accountType', 'balance'],
+    relatedModules: ['glvouchers']
+  },
+  glvouchers: {
+    modelName: '',
+    label: 'GL Vouchers',
+    parent: 'Finance',
+    icon: 'Receipt',
+    sequence: 161,
+    searchFields: ['voucherNo', 'reference', 'narration'],
+    listFields: ['voucherNo', 'voucherType', 'voucherDate', 'totalDebit', 'status'],
+    relatedModules: ['chartofaccounts']
   }
 }
 

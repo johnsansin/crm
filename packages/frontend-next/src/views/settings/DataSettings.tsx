@@ -15,7 +15,7 @@ const MODULES = [
   'accounts', 'contacts', 'leads', 'potentials', 'campaigns', 'products', 'services',
   'vendors', 'pricebooks', 'quotes', 'salesorders', 'purchaseorders', 'invoices',
   'tickets', 'faq', 'projects', 'projecttasks', 'projectmilestones', 'assets',
-  'servicecontracts', 'smsnotifier',
+  'servicecontracts', 'smsnotifier', 'chartofaccounts', 'glvouchers',
 ]
 
 export function DataSettings() {

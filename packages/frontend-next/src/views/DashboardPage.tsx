@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils'
 import { useOrgSettings, formatDateTime, weekDayNames, orgCurrency, orgCurrencySymbol, orgLocale } from '@/lib/org-format'
 import { useViewableModules } from '@/lib/permissions'
 import { t } from '@/lib/i18n'
+import { NewYear2027Doodle } from '@/components/NewYear2027Doodle'
 
 const statCards = [
   { module: 'accounts', label: 'Accounts', icon: Building2, tile: 'bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400' },
@@ -300,6 +301,7 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-4">
+      <NewYear2027Doodle compact />
       {/* Welcome header */}
       <Card className="border-0 bg-gradient-to-r from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 shadow-sm">
         <CardContent className="p-5 sm:p-6">

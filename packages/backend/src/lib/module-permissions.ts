@@ -9,6 +9,7 @@ export const PERMISSION_MODULES = [
   'emailtemplates', 'email-sequences', 'projects', 'projecttasks', 'projectmilestones', 'assets',
   'servicecontracts', 'smsnotifier', 'receipts', 'payments', 'recurringinvoices',
   'calllogs', 'reports', 'mailboxes', 'rssfeeds', 'timeentries', 'projectresources', 'ai', 'landingpages',
+  'chartofaccounts', 'glvouchers',
   'social', ...socialForcePermissionModules, 'webhooks', 'support',
 ] as const
 

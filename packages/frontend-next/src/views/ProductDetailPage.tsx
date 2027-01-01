@@ -292,6 +292,15 @@ export function ProductDetailPage() {
     return stored.length ? stored : PRODUCT_CATEGORIES
   }, [categoryPicklistQuery.data])
 
+  const glAccountsQuery = useQuery({
+    queryKey: ['gl', 'accounts', 'active'],
+    queryFn: () => api.glAccounts({ status: 'active' }).catch(() => ({ data: [] })),
+  })
+  const glAccountOptions = useMemo(() => {
+    const codes = (glAccountsQuery.data?.data || []).map((a: any) => a.code).filter(Boolean)
+    return codes.length ? codes : GL_ACCOUNTS
+  }, [glAccountsQuery.data])
+
   useEffect(() => {
     if (record) {
       const images = Array.isArray(record.images)
@@ -560,16 +569,19 @@ export function ProductDetailPage() {
 
   const fieldGrid = (fields: FieldDef[]) => (
     <div className="grid gap-x-4 gap-y-4 md:grid-cols-2 xl:grid-cols-4">
-      {fields.map(f => (
-        <div key={f.key} className={SPAN_CLASS[f.span || 1]}>
-          {editing ? renderField(f) : (
-            <div className="space-y-1">
-              <label className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{f.label}</label>
-              <div className="text-sm">{renderValue(f)}</div>
-            </div>
-          )}
-        </div>
-      ))}
+      {fields.map(raw => {
+        const f = raw.key === 'glAccount' ? { ...raw, options: glAccountOptions } : raw
+        return (
+          <div key={f.key} className={SPAN_CLASS[f.span || 1]}>
+            {editing ? renderField(f) : (
+              <div className="space-y-1">
+                <label className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{f.label}</label>
+                <div className="text-sm">{renderValue(f)}</div>
+              </div>
+            )}
+          </div>
+        )
+      })}
     </div>
   )
 

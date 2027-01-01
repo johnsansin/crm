@@ -65,6 +65,7 @@ import { PERMISSION_MODULES } from './lib/module-permissions'
 import { setupSupportWebSocket } from './lib/support-websocket'
 import { authMiddleware } from './middleware/auth'
 import { posRouter } from './modules/pos.routes'
+import { glRouter } from './modules/gl.routes'
 
 const app = express()
 // Nginx is the single trusted reverse proxy. This keeps rate limiting keyed to
@@ -236,6 +237,10 @@ app.use('/api', extrasRouter)
 app.use('/api/pbx', pbxRouter)
 app.use('/api/users', userRouter)
 app.use('/api/company', companyRouter)
+// The invoices router must be mounted before the /api-wide rbacRouter gate —
+// its router-level authMiddleware would otherwise reject the signed, tokenless
+// PDF links emailed to customers (`/api/invoices/:id/pdf?key=…`) with 401.
+app.use('/api/invoices', invoicesRouter)
 app.use('/api', rbacRouter)
 app.use('/api', uploadRouter)
 // Mount the staff support inbox before the generic /api/admin router. Express
@@ -248,12 +253,12 @@ app.use('/api/settings', settingsRouter)
 app.use('/api/webforms', webformRouter)
 app.use('/api/quotations', quotationsRouter)
 app.use('/api/salesorders', salesOrdersRouter)
-app.use('/api/invoices', invoicesRouter)
 app.use('/api/purchaseorders', purchaseOrdersRouter)
 app.use('/api/calendar', calendarRouter)
 app.use('/api/records', recordRouter)
 app.use('/api/leads', leadRouter)
 app.use('/api/pos', posRouter)
+app.use('/api/gl', glRouter)
 app.use('/api/presence', presenceRouter)
 app.use('/api/chat', chatRouter)
 app.use('/api/dashboard', dashboardRouter)

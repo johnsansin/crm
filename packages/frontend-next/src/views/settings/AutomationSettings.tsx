@@ -23,7 +23,7 @@ const MODULES = [
   'accounts', 'contacts', 'leads', 'potentials', 'campaigns', 'products', 'services',
   'vendors', 'pricebooks', 'quotes', 'salesorders', 'purchaseorders', 'invoices',
   'tickets', 'faq', 'documents', 'projects', 'projecttasks', 'projectmilestones',
-  'assets', 'servicecontracts', 'smsnotifier',
+  'assets', 'servicecontracts', 'smsnotifier', 'chartofaccounts', 'glvouchers',
 ]
 
 const TRIGGER_TYPES = [

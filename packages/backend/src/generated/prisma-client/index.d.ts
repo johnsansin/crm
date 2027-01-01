@@ -693,6 +693,31 @@ export type WebsiteEnquiry = $Result.DefaultSelection<Prisma.$WebsiteEnquiryPayl
  * 
  */
 export type NewsletterSubscriber = $Result.DefaultSelection<Prisma.$NewsletterSubscriberPayload>
+/**
+ * Model WhatsAppConnection
+ * 
+ */
+export type WhatsAppConnection = $Result.DefaultSelection<Prisma.$WhatsAppConnectionPayload>
+/**
+ * Model WhatsAppAuth
+ * 
+ */
+export type WhatsAppAuth = $Result.DefaultSelection<Prisma.$WhatsAppAuthPayload>
+/**
+ * Model ChartOfAccount
+ * 
+ */
+export type ChartOfAccount = $Result.DefaultSelection<Prisma.$ChartOfAccountPayload>
+/**
+ * Model GLVoucher
+ * 
+ */
+export type GLVoucher = $Result.DefaultSelection<Prisma.$GLVoucherPayload>
+/**
+ * Model GLVoucherLine
+ * 
+ */
+export type GLVoucherLine = $Result.DefaultSelection<Prisma.$GLVoucherLinePayload>
 
 /**
  * Enums
@@ -2239,6 +2264,56 @@ export class PrismaClient<
     * ```
     */
   get newsletterSubscriber(): Prisma.NewsletterSubscriberDelegate<ExtArgs>;
+
+  /**
+   * `prisma.whatsAppConnection`: Exposes CRUD operations for the **WhatsAppConnection** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WhatsAppConnections
+    * const whatsAppConnections = await prisma.whatsAppConnection.findMany()
+    * ```
+    */
+  get whatsAppConnection(): Prisma.WhatsAppConnectionDelegate<ExtArgs>;
+
+  /**
+   * `prisma.whatsAppAuth`: Exposes CRUD operations for the **WhatsAppAuth** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WhatsAppAuths
+    * const whatsAppAuths = await prisma.whatsAppAuth.findMany()
+    * ```
+    */
+  get whatsAppAuth(): Prisma.WhatsAppAuthDelegate<ExtArgs>;
+
+  /**
+   * `prisma.chartOfAccount`: Exposes CRUD operations for the **ChartOfAccount** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ChartOfAccounts
+    * const chartOfAccounts = await prisma.chartOfAccount.findMany()
+    * ```
+    */
+  get chartOfAccount(): Prisma.ChartOfAccountDelegate<ExtArgs>;
+
+  /**
+   * `prisma.gLVoucher`: Exposes CRUD operations for the **GLVoucher** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more GLVouchers
+    * const gLVouchers = await prisma.gLVoucher.findMany()
+    * ```
+    */
+  get gLVoucher(): Prisma.GLVoucherDelegate<ExtArgs>;
+
+  /**
+   * `prisma.gLVoucherLine`: Exposes CRUD operations for the **GLVoucherLine** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more GLVoucherLines
+    * const gLVoucherLines = await prisma.gLVoucherLine.findMany()
+    * ```
+    */
+  get gLVoucherLine(): Prisma.GLVoucherLineDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -2815,7 +2890,12 @@ export namespace Prisma {
     WebhookEndpoint: 'WebhookEndpoint',
     WebhookLog: 'WebhookLog',
     WebsiteEnquiry: 'WebsiteEnquiry',
-    NewsletterSubscriber: 'NewsletterSubscriber'
+    NewsletterSubscriber: 'NewsletterSubscriber',
+    WhatsAppConnection: 'WhatsAppConnection',
+    WhatsAppAuth: 'WhatsAppAuth',
+    ChartOfAccount: 'ChartOfAccount',
+    GLVoucher: 'GLVoucher',
+    GLVoucherLine: 'GLVoucherLine'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -2831,7 +2911,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "role" | "rolePermission" | "userGroup" | "userGroupMember" | "userProfile" | "module" | "currency" | "customView" | "account" | "contact" | "lead" | "potential" | "potentialProduct" | "potentialStageHistory" | "campaign" | "product" | "productImage" | "leadProduct" | "leadService" | "service" | "vendor" | "priceBook" | "priceBookProduct" | "quote" | "quoteLineItem" | "quoteStageHistory" | "salesOrder" | "salesOrderLineItem" | "purchaseOrder" | "purchaseOrderLineItem" | "invoice" | "invoiceLineItem" | "ticket" | "faq" | "document" | "email" | "emailTemplate" | "project" | "projectTask" | "projectMilestone" | "asset" | "serviceContract" | "smsNotifier" | "comment" | "tag" | "attachment" | "auditLog" | "relatedList" | "currencyInfo" | "taxInfo" | "chatConversation" | "chatParticipant" | "chatMessage" | "supportConversation" | "supportMessage" | "supportAuditEvent" | "company" | "socialForcePost" | "socialForceAccount" | "socialForceConnection" | "socialForceBrand" | "socialForceEvent" | "ssoConfig" | "subscriptionModel" | "loginLog" | "pendingRegistration" | "sequenceNumber" | "orgSetting" | "globalSetting" | "customField" | "customFieldValue" | "picklistOption" | "sharingRule" | "permissionProfile" | "workflow" | "scheduledTask" | "webform" | "notification" | "announcement" | "holiday" | "activity" | "follow" | "receipt" | "payment" | "recurringInvoice" | "portalUser" | "aiPrompt" | "aiLog" | "leadCandidate" | "translation" | "mailbox" | "emailToTicketRule" | "callLog" | "googleAccount" | "report" | "rssFeed" | "rssEntry" | "moduleLayout" | "picklistDependency" | "apiKey" | "competitor" | "potentialCompetitor" | "timeEntry" | "stageProbability" | "quantityDiscount" | "ticketComment" | "escalationHistory" | "projectResource" | "workflowLog" | "dashboardWidget" | "reportSchedule" | "scorecard" | "emailCampaign" | "emailCampaignRecipient" | "emailSequence" | "emailSequenceStep" | "leadSequenceEnrollment" | "emailConversation" | "emailMessage" | "emailEvent" | "emailReply" | "leadEmailActivity" | "emailSuppression" | "smsTemplate" | "chatWidget" | "chatSession" | "chatSessionMessage" | "landingPage" | "landingPageSubmission" | "socialMediaProfile" | "socialMediaPost" | "webhookEndpoint" | "webhookLog" | "websiteEnquiry" | "newsletterSubscriber"
+      modelProps: "user" | "role" | "rolePermission" | "userGroup" | "userGroupMember" | "userProfile" | "module" | "currency" | "customView" | "account" | "contact" | "lead" | "potential" | "potentialProduct" | "potentialStageHistory" | "campaign" | "product" | "productImage" | "leadProduct" | "leadService" | "service" | "vendor" | "priceBook" | "priceBookProduct" | "quote" | "quoteLineItem" | "quoteStageHistory" | "salesOrder" | "salesOrderLineItem" | "purchaseOrder" | "purchaseOrderLineItem" | "invoice" | "invoiceLineItem" | "ticket" | "faq" | "document" | "email" | "emailTemplate" | "project" | "projectTask" | "projectMilestone" | "asset" | "serviceContract" | "smsNotifier" | "comment" | "tag" | "attachment" | "auditLog" | "relatedList" | "currencyInfo" | "taxInfo" | "chatConversation" | "chatParticipant" | "chatMessage" | "supportConversation" | "supportMessage" | "supportAuditEvent" | "company" | "socialForcePost" | "socialForceAccount" | "socialForceConnection" | "socialForceBrand" | "socialForceEvent" | "ssoConfig" | "subscriptionModel" | "loginLog" | "pendingRegistration" | "sequenceNumber" | "orgSetting" | "globalSetting" | "customField" | "customFieldValue" | "picklistOption" | "sharingRule" | "permissionProfile" | "workflow" | "scheduledTask" | "webform" | "notification" | "announcement" | "holiday" | "activity" | "follow" | "receipt" | "payment" | "recurringInvoice" | "portalUser" | "aiPrompt" | "aiLog" | "leadCandidate" | "translation" | "mailbox" | "emailToTicketRule" | "callLog" | "googleAccount" | "report" | "rssFeed" | "rssEntry" | "moduleLayout" | "picklistDependency" | "apiKey" | "competitor" | "potentialCompetitor" | "timeEntry" | "stageProbability" | "quantityDiscount" | "ticketComment" | "escalationHistory" | "projectResource" | "workflowLog" | "dashboardWidget" | "reportSchedule" | "scorecard" | "emailCampaign" | "emailCampaignRecipient" | "emailSequence" | "emailSequenceStep" | "leadSequenceEnrollment" | "emailConversation" | "emailMessage" | "emailEvent" | "emailReply" | "leadEmailActivity" | "emailSuppression" | "smsTemplate" | "chatWidget" | "chatSession" | "chatSessionMessage" | "landingPage" | "landingPageSubmission" | "socialMediaProfile" | "socialMediaPost" | "webhookEndpoint" | "webhookLog" | "websiteEnquiry" | "newsletterSubscriber" | "whatsAppConnection" | "whatsAppAuth" | "chartOfAccount" | "gLVoucher" | "gLVoucherLine"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -12355,6 +12435,356 @@ export namespace Prisma {
           }
         }
       }
+      WhatsAppConnection: {
+        payload: Prisma.$WhatsAppConnectionPayload<ExtArgs>
+        fields: Prisma.WhatsAppConnectionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WhatsAppConnectionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppConnectionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WhatsAppConnectionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppConnectionPayload>
+          }
+          findFirst: {
+            args: Prisma.WhatsAppConnectionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppConnectionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WhatsAppConnectionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppConnectionPayload>
+          }
+          findMany: {
+            args: Prisma.WhatsAppConnectionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppConnectionPayload>[]
+          }
+          create: {
+            args: Prisma.WhatsAppConnectionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppConnectionPayload>
+          }
+          createMany: {
+            args: Prisma.WhatsAppConnectionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.WhatsAppConnectionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppConnectionPayload>[]
+          }
+          delete: {
+            args: Prisma.WhatsAppConnectionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppConnectionPayload>
+          }
+          update: {
+            args: Prisma.WhatsAppConnectionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppConnectionPayload>
+          }
+          deleteMany: {
+            args: Prisma.WhatsAppConnectionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WhatsAppConnectionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.WhatsAppConnectionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppConnectionPayload>
+          }
+          aggregate: {
+            args: Prisma.WhatsAppConnectionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWhatsAppConnection>
+          }
+          groupBy: {
+            args: Prisma.WhatsAppConnectionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WhatsAppConnectionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WhatsAppConnectionCountArgs<ExtArgs>
+            result: $Utils.Optional<WhatsAppConnectionCountAggregateOutputType> | number
+          }
+        }
+      }
+      WhatsAppAuth: {
+        payload: Prisma.$WhatsAppAuthPayload<ExtArgs>
+        fields: Prisma.WhatsAppAuthFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WhatsAppAuthFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppAuthPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WhatsAppAuthFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppAuthPayload>
+          }
+          findFirst: {
+            args: Prisma.WhatsAppAuthFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppAuthPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WhatsAppAuthFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppAuthPayload>
+          }
+          findMany: {
+            args: Prisma.WhatsAppAuthFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppAuthPayload>[]
+          }
+          create: {
+            args: Prisma.WhatsAppAuthCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppAuthPayload>
+          }
+          createMany: {
+            args: Prisma.WhatsAppAuthCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.WhatsAppAuthCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppAuthPayload>[]
+          }
+          delete: {
+            args: Prisma.WhatsAppAuthDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppAuthPayload>
+          }
+          update: {
+            args: Prisma.WhatsAppAuthUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppAuthPayload>
+          }
+          deleteMany: {
+            args: Prisma.WhatsAppAuthDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WhatsAppAuthUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.WhatsAppAuthUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhatsAppAuthPayload>
+          }
+          aggregate: {
+            args: Prisma.WhatsAppAuthAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWhatsAppAuth>
+          }
+          groupBy: {
+            args: Prisma.WhatsAppAuthGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WhatsAppAuthGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WhatsAppAuthCountArgs<ExtArgs>
+            result: $Utils.Optional<WhatsAppAuthCountAggregateOutputType> | number
+          }
+        }
+      }
+      ChartOfAccount: {
+        payload: Prisma.$ChartOfAccountPayload<ExtArgs>
+        fields: Prisma.ChartOfAccountFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ChartOfAccountFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChartOfAccountPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ChartOfAccountFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChartOfAccountPayload>
+          }
+          findFirst: {
+            args: Prisma.ChartOfAccountFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChartOfAccountPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ChartOfAccountFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChartOfAccountPayload>
+          }
+          findMany: {
+            args: Prisma.ChartOfAccountFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChartOfAccountPayload>[]
+          }
+          create: {
+            args: Prisma.ChartOfAccountCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChartOfAccountPayload>
+          }
+          createMany: {
+            args: Prisma.ChartOfAccountCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ChartOfAccountCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChartOfAccountPayload>[]
+          }
+          delete: {
+            args: Prisma.ChartOfAccountDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChartOfAccountPayload>
+          }
+          update: {
+            args: Prisma.ChartOfAccountUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChartOfAccountPayload>
+          }
+          deleteMany: {
+            args: Prisma.ChartOfAccountDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ChartOfAccountUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ChartOfAccountUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChartOfAccountPayload>
+          }
+          aggregate: {
+            args: Prisma.ChartOfAccountAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateChartOfAccount>
+          }
+          groupBy: {
+            args: Prisma.ChartOfAccountGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ChartOfAccountGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ChartOfAccountCountArgs<ExtArgs>
+            result: $Utils.Optional<ChartOfAccountCountAggregateOutputType> | number
+          }
+        }
+      }
+      GLVoucher: {
+        payload: Prisma.$GLVoucherPayload<ExtArgs>
+        fields: Prisma.GLVoucherFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.GLVoucherFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.GLVoucherFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherPayload>
+          }
+          findFirst: {
+            args: Prisma.GLVoucherFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.GLVoucherFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherPayload>
+          }
+          findMany: {
+            args: Prisma.GLVoucherFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherPayload>[]
+          }
+          create: {
+            args: Prisma.GLVoucherCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherPayload>
+          }
+          createMany: {
+            args: Prisma.GLVoucherCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.GLVoucherCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherPayload>[]
+          }
+          delete: {
+            args: Prisma.GLVoucherDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherPayload>
+          }
+          update: {
+            args: Prisma.GLVoucherUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherPayload>
+          }
+          deleteMany: {
+            args: Prisma.GLVoucherDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.GLVoucherUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.GLVoucherUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherPayload>
+          }
+          aggregate: {
+            args: Prisma.GLVoucherAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateGLVoucher>
+          }
+          groupBy: {
+            args: Prisma.GLVoucherGroupByArgs<ExtArgs>
+            result: $Utils.Optional<GLVoucherGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.GLVoucherCountArgs<ExtArgs>
+            result: $Utils.Optional<GLVoucherCountAggregateOutputType> | number
+          }
+        }
+      }
+      GLVoucherLine: {
+        payload: Prisma.$GLVoucherLinePayload<ExtArgs>
+        fields: Prisma.GLVoucherLineFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.GLVoucherLineFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherLinePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.GLVoucherLineFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherLinePayload>
+          }
+          findFirst: {
+            args: Prisma.GLVoucherLineFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherLinePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.GLVoucherLineFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherLinePayload>
+          }
+          findMany: {
+            args: Prisma.GLVoucherLineFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherLinePayload>[]
+          }
+          create: {
+            args: Prisma.GLVoucherLineCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherLinePayload>
+          }
+          createMany: {
+            args: Prisma.GLVoucherLineCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.GLVoucherLineCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherLinePayload>[]
+          }
+          delete: {
+            args: Prisma.GLVoucherLineDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherLinePayload>
+          }
+          update: {
+            args: Prisma.GLVoucherLineUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherLinePayload>
+          }
+          deleteMany: {
+            args: Prisma.GLVoucherLineDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.GLVoucherLineUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.GLVoucherLineUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GLVoucherLinePayload>
+          }
+          aggregate: {
+            args: Prisma.GLVoucherLineAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateGLVoucherLine>
+          }
+          groupBy: {
+            args: Prisma.GLVoucherLineGroupByArgs<ExtArgs>
+            result: $Utils.Optional<GLVoucherLineGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.GLVoucherLineCountArgs<ExtArgs>
+            result: $Utils.Optional<GLVoucherLineCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -13721,6 +14151,108 @@ export namespace Prisma {
    */
   export type WebhookEndpointCountOutputTypeCountLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: WebhookLogWhereInput
+  }
+
+
+  /**
+   * Count Type WhatsAppConnectionCountOutputType
+   */
+
+  export type WhatsAppConnectionCountOutputType = {
+    auth: number
+  }
+
+  export type WhatsAppConnectionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    auth?: boolean | WhatsAppConnectionCountOutputTypeCountAuthArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * WhatsAppConnectionCountOutputType without action
+   */
+  export type WhatsAppConnectionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppConnectionCountOutputType
+     */
+    select?: WhatsAppConnectionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * WhatsAppConnectionCountOutputType without action
+   */
+  export type WhatsAppConnectionCountOutputTypeCountAuthArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WhatsAppAuthWhereInput
+  }
+
+
+  /**
+   * Count Type ChartOfAccountCountOutputType
+   */
+
+  export type ChartOfAccountCountOutputType = {
+    children: number
+    voucherLines: number
+  }
+
+  export type ChartOfAccountCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    children?: boolean | ChartOfAccountCountOutputTypeCountChildrenArgs
+    voucherLines?: boolean | ChartOfAccountCountOutputTypeCountVoucherLinesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ChartOfAccountCountOutputType without action
+   */
+  export type ChartOfAccountCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChartOfAccountCountOutputType
+     */
+    select?: ChartOfAccountCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ChartOfAccountCountOutputType without action
+   */
+  export type ChartOfAccountCountOutputTypeCountChildrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChartOfAccountWhereInput
+  }
+
+  /**
+   * ChartOfAccountCountOutputType without action
+   */
+  export type ChartOfAccountCountOutputTypeCountVoucherLinesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GLVoucherLineWhereInput
+  }
+
+
+  /**
+   * Count Type GLVoucherCountOutputType
+   */
+
+  export type GLVoucherCountOutputType = {
+    lines: number
+  }
+
+  export type GLVoucherCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    lines?: boolean | GLVoucherCountOutputTypeCountLinesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * GLVoucherCountOutputType without action
+   */
+  export type GLVoucherCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucherCountOutputType
+     */
+    select?: GLVoucherCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * GLVoucherCountOutputType without action
+   */
+  export type GLVoucherCountOutputTypeCountLinesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GLVoucherLineWhereInput
   }
 
 
@@ -26717,10 +27249,10 @@ export namespace Prisma {
     id: string
     leadNo: string | null
     salutation: string | null
-    firstName: string
-    lastName: string
+    firstName: string | null
+    lastName: string | null
     title: string | null
-    company: string
+    company: string | null
     email: string | null
     secondaryEmail: string | null
     phone: string | null
@@ -26952,10 +27484,10 @@ export namespace Prisma {
       id: string
       leadNo: string | null
       salutation: string | null
-      firstName: string
-      lastName: string
+      firstName: string | null
+      lastName: string | null
       title: string | null
-      company: string
+      company: string | null
       email: string | null
       secondaryEmail: string | null
       phone: string | null
@@ -50788,6 +51320,7 @@ export namespace Prisma {
     contactId: string | null
     salesOrderId: string | null
     quoteId: string | null
+    glVoucherId: string | null
     billingStreet: string | null
     billingCity: string | null
     billingState: string | null
@@ -50802,6 +51335,7 @@ export namespace Prisma {
     shippingPoBox: string | null
     assignedTo: string | null
     createdBy: string | null
+    updatedBy: string | null
     createdAt: Date | null
     updatedAt: Date | null
     paymentTerms: string | null
@@ -50845,6 +51379,7 @@ export namespace Prisma {
     contactId: string | null
     salesOrderId: string | null
     quoteId: string | null
+    glVoucherId: string | null
     billingStreet: string | null
     billingCity: string | null
     billingState: string | null
@@ -50859,6 +51394,7 @@ export namespace Prisma {
     shippingPoBox: string | null
     assignedTo: string | null
     createdBy: string | null
+    updatedBy: string | null
     createdAt: Date | null
     updatedAt: Date | null
     paymentTerms: string | null
@@ -50902,6 +51438,7 @@ export namespace Prisma {
     contactId: number
     salesOrderId: number
     quoteId: number
+    glVoucherId: number
     billingStreet: number
     billingCity: number
     billingState: number
@@ -50916,6 +51453,7 @@ export namespace Prisma {
     shippingPoBox: number
     assignedTo: number
     createdBy: number
+    updatedBy: number
     createdAt: number
     updatedAt: number
     paymentTerms: number
@@ -50997,6 +51535,7 @@ export namespace Prisma {
     contactId?: true
     salesOrderId?: true
     quoteId?: true
+    glVoucherId?: true
     billingStreet?: true
     billingCity?: true
     billingState?: true
@@ -51011,6 +51550,7 @@ export namespace Prisma {
     shippingPoBox?: true
     assignedTo?: true
     createdBy?: true
+    updatedBy?: true
     createdAt?: true
     updatedAt?: true
     paymentTerms?: true
@@ -51054,6 +51594,7 @@ export namespace Prisma {
     contactId?: true
     salesOrderId?: true
     quoteId?: true
+    glVoucherId?: true
     billingStreet?: true
     billingCity?: true
     billingState?: true
@@ -51068,6 +51609,7 @@ export namespace Prisma {
     shippingPoBox?: true
     assignedTo?: true
     createdBy?: true
+    updatedBy?: true
     createdAt?: true
     updatedAt?: true
     paymentTerms?: true
@@ -51111,6 +51653,7 @@ export namespace Prisma {
     contactId?: true
     salesOrderId?: true
     quoteId?: true
+    glVoucherId?: true
     billingStreet?: true
     billingCity?: true
     billingState?: true
@@ -51125,6 +51668,7 @@ export namespace Prisma {
     shippingPoBox?: true
     assignedTo?: true
     createdBy?: true
+    updatedBy?: true
     createdAt?: true
     updatedAt?: true
     paymentTerms?: true
@@ -51255,6 +51799,7 @@ export namespace Prisma {
     contactId: string | null
     salesOrderId: string | null
     quoteId: string | null
+    glVoucherId: string | null
     billingStreet: string | null
     billingCity: string | null
     billingState: string | null
@@ -51269,6 +51814,7 @@ export namespace Prisma {
     shippingPoBox: string | null
     assignedTo: string | null
     createdBy: string | null
+    updatedBy: string | null
     createdAt: Date
     updatedAt: Date
     paymentTerms: string | null
@@ -51331,6 +51877,7 @@ export namespace Prisma {
     contactId?: boolean
     salesOrderId?: boolean
     quoteId?: boolean
+    glVoucherId?: boolean
     billingStreet?: boolean
     billingCity?: boolean
     billingState?: boolean
@@ -51345,6 +51892,7 @@ export namespace Prisma {
     shippingPoBox?: boolean
     assignedTo?: boolean
     createdBy?: boolean
+    updatedBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     paymentTerms?: boolean
@@ -51391,6 +51939,7 @@ export namespace Prisma {
     contactId?: boolean
     salesOrderId?: boolean
     quoteId?: boolean
+    glVoucherId?: boolean
     billingStreet?: boolean
     billingCity?: boolean
     billingState?: boolean
@@ -51405,6 +51954,7 @@ export namespace Prisma {
     shippingPoBox?: boolean
     assignedTo?: boolean
     createdBy?: boolean
+    updatedBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     paymentTerms?: boolean
@@ -51449,6 +51999,7 @@ export namespace Prisma {
     contactId?: boolean
     salesOrderId?: boolean
     quoteId?: boolean
+    glVoucherId?: boolean
     billingStreet?: boolean
     billingCity?: boolean
     billingState?: boolean
@@ -51463,6 +52014,7 @@ export namespace Prisma {
     shippingPoBox?: boolean
     assignedTo?: boolean
     createdBy?: boolean
+    updatedBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     paymentTerms?: boolean
@@ -51521,6 +52073,7 @@ export namespace Prisma {
       contactId: string | null
       salesOrderId: string | null
       quoteId: string | null
+      glVoucherId: string | null
       billingStreet: string | null
       billingCity: string | null
       billingState: string | null
@@ -51535,6 +52088,7 @@ export namespace Prisma {
       shippingPoBox: string | null
       assignedTo: string | null
       createdBy: string | null
+      updatedBy: string | null
       createdAt: Date
       updatedAt: Date
       paymentTerms: string | null
@@ -51970,6 +52524,7 @@ export namespace Prisma {
     readonly contactId: FieldRef<"Invoice", 'String'>
     readonly salesOrderId: FieldRef<"Invoice", 'String'>
     readonly quoteId: FieldRef<"Invoice", 'String'>
+    readonly glVoucherId: FieldRef<"Invoice", 'String'>
     readonly billingStreet: FieldRef<"Invoice", 'String'>
     readonly billingCity: FieldRef<"Invoice", 'String'>
     readonly billingState: FieldRef<"Invoice", 'String'>
@@ -51984,6 +52539,7 @@ export namespace Prisma {
     readonly shippingPoBox: FieldRef<"Invoice", 'String'>
     readonly assignedTo: FieldRef<"Invoice", 'String'>
     readonly createdBy: FieldRef<"Invoice", 'String'>
+    readonly updatedBy: FieldRef<"Invoice", 'String'>
     readonly createdAt: FieldRef<"Invoice", 'DateTime'>
     readonly updatedAt: FieldRef<"Invoice", 'DateTime'>
     readonly paymentTerms: FieldRef<"Invoice", 'String'>
@@ -159178,6 +159734,5212 @@ export namespace Prisma {
 
 
   /**
+   * Model WhatsAppConnection
+   */
+
+  export type AggregateWhatsAppConnection = {
+    _count: WhatsAppConnectionCountAggregateOutputType | null
+    _min: WhatsAppConnectionMinAggregateOutputType | null
+    _max: WhatsAppConnectionMaxAggregateOutputType | null
+  }
+
+  export type WhatsAppConnectionMinAggregateOutputType = {
+    scope: string | null
+    enabled: boolean | null
+    phone: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type WhatsAppConnectionMaxAggregateOutputType = {
+    scope: string | null
+    enabled: boolean | null
+    phone: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type WhatsAppConnectionCountAggregateOutputType = {
+    scope: number
+    enabled: number
+    phone: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type WhatsAppConnectionMinAggregateInputType = {
+    scope?: true
+    enabled?: true
+    phone?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type WhatsAppConnectionMaxAggregateInputType = {
+    scope?: true
+    enabled?: true
+    phone?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type WhatsAppConnectionCountAggregateInputType = {
+    scope?: true
+    enabled?: true
+    phone?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type WhatsAppConnectionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WhatsAppConnection to aggregate.
+     */
+    where?: WhatsAppConnectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhatsAppConnections to fetch.
+     */
+    orderBy?: WhatsAppConnectionOrderByWithRelationInput | WhatsAppConnectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WhatsAppConnectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhatsAppConnections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhatsAppConnections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned WhatsAppConnections
+    **/
+    _count?: true | WhatsAppConnectionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WhatsAppConnectionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WhatsAppConnectionMaxAggregateInputType
+  }
+
+  export type GetWhatsAppConnectionAggregateType<T extends WhatsAppConnectionAggregateArgs> = {
+        [P in keyof T & keyof AggregateWhatsAppConnection]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWhatsAppConnection[P]>
+      : GetScalarType<T[P], AggregateWhatsAppConnection[P]>
+  }
+
+
+
+
+  export type WhatsAppConnectionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WhatsAppConnectionWhereInput
+    orderBy?: WhatsAppConnectionOrderByWithAggregationInput | WhatsAppConnectionOrderByWithAggregationInput[]
+    by: WhatsAppConnectionScalarFieldEnum[] | WhatsAppConnectionScalarFieldEnum
+    having?: WhatsAppConnectionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WhatsAppConnectionCountAggregateInputType | true
+    _min?: WhatsAppConnectionMinAggregateInputType
+    _max?: WhatsAppConnectionMaxAggregateInputType
+  }
+
+  export type WhatsAppConnectionGroupByOutputType = {
+    scope: string
+    enabled: boolean
+    phone: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: WhatsAppConnectionCountAggregateOutputType | null
+    _min: WhatsAppConnectionMinAggregateOutputType | null
+    _max: WhatsAppConnectionMaxAggregateOutputType | null
+  }
+
+  type GetWhatsAppConnectionGroupByPayload<T extends WhatsAppConnectionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WhatsAppConnectionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WhatsAppConnectionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WhatsAppConnectionGroupByOutputType[P]>
+            : GetScalarType<T[P], WhatsAppConnectionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WhatsAppConnectionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    scope?: boolean
+    enabled?: boolean
+    phone?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    auth?: boolean | WhatsAppConnection$authArgs<ExtArgs>
+    _count?: boolean | WhatsAppConnectionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["whatsAppConnection"]>
+
+  export type WhatsAppConnectionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    scope?: boolean
+    enabled?: boolean
+    phone?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["whatsAppConnection"]>
+
+  export type WhatsAppConnectionSelectScalar = {
+    scope?: boolean
+    enabled?: boolean
+    phone?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type WhatsAppConnectionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    auth?: boolean | WhatsAppConnection$authArgs<ExtArgs>
+    _count?: boolean | WhatsAppConnectionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type WhatsAppConnectionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $WhatsAppConnectionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WhatsAppConnection"
+    objects: {
+      auth: Prisma.$WhatsAppAuthPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      scope: string
+      enabled: boolean
+      phone: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["whatsAppConnection"]>
+    composites: {}
+  }
+
+  type WhatsAppConnectionGetPayload<S extends boolean | null | undefined | WhatsAppConnectionDefaultArgs> = $Result.GetResult<Prisma.$WhatsAppConnectionPayload, S>
+
+  type WhatsAppConnectionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<WhatsAppConnectionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: WhatsAppConnectionCountAggregateInputType | true
+    }
+
+  export interface WhatsAppConnectionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WhatsAppConnection'], meta: { name: 'WhatsAppConnection' } }
+    /**
+     * Find zero or one WhatsAppConnection that matches the filter.
+     * @param {WhatsAppConnectionFindUniqueArgs} args - Arguments to find a WhatsAppConnection
+     * @example
+     * // Get one WhatsAppConnection
+     * const whatsAppConnection = await prisma.whatsAppConnection.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WhatsAppConnectionFindUniqueArgs>(args: SelectSubset<T, WhatsAppConnectionFindUniqueArgs<ExtArgs>>): Prisma__WhatsAppConnectionClient<$Result.GetResult<Prisma.$WhatsAppConnectionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one WhatsAppConnection that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {WhatsAppConnectionFindUniqueOrThrowArgs} args - Arguments to find a WhatsAppConnection
+     * @example
+     * // Get one WhatsAppConnection
+     * const whatsAppConnection = await prisma.whatsAppConnection.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WhatsAppConnectionFindUniqueOrThrowArgs>(args: SelectSubset<T, WhatsAppConnectionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WhatsAppConnectionClient<$Result.GetResult<Prisma.$WhatsAppConnectionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first WhatsAppConnection that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppConnectionFindFirstArgs} args - Arguments to find a WhatsAppConnection
+     * @example
+     * // Get one WhatsAppConnection
+     * const whatsAppConnection = await prisma.whatsAppConnection.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WhatsAppConnectionFindFirstArgs>(args?: SelectSubset<T, WhatsAppConnectionFindFirstArgs<ExtArgs>>): Prisma__WhatsAppConnectionClient<$Result.GetResult<Prisma.$WhatsAppConnectionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first WhatsAppConnection that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppConnectionFindFirstOrThrowArgs} args - Arguments to find a WhatsAppConnection
+     * @example
+     * // Get one WhatsAppConnection
+     * const whatsAppConnection = await prisma.whatsAppConnection.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WhatsAppConnectionFindFirstOrThrowArgs>(args?: SelectSubset<T, WhatsAppConnectionFindFirstOrThrowArgs<ExtArgs>>): Prisma__WhatsAppConnectionClient<$Result.GetResult<Prisma.$WhatsAppConnectionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more WhatsAppConnections that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppConnectionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WhatsAppConnections
+     * const whatsAppConnections = await prisma.whatsAppConnection.findMany()
+     * 
+     * // Get first 10 WhatsAppConnections
+     * const whatsAppConnections = await prisma.whatsAppConnection.findMany({ take: 10 })
+     * 
+     * // Only select the `scope`
+     * const whatsAppConnectionWithScopeOnly = await prisma.whatsAppConnection.findMany({ select: { scope: true } })
+     * 
+     */
+    findMany<T extends WhatsAppConnectionFindManyArgs>(args?: SelectSubset<T, WhatsAppConnectionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhatsAppConnectionPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a WhatsAppConnection.
+     * @param {WhatsAppConnectionCreateArgs} args - Arguments to create a WhatsAppConnection.
+     * @example
+     * // Create one WhatsAppConnection
+     * const WhatsAppConnection = await prisma.whatsAppConnection.create({
+     *   data: {
+     *     // ... data to create a WhatsAppConnection
+     *   }
+     * })
+     * 
+     */
+    create<T extends WhatsAppConnectionCreateArgs>(args: SelectSubset<T, WhatsAppConnectionCreateArgs<ExtArgs>>): Prisma__WhatsAppConnectionClient<$Result.GetResult<Prisma.$WhatsAppConnectionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many WhatsAppConnections.
+     * @param {WhatsAppConnectionCreateManyArgs} args - Arguments to create many WhatsAppConnections.
+     * @example
+     * // Create many WhatsAppConnections
+     * const whatsAppConnection = await prisma.whatsAppConnection.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WhatsAppConnectionCreateManyArgs>(args?: SelectSubset<T, WhatsAppConnectionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many WhatsAppConnections and returns the data saved in the database.
+     * @param {WhatsAppConnectionCreateManyAndReturnArgs} args - Arguments to create many WhatsAppConnections.
+     * @example
+     * // Create many WhatsAppConnections
+     * const whatsAppConnection = await prisma.whatsAppConnection.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many WhatsAppConnections and only return the `scope`
+     * const whatsAppConnectionWithScopeOnly = await prisma.whatsAppConnection.createManyAndReturn({ 
+     *   select: { scope: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends WhatsAppConnectionCreateManyAndReturnArgs>(args?: SelectSubset<T, WhatsAppConnectionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhatsAppConnectionPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a WhatsAppConnection.
+     * @param {WhatsAppConnectionDeleteArgs} args - Arguments to delete one WhatsAppConnection.
+     * @example
+     * // Delete one WhatsAppConnection
+     * const WhatsAppConnection = await prisma.whatsAppConnection.delete({
+     *   where: {
+     *     // ... filter to delete one WhatsAppConnection
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WhatsAppConnectionDeleteArgs>(args: SelectSubset<T, WhatsAppConnectionDeleteArgs<ExtArgs>>): Prisma__WhatsAppConnectionClient<$Result.GetResult<Prisma.$WhatsAppConnectionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one WhatsAppConnection.
+     * @param {WhatsAppConnectionUpdateArgs} args - Arguments to update one WhatsAppConnection.
+     * @example
+     * // Update one WhatsAppConnection
+     * const whatsAppConnection = await prisma.whatsAppConnection.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WhatsAppConnectionUpdateArgs>(args: SelectSubset<T, WhatsAppConnectionUpdateArgs<ExtArgs>>): Prisma__WhatsAppConnectionClient<$Result.GetResult<Prisma.$WhatsAppConnectionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more WhatsAppConnections.
+     * @param {WhatsAppConnectionDeleteManyArgs} args - Arguments to filter WhatsAppConnections to delete.
+     * @example
+     * // Delete a few WhatsAppConnections
+     * const { count } = await prisma.whatsAppConnection.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WhatsAppConnectionDeleteManyArgs>(args?: SelectSubset<T, WhatsAppConnectionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WhatsAppConnections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppConnectionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WhatsAppConnections
+     * const whatsAppConnection = await prisma.whatsAppConnection.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WhatsAppConnectionUpdateManyArgs>(args: SelectSubset<T, WhatsAppConnectionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one WhatsAppConnection.
+     * @param {WhatsAppConnectionUpsertArgs} args - Arguments to update or create a WhatsAppConnection.
+     * @example
+     * // Update or create a WhatsAppConnection
+     * const whatsAppConnection = await prisma.whatsAppConnection.upsert({
+     *   create: {
+     *     // ... data to create a WhatsAppConnection
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WhatsAppConnection we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WhatsAppConnectionUpsertArgs>(args: SelectSubset<T, WhatsAppConnectionUpsertArgs<ExtArgs>>): Prisma__WhatsAppConnectionClient<$Result.GetResult<Prisma.$WhatsAppConnectionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of WhatsAppConnections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppConnectionCountArgs} args - Arguments to filter WhatsAppConnections to count.
+     * @example
+     * // Count the number of WhatsAppConnections
+     * const count = await prisma.whatsAppConnection.count({
+     *   where: {
+     *     // ... the filter for the WhatsAppConnections we want to count
+     *   }
+     * })
+    **/
+    count<T extends WhatsAppConnectionCountArgs>(
+      args?: Subset<T, WhatsAppConnectionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WhatsAppConnectionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WhatsAppConnection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppConnectionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WhatsAppConnectionAggregateArgs>(args: Subset<T, WhatsAppConnectionAggregateArgs>): Prisma.PrismaPromise<GetWhatsAppConnectionAggregateType<T>>
+
+    /**
+     * Group by WhatsAppConnection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppConnectionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WhatsAppConnectionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WhatsAppConnectionGroupByArgs['orderBy'] }
+        : { orderBy?: WhatsAppConnectionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WhatsAppConnectionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWhatsAppConnectionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WhatsAppConnection model
+   */
+  readonly fields: WhatsAppConnectionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WhatsAppConnection.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WhatsAppConnectionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    auth<T extends WhatsAppConnection$authArgs<ExtArgs> = {}>(args?: Subset<T, WhatsAppConnection$authArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhatsAppAuthPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WhatsAppConnection model
+   */ 
+  interface WhatsAppConnectionFieldRefs {
+    readonly scope: FieldRef<"WhatsAppConnection", 'String'>
+    readonly enabled: FieldRef<"WhatsAppConnection", 'Boolean'>
+    readonly phone: FieldRef<"WhatsAppConnection", 'String'>
+    readonly createdAt: FieldRef<"WhatsAppConnection", 'DateTime'>
+    readonly updatedAt: FieldRef<"WhatsAppConnection", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * WhatsAppConnection findUnique
+   */
+  export type WhatsAppConnectionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppConnection
+     */
+    select?: WhatsAppConnectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppConnectionInclude<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppConnection to fetch.
+     */
+    where: WhatsAppConnectionWhereUniqueInput
+  }
+
+  /**
+   * WhatsAppConnection findUniqueOrThrow
+   */
+  export type WhatsAppConnectionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppConnection
+     */
+    select?: WhatsAppConnectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppConnectionInclude<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppConnection to fetch.
+     */
+    where: WhatsAppConnectionWhereUniqueInput
+  }
+
+  /**
+   * WhatsAppConnection findFirst
+   */
+  export type WhatsAppConnectionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppConnection
+     */
+    select?: WhatsAppConnectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppConnectionInclude<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppConnection to fetch.
+     */
+    where?: WhatsAppConnectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhatsAppConnections to fetch.
+     */
+    orderBy?: WhatsAppConnectionOrderByWithRelationInput | WhatsAppConnectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WhatsAppConnections.
+     */
+    cursor?: WhatsAppConnectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhatsAppConnections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhatsAppConnections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WhatsAppConnections.
+     */
+    distinct?: WhatsAppConnectionScalarFieldEnum | WhatsAppConnectionScalarFieldEnum[]
+  }
+
+  /**
+   * WhatsAppConnection findFirstOrThrow
+   */
+  export type WhatsAppConnectionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppConnection
+     */
+    select?: WhatsAppConnectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppConnectionInclude<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppConnection to fetch.
+     */
+    where?: WhatsAppConnectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhatsAppConnections to fetch.
+     */
+    orderBy?: WhatsAppConnectionOrderByWithRelationInput | WhatsAppConnectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WhatsAppConnections.
+     */
+    cursor?: WhatsAppConnectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhatsAppConnections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhatsAppConnections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WhatsAppConnections.
+     */
+    distinct?: WhatsAppConnectionScalarFieldEnum | WhatsAppConnectionScalarFieldEnum[]
+  }
+
+  /**
+   * WhatsAppConnection findMany
+   */
+  export type WhatsAppConnectionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppConnection
+     */
+    select?: WhatsAppConnectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppConnectionInclude<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppConnections to fetch.
+     */
+    where?: WhatsAppConnectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhatsAppConnections to fetch.
+     */
+    orderBy?: WhatsAppConnectionOrderByWithRelationInput | WhatsAppConnectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing WhatsAppConnections.
+     */
+    cursor?: WhatsAppConnectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhatsAppConnections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhatsAppConnections.
+     */
+    skip?: number
+    distinct?: WhatsAppConnectionScalarFieldEnum | WhatsAppConnectionScalarFieldEnum[]
+  }
+
+  /**
+   * WhatsAppConnection create
+   */
+  export type WhatsAppConnectionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppConnection
+     */
+    select?: WhatsAppConnectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppConnectionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a WhatsAppConnection.
+     */
+    data: XOR<WhatsAppConnectionCreateInput, WhatsAppConnectionUncheckedCreateInput>
+  }
+
+  /**
+   * WhatsAppConnection createMany
+   */
+  export type WhatsAppConnectionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WhatsAppConnections.
+     */
+    data: WhatsAppConnectionCreateManyInput | WhatsAppConnectionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WhatsAppConnection createManyAndReturn
+   */
+  export type WhatsAppConnectionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppConnection
+     */
+    select?: WhatsAppConnectionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many WhatsAppConnections.
+     */
+    data: WhatsAppConnectionCreateManyInput | WhatsAppConnectionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WhatsAppConnection update
+   */
+  export type WhatsAppConnectionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppConnection
+     */
+    select?: WhatsAppConnectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppConnectionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a WhatsAppConnection.
+     */
+    data: XOR<WhatsAppConnectionUpdateInput, WhatsAppConnectionUncheckedUpdateInput>
+    /**
+     * Choose, which WhatsAppConnection to update.
+     */
+    where: WhatsAppConnectionWhereUniqueInput
+  }
+
+  /**
+   * WhatsAppConnection updateMany
+   */
+  export type WhatsAppConnectionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WhatsAppConnections.
+     */
+    data: XOR<WhatsAppConnectionUpdateManyMutationInput, WhatsAppConnectionUncheckedUpdateManyInput>
+    /**
+     * Filter which WhatsAppConnections to update
+     */
+    where?: WhatsAppConnectionWhereInput
+  }
+
+  /**
+   * WhatsAppConnection upsert
+   */
+  export type WhatsAppConnectionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppConnection
+     */
+    select?: WhatsAppConnectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppConnectionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the WhatsAppConnection to update in case it exists.
+     */
+    where: WhatsAppConnectionWhereUniqueInput
+    /**
+     * In case the WhatsAppConnection found by the `where` argument doesn't exist, create a new WhatsAppConnection with this data.
+     */
+    create: XOR<WhatsAppConnectionCreateInput, WhatsAppConnectionUncheckedCreateInput>
+    /**
+     * In case the WhatsAppConnection was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WhatsAppConnectionUpdateInput, WhatsAppConnectionUncheckedUpdateInput>
+  }
+
+  /**
+   * WhatsAppConnection delete
+   */
+  export type WhatsAppConnectionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppConnection
+     */
+    select?: WhatsAppConnectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppConnectionInclude<ExtArgs> | null
+    /**
+     * Filter which WhatsAppConnection to delete.
+     */
+    where: WhatsAppConnectionWhereUniqueInput
+  }
+
+  /**
+   * WhatsAppConnection deleteMany
+   */
+  export type WhatsAppConnectionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WhatsAppConnections to delete
+     */
+    where?: WhatsAppConnectionWhereInput
+  }
+
+  /**
+   * WhatsAppConnection.auth
+   */
+  export type WhatsAppConnection$authArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppAuth
+     */
+    select?: WhatsAppAuthSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppAuthInclude<ExtArgs> | null
+    where?: WhatsAppAuthWhereInput
+    orderBy?: WhatsAppAuthOrderByWithRelationInput | WhatsAppAuthOrderByWithRelationInput[]
+    cursor?: WhatsAppAuthWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WhatsAppAuthScalarFieldEnum | WhatsAppAuthScalarFieldEnum[]
+  }
+
+  /**
+   * WhatsAppConnection without action
+   */
+  export type WhatsAppConnectionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppConnection
+     */
+    select?: WhatsAppConnectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppConnectionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model WhatsAppAuth
+   */
+
+  export type AggregateWhatsAppAuth = {
+    _count: WhatsAppAuthCountAggregateOutputType | null
+    _min: WhatsAppAuthMinAggregateOutputType | null
+    _max: WhatsAppAuthMaxAggregateOutputType | null
+  }
+
+  export type WhatsAppAuthMinAggregateOutputType = {
+    scope: string | null
+    name: string | null
+    encrypted: string | null
+  }
+
+  export type WhatsAppAuthMaxAggregateOutputType = {
+    scope: string | null
+    name: string | null
+    encrypted: string | null
+  }
+
+  export type WhatsAppAuthCountAggregateOutputType = {
+    scope: number
+    name: number
+    encrypted: number
+    _all: number
+  }
+
+
+  export type WhatsAppAuthMinAggregateInputType = {
+    scope?: true
+    name?: true
+    encrypted?: true
+  }
+
+  export type WhatsAppAuthMaxAggregateInputType = {
+    scope?: true
+    name?: true
+    encrypted?: true
+  }
+
+  export type WhatsAppAuthCountAggregateInputType = {
+    scope?: true
+    name?: true
+    encrypted?: true
+    _all?: true
+  }
+
+  export type WhatsAppAuthAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WhatsAppAuth to aggregate.
+     */
+    where?: WhatsAppAuthWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhatsAppAuths to fetch.
+     */
+    orderBy?: WhatsAppAuthOrderByWithRelationInput | WhatsAppAuthOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WhatsAppAuthWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhatsAppAuths from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhatsAppAuths.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned WhatsAppAuths
+    **/
+    _count?: true | WhatsAppAuthCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WhatsAppAuthMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WhatsAppAuthMaxAggregateInputType
+  }
+
+  export type GetWhatsAppAuthAggregateType<T extends WhatsAppAuthAggregateArgs> = {
+        [P in keyof T & keyof AggregateWhatsAppAuth]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWhatsAppAuth[P]>
+      : GetScalarType<T[P], AggregateWhatsAppAuth[P]>
+  }
+
+
+
+
+  export type WhatsAppAuthGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WhatsAppAuthWhereInput
+    orderBy?: WhatsAppAuthOrderByWithAggregationInput | WhatsAppAuthOrderByWithAggregationInput[]
+    by: WhatsAppAuthScalarFieldEnum[] | WhatsAppAuthScalarFieldEnum
+    having?: WhatsAppAuthScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WhatsAppAuthCountAggregateInputType | true
+    _min?: WhatsAppAuthMinAggregateInputType
+    _max?: WhatsAppAuthMaxAggregateInputType
+  }
+
+  export type WhatsAppAuthGroupByOutputType = {
+    scope: string
+    name: string
+    encrypted: string
+    _count: WhatsAppAuthCountAggregateOutputType | null
+    _min: WhatsAppAuthMinAggregateOutputType | null
+    _max: WhatsAppAuthMaxAggregateOutputType | null
+  }
+
+  type GetWhatsAppAuthGroupByPayload<T extends WhatsAppAuthGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WhatsAppAuthGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WhatsAppAuthGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WhatsAppAuthGroupByOutputType[P]>
+            : GetScalarType<T[P], WhatsAppAuthGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WhatsAppAuthSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    scope?: boolean
+    name?: boolean
+    encrypted?: boolean
+    connection?: boolean | WhatsAppConnectionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["whatsAppAuth"]>
+
+  export type WhatsAppAuthSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    scope?: boolean
+    name?: boolean
+    encrypted?: boolean
+    connection?: boolean | WhatsAppConnectionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["whatsAppAuth"]>
+
+  export type WhatsAppAuthSelectScalar = {
+    scope?: boolean
+    name?: boolean
+    encrypted?: boolean
+  }
+
+  export type WhatsAppAuthInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    connection?: boolean | WhatsAppConnectionDefaultArgs<ExtArgs>
+  }
+  export type WhatsAppAuthIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    connection?: boolean | WhatsAppConnectionDefaultArgs<ExtArgs>
+  }
+
+  export type $WhatsAppAuthPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WhatsAppAuth"
+    objects: {
+      connection: Prisma.$WhatsAppConnectionPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      scope: string
+      name: string
+      encrypted: string
+    }, ExtArgs["result"]["whatsAppAuth"]>
+    composites: {}
+  }
+
+  type WhatsAppAuthGetPayload<S extends boolean | null | undefined | WhatsAppAuthDefaultArgs> = $Result.GetResult<Prisma.$WhatsAppAuthPayload, S>
+
+  type WhatsAppAuthCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<WhatsAppAuthFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: WhatsAppAuthCountAggregateInputType | true
+    }
+
+  export interface WhatsAppAuthDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WhatsAppAuth'], meta: { name: 'WhatsAppAuth' } }
+    /**
+     * Find zero or one WhatsAppAuth that matches the filter.
+     * @param {WhatsAppAuthFindUniqueArgs} args - Arguments to find a WhatsAppAuth
+     * @example
+     * // Get one WhatsAppAuth
+     * const whatsAppAuth = await prisma.whatsAppAuth.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WhatsAppAuthFindUniqueArgs>(args: SelectSubset<T, WhatsAppAuthFindUniqueArgs<ExtArgs>>): Prisma__WhatsAppAuthClient<$Result.GetResult<Prisma.$WhatsAppAuthPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one WhatsAppAuth that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {WhatsAppAuthFindUniqueOrThrowArgs} args - Arguments to find a WhatsAppAuth
+     * @example
+     * // Get one WhatsAppAuth
+     * const whatsAppAuth = await prisma.whatsAppAuth.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WhatsAppAuthFindUniqueOrThrowArgs>(args: SelectSubset<T, WhatsAppAuthFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WhatsAppAuthClient<$Result.GetResult<Prisma.$WhatsAppAuthPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first WhatsAppAuth that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppAuthFindFirstArgs} args - Arguments to find a WhatsAppAuth
+     * @example
+     * // Get one WhatsAppAuth
+     * const whatsAppAuth = await prisma.whatsAppAuth.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WhatsAppAuthFindFirstArgs>(args?: SelectSubset<T, WhatsAppAuthFindFirstArgs<ExtArgs>>): Prisma__WhatsAppAuthClient<$Result.GetResult<Prisma.$WhatsAppAuthPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first WhatsAppAuth that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppAuthFindFirstOrThrowArgs} args - Arguments to find a WhatsAppAuth
+     * @example
+     * // Get one WhatsAppAuth
+     * const whatsAppAuth = await prisma.whatsAppAuth.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WhatsAppAuthFindFirstOrThrowArgs>(args?: SelectSubset<T, WhatsAppAuthFindFirstOrThrowArgs<ExtArgs>>): Prisma__WhatsAppAuthClient<$Result.GetResult<Prisma.$WhatsAppAuthPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more WhatsAppAuths that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppAuthFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WhatsAppAuths
+     * const whatsAppAuths = await prisma.whatsAppAuth.findMany()
+     * 
+     * // Get first 10 WhatsAppAuths
+     * const whatsAppAuths = await prisma.whatsAppAuth.findMany({ take: 10 })
+     * 
+     * // Only select the `scope`
+     * const whatsAppAuthWithScopeOnly = await prisma.whatsAppAuth.findMany({ select: { scope: true } })
+     * 
+     */
+    findMany<T extends WhatsAppAuthFindManyArgs>(args?: SelectSubset<T, WhatsAppAuthFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhatsAppAuthPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a WhatsAppAuth.
+     * @param {WhatsAppAuthCreateArgs} args - Arguments to create a WhatsAppAuth.
+     * @example
+     * // Create one WhatsAppAuth
+     * const WhatsAppAuth = await prisma.whatsAppAuth.create({
+     *   data: {
+     *     // ... data to create a WhatsAppAuth
+     *   }
+     * })
+     * 
+     */
+    create<T extends WhatsAppAuthCreateArgs>(args: SelectSubset<T, WhatsAppAuthCreateArgs<ExtArgs>>): Prisma__WhatsAppAuthClient<$Result.GetResult<Prisma.$WhatsAppAuthPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many WhatsAppAuths.
+     * @param {WhatsAppAuthCreateManyArgs} args - Arguments to create many WhatsAppAuths.
+     * @example
+     * // Create many WhatsAppAuths
+     * const whatsAppAuth = await prisma.whatsAppAuth.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WhatsAppAuthCreateManyArgs>(args?: SelectSubset<T, WhatsAppAuthCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many WhatsAppAuths and returns the data saved in the database.
+     * @param {WhatsAppAuthCreateManyAndReturnArgs} args - Arguments to create many WhatsAppAuths.
+     * @example
+     * // Create many WhatsAppAuths
+     * const whatsAppAuth = await prisma.whatsAppAuth.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many WhatsAppAuths and only return the `scope`
+     * const whatsAppAuthWithScopeOnly = await prisma.whatsAppAuth.createManyAndReturn({ 
+     *   select: { scope: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends WhatsAppAuthCreateManyAndReturnArgs>(args?: SelectSubset<T, WhatsAppAuthCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhatsAppAuthPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a WhatsAppAuth.
+     * @param {WhatsAppAuthDeleteArgs} args - Arguments to delete one WhatsAppAuth.
+     * @example
+     * // Delete one WhatsAppAuth
+     * const WhatsAppAuth = await prisma.whatsAppAuth.delete({
+     *   where: {
+     *     // ... filter to delete one WhatsAppAuth
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WhatsAppAuthDeleteArgs>(args: SelectSubset<T, WhatsAppAuthDeleteArgs<ExtArgs>>): Prisma__WhatsAppAuthClient<$Result.GetResult<Prisma.$WhatsAppAuthPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one WhatsAppAuth.
+     * @param {WhatsAppAuthUpdateArgs} args - Arguments to update one WhatsAppAuth.
+     * @example
+     * // Update one WhatsAppAuth
+     * const whatsAppAuth = await prisma.whatsAppAuth.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WhatsAppAuthUpdateArgs>(args: SelectSubset<T, WhatsAppAuthUpdateArgs<ExtArgs>>): Prisma__WhatsAppAuthClient<$Result.GetResult<Prisma.$WhatsAppAuthPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more WhatsAppAuths.
+     * @param {WhatsAppAuthDeleteManyArgs} args - Arguments to filter WhatsAppAuths to delete.
+     * @example
+     * // Delete a few WhatsAppAuths
+     * const { count } = await prisma.whatsAppAuth.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WhatsAppAuthDeleteManyArgs>(args?: SelectSubset<T, WhatsAppAuthDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WhatsAppAuths.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppAuthUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WhatsAppAuths
+     * const whatsAppAuth = await prisma.whatsAppAuth.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WhatsAppAuthUpdateManyArgs>(args: SelectSubset<T, WhatsAppAuthUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one WhatsAppAuth.
+     * @param {WhatsAppAuthUpsertArgs} args - Arguments to update or create a WhatsAppAuth.
+     * @example
+     * // Update or create a WhatsAppAuth
+     * const whatsAppAuth = await prisma.whatsAppAuth.upsert({
+     *   create: {
+     *     // ... data to create a WhatsAppAuth
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WhatsAppAuth we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WhatsAppAuthUpsertArgs>(args: SelectSubset<T, WhatsAppAuthUpsertArgs<ExtArgs>>): Prisma__WhatsAppAuthClient<$Result.GetResult<Prisma.$WhatsAppAuthPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of WhatsAppAuths.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppAuthCountArgs} args - Arguments to filter WhatsAppAuths to count.
+     * @example
+     * // Count the number of WhatsAppAuths
+     * const count = await prisma.whatsAppAuth.count({
+     *   where: {
+     *     // ... the filter for the WhatsAppAuths we want to count
+     *   }
+     * })
+    **/
+    count<T extends WhatsAppAuthCountArgs>(
+      args?: Subset<T, WhatsAppAuthCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WhatsAppAuthCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WhatsAppAuth.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppAuthAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WhatsAppAuthAggregateArgs>(args: Subset<T, WhatsAppAuthAggregateArgs>): Prisma.PrismaPromise<GetWhatsAppAuthAggregateType<T>>
+
+    /**
+     * Group by WhatsAppAuth.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhatsAppAuthGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WhatsAppAuthGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WhatsAppAuthGroupByArgs['orderBy'] }
+        : { orderBy?: WhatsAppAuthGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WhatsAppAuthGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWhatsAppAuthGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WhatsAppAuth model
+   */
+  readonly fields: WhatsAppAuthFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WhatsAppAuth.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WhatsAppAuthClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    connection<T extends WhatsAppConnectionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, WhatsAppConnectionDefaultArgs<ExtArgs>>): Prisma__WhatsAppConnectionClient<$Result.GetResult<Prisma.$WhatsAppConnectionPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WhatsAppAuth model
+   */ 
+  interface WhatsAppAuthFieldRefs {
+    readonly scope: FieldRef<"WhatsAppAuth", 'String'>
+    readonly name: FieldRef<"WhatsAppAuth", 'String'>
+    readonly encrypted: FieldRef<"WhatsAppAuth", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * WhatsAppAuth findUnique
+   */
+  export type WhatsAppAuthFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppAuth
+     */
+    select?: WhatsAppAuthSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppAuthInclude<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppAuth to fetch.
+     */
+    where: WhatsAppAuthWhereUniqueInput
+  }
+
+  /**
+   * WhatsAppAuth findUniqueOrThrow
+   */
+  export type WhatsAppAuthFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppAuth
+     */
+    select?: WhatsAppAuthSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppAuthInclude<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppAuth to fetch.
+     */
+    where: WhatsAppAuthWhereUniqueInput
+  }
+
+  /**
+   * WhatsAppAuth findFirst
+   */
+  export type WhatsAppAuthFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppAuth
+     */
+    select?: WhatsAppAuthSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppAuthInclude<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppAuth to fetch.
+     */
+    where?: WhatsAppAuthWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhatsAppAuths to fetch.
+     */
+    orderBy?: WhatsAppAuthOrderByWithRelationInput | WhatsAppAuthOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WhatsAppAuths.
+     */
+    cursor?: WhatsAppAuthWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhatsAppAuths from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhatsAppAuths.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WhatsAppAuths.
+     */
+    distinct?: WhatsAppAuthScalarFieldEnum | WhatsAppAuthScalarFieldEnum[]
+  }
+
+  /**
+   * WhatsAppAuth findFirstOrThrow
+   */
+  export type WhatsAppAuthFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppAuth
+     */
+    select?: WhatsAppAuthSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppAuthInclude<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppAuth to fetch.
+     */
+    where?: WhatsAppAuthWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhatsAppAuths to fetch.
+     */
+    orderBy?: WhatsAppAuthOrderByWithRelationInput | WhatsAppAuthOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WhatsAppAuths.
+     */
+    cursor?: WhatsAppAuthWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhatsAppAuths from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhatsAppAuths.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WhatsAppAuths.
+     */
+    distinct?: WhatsAppAuthScalarFieldEnum | WhatsAppAuthScalarFieldEnum[]
+  }
+
+  /**
+   * WhatsAppAuth findMany
+   */
+  export type WhatsAppAuthFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppAuth
+     */
+    select?: WhatsAppAuthSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppAuthInclude<ExtArgs> | null
+    /**
+     * Filter, which WhatsAppAuths to fetch.
+     */
+    where?: WhatsAppAuthWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhatsAppAuths to fetch.
+     */
+    orderBy?: WhatsAppAuthOrderByWithRelationInput | WhatsAppAuthOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing WhatsAppAuths.
+     */
+    cursor?: WhatsAppAuthWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhatsAppAuths from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhatsAppAuths.
+     */
+    skip?: number
+    distinct?: WhatsAppAuthScalarFieldEnum | WhatsAppAuthScalarFieldEnum[]
+  }
+
+  /**
+   * WhatsAppAuth create
+   */
+  export type WhatsAppAuthCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppAuth
+     */
+    select?: WhatsAppAuthSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppAuthInclude<ExtArgs> | null
+    /**
+     * The data needed to create a WhatsAppAuth.
+     */
+    data: XOR<WhatsAppAuthCreateInput, WhatsAppAuthUncheckedCreateInput>
+  }
+
+  /**
+   * WhatsAppAuth createMany
+   */
+  export type WhatsAppAuthCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WhatsAppAuths.
+     */
+    data: WhatsAppAuthCreateManyInput | WhatsAppAuthCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WhatsAppAuth createManyAndReturn
+   */
+  export type WhatsAppAuthCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppAuth
+     */
+    select?: WhatsAppAuthSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many WhatsAppAuths.
+     */
+    data: WhatsAppAuthCreateManyInput | WhatsAppAuthCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppAuthIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WhatsAppAuth update
+   */
+  export type WhatsAppAuthUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppAuth
+     */
+    select?: WhatsAppAuthSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppAuthInclude<ExtArgs> | null
+    /**
+     * The data needed to update a WhatsAppAuth.
+     */
+    data: XOR<WhatsAppAuthUpdateInput, WhatsAppAuthUncheckedUpdateInput>
+    /**
+     * Choose, which WhatsAppAuth to update.
+     */
+    where: WhatsAppAuthWhereUniqueInput
+  }
+
+  /**
+   * WhatsAppAuth updateMany
+   */
+  export type WhatsAppAuthUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WhatsAppAuths.
+     */
+    data: XOR<WhatsAppAuthUpdateManyMutationInput, WhatsAppAuthUncheckedUpdateManyInput>
+    /**
+     * Filter which WhatsAppAuths to update
+     */
+    where?: WhatsAppAuthWhereInput
+  }
+
+  /**
+   * WhatsAppAuth upsert
+   */
+  export type WhatsAppAuthUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppAuth
+     */
+    select?: WhatsAppAuthSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppAuthInclude<ExtArgs> | null
+    /**
+     * The filter to search for the WhatsAppAuth to update in case it exists.
+     */
+    where: WhatsAppAuthWhereUniqueInput
+    /**
+     * In case the WhatsAppAuth found by the `where` argument doesn't exist, create a new WhatsAppAuth with this data.
+     */
+    create: XOR<WhatsAppAuthCreateInput, WhatsAppAuthUncheckedCreateInput>
+    /**
+     * In case the WhatsAppAuth was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WhatsAppAuthUpdateInput, WhatsAppAuthUncheckedUpdateInput>
+  }
+
+  /**
+   * WhatsAppAuth delete
+   */
+  export type WhatsAppAuthDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppAuth
+     */
+    select?: WhatsAppAuthSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppAuthInclude<ExtArgs> | null
+    /**
+     * Filter which WhatsAppAuth to delete.
+     */
+    where: WhatsAppAuthWhereUniqueInput
+  }
+
+  /**
+   * WhatsAppAuth deleteMany
+   */
+  export type WhatsAppAuthDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WhatsAppAuths to delete
+     */
+    where?: WhatsAppAuthWhereInput
+  }
+
+  /**
+   * WhatsAppAuth without action
+   */
+  export type WhatsAppAuthDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhatsAppAuth
+     */
+    select?: WhatsAppAuthSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhatsAppAuthInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ChartOfAccount
+   */
+
+  export type AggregateChartOfAccount = {
+    _count: ChartOfAccountCountAggregateOutputType | null
+    _min: ChartOfAccountMinAggregateOutputType | null
+    _max: ChartOfAccountMaxAggregateOutputType | null
+  }
+
+  export type ChartOfAccountMinAggregateOutputType = {
+    id: string | null
+    code: string | null
+    name: string | null
+    accountType: string | null
+    subType: string | null
+    normalBalance: string | null
+    description: string | null
+    parentId: string | null
+    isSystem: boolean | null
+    isActive: boolean | null
+    companyId: string | null
+    createdBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ChartOfAccountMaxAggregateOutputType = {
+    id: string | null
+    code: string | null
+    name: string | null
+    accountType: string | null
+    subType: string | null
+    normalBalance: string | null
+    description: string | null
+    parentId: string | null
+    isSystem: boolean | null
+    isActive: boolean | null
+    companyId: string | null
+    createdBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ChartOfAccountCountAggregateOutputType = {
+    id: number
+    code: number
+    name: number
+    accountType: number
+    subType: number
+    normalBalance: number
+    description: number
+    parentId: number
+    isSystem: number
+    isActive: number
+    companyId: number
+    createdBy: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ChartOfAccountMinAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    accountType?: true
+    subType?: true
+    normalBalance?: true
+    description?: true
+    parentId?: true
+    isSystem?: true
+    isActive?: true
+    companyId?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ChartOfAccountMaxAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    accountType?: true
+    subType?: true
+    normalBalance?: true
+    description?: true
+    parentId?: true
+    isSystem?: true
+    isActive?: true
+    companyId?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ChartOfAccountCountAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    accountType?: true
+    subType?: true
+    normalBalance?: true
+    description?: true
+    parentId?: true
+    isSystem?: true
+    isActive?: true
+    companyId?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ChartOfAccountAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChartOfAccount to aggregate.
+     */
+    where?: ChartOfAccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChartOfAccounts to fetch.
+     */
+    orderBy?: ChartOfAccountOrderByWithRelationInput | ChartOfAccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ChartOfAccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChartOfAccounts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChartOfAccounts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ChartOfAccounts
+    **/
+    _count?: true | ChartOfAccountCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ChartOfAccountMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ChartOfAccountMaxAggregateInputType
+  }
+
+  export type GetChartOfAccountAggregateType<T extends ChartOfAccountAggregateArgs> = {
+        [P in keyof T & keyof AggregateChartOfAccount]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateChartOfAccount[P]>
+      : GetScalarType<T[P], AggregateChartOfAccount[P]>
+  }
+
+
+
+
+  export type ChartOfAccountGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChartOfAccountWhereInput
+    orderBy?: ChartOfAccountOrderByWithAggregationInput | ChartOfAccountOrderByWithAggregationInput[]
+    by: ChartOfAccountScalarFieldEnum[] | ChartOfAccountScalarFieldEnum
+    having?: ChartOfAccountScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ChartOfAccountCountAggregateInputType | true
+    _min?: ChartOfAccountMinAggregateInputType
+    _max?: ChartOfAccountMaxAggregateInputType
+  }
+
+  export type ChartOfAccountGroupByOutputType = {
+    id: string
+    code: string
+    name: string
+    accountType: string
+    subType: string | null
+    normalBalance: string
+    description: string | null
+    parentId: string | null
+    isSystem: boolean
+    isActive: boolean
+    companyId: string | null
+    createdBy: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: ChartOfAccountCountAggregateOutputType | null
+    _min: ChartOfAccountMinAggregateOutputType | null
+    _max: ChartOfAccountMaxAggregateOutputType | null
+  }
+
+  type GetChartOfAccountGroupByPayload<T extends ChartOfAccountGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ChartOfAccountGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ChartOfAccountGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ChartOfAccountGroupByOutputType[P]>
+            : GetScalarType<T[P], ChartOfAccountGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ChartOfAccountSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    accountType?: boolean
+    subType?: boolean
+    normalBalance?: boolean
+    description?: boolean
+    parentId?: boolean
+    isSystem?: boolean
+    isActive?: boolean
+    companyId?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    parent?: boolean | ChartOfAccount$parentArgs<ExtArgs>
+    children?: boolean | ChartOfAccount$childrenArgs<ExtArgs>
+    voucherLines?: boolean | ChartOfAccount$voucherLinesArgs<ExtArgs>
+    _count?: boolean | ChartOfAccountCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chartOfAccount"]>
+
+  export type ChartOfAccountSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    accountType?: boolean
+    subType?: boolean
+    normalBalance?: boolean
+    description?: boolean
+    parentId?: boolean
+    isSystem?: boolean
+    isActive?: boolean
+    companyId?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    parent?: boolean | ChartOfAccount$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["chartOfAccount"]>
+
+  export type ChartOfAccountSelectScalar = {
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    accountType?: boolean
+    subType?: boolean
+    normalBalance?: boolean
+    description?: boolean
+    parentId?: boolean
+    isSystem?: boolean
+    isActive?: boolean
+    companyId?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ChartOfAccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    parent?: boolean | ChartOfAccount$parentArgs<ExtArgs>
+    children?: boolean | ChartOfAccount$childrenArgs<ExtArgs>
+    voucherLines?: boolean | ChartOfAccount$voucherLinesArgs<ExtArgs>
+    _count?: boolean | ChartOfAccountCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ChartOfAccountIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    parent?: boolean | ChartOfAccount$parentArgs<ExtArgs>
+  }
+
+  export type $ChartOfAccountPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ChartOfAccount"
+    objects: {
+      parent: Prisma.$ChartOfAccountPayload<ExtArgs> | null
+      children: Prisma.$ChartOfAccountPayload<ExtArgs>[]
+      voucherLines: Prisma.$GLVoucherLinePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      code: string
+      name: string
+      accountType: string
+      subType: string | null
+      normalBalance: string
+      description: string | null
+      parentId: string | null
+      isSystem: boolean
+      isActive: boolean
+      companyId: string | null
+      createdBy: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["chartOfAccount"]>
+    composites: {}
+  }
+
+  type ChartOfAccountGetPayload<S extends boolean | null | undefined | ChartOfAccountDefaultArgs> = $Result.GetResult<Prisma.$ChartOfAccountPayload, S>
+
+  type ChartOfAccountCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<ChartOfAccountFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: ChartOfAccountCountAggregateInputType | true
+    }
+
+  export interface ChartOfAccountDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ChartOfAccount'], meta: { name: 'ChartOfAccount' } }
+    /**
+     * Find zero or one ChartOfAccount that matches the filter.
+     * @param {ChartOfAccountFindUniqueArgs} args - Arguments to find a ChartOfAccount
+     * @example
+     * // Get one ChartOfAccount
+     * const chartOfAccount = await prisma.chartOfAccount.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ChartOfAccountFindUniqueArgs>(args: SelectSubset<T, ChartOfAccountFindUniqueArgs<ExtArgs>>): Prisma__ChartOfAccountClient<$Result.GetResult<Prisma.$ChartOfAccountPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one ChartOfAccount that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {ChartOfAccountFindUniqueOrThrowArgs} args - Arguments to find a ChartOfAccount
+     * @example
+     * // Get one ChartOfAccount
+     * const chartOfAccount = await prisma.chartOfAccount.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ChartOfAccountFindUniqueOrThrowArgs>(args: SelectSubset<T, ChartOfAccountFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ChartOfAccountClient<$Result.GetResult<Prisma.$ChartOfAccountPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first ChartOfAccount that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChartOfAccountFindFirstArgs} args - Arguments to find a ChartOfAccount
+     * @example
+     * // Get one ChartOfAccount
+     * const chartOfAccount = await prisma.chartOfAccount.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ChartOfAccountFindFirstArgs>(args?: SelectSubset<T, ChartOfAccountFindFirstArgs<ExtArgs>>): Prisma__ChartOfAccountClient<$Result.GetResult<Prisma.$ChartOfAccountPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first ChartOfAccount that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChartOfAccountFindFirstOrThrowArgs} args - Arguments to find a ChartOfAccount
+     * @example
+     * // Get one ChartOfAccount
+     * const chartOfAccount = await prisma.chartOfAccount.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ChartOfAccountFindFirstOrThrowArgs>(args?: SelectSubset<T, ChartOfAccountFindFirstOrThrowArgs<ExtArgs>>): Prisma__ChartOfAccountClient<$Result.GetResult<Prisma.$ChartOfAccountPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more ChartOfAccounts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChartOfAccountFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ChartOfAccounts
+     * const chartOfAccounts = await prisma.chartOfAccount.findMany()
+     * 
+     * // Get first 10 ChartOfAccounts
+     * const chartOfAccounts = await prisma.chartOfAccount.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const chartOfAccountWithIdOnly = await prisma.chartOfAccount.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ChartOfAccountFindManyArgs>(args?: SelectSubset<T, ChartOfAccountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChartOfAccountPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a ChartOfAccount.
+     * @param {ChartOfAccountCreateArgs} args - Arguments to create a ChartOfAccount.
+     * @example
+     * // Create one ChartOfAccount
+     * const ChartOfAccount = await prisma.chartOfAccount.create({
+     *   data: {
+     *     // ... data to create a ChartOfAccount
+     *   }
+     * })
+     * 
+     */
+    create<T extends ChartOfAccountCreateArgs>(args: SelectSubset<T, ChartOfAccountCreateArgs<ExtArgs>>): Prisma__ChartOfAccountClient<$Result.GetResult<Prisma.$ChartOfAccountPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many ChartOfAccounts.
+     * @param {ChartOfAccountCreateManyArgs} args - Arguments to create many ChartOfAccounts.
+     * @example
+     * // Create many ChartOfAccounts
+     * const chartOfAccount = await prisma.chartOfAccount.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ChartOfAccountCreateManyArgs>(args?: SelectSubset<T, ChartOfAccountCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ChartOfAccounts and returns the data saved in the database.
+     * @param {ChartOfAccountCreateManyAndReturnArgs} args - Arguments to create many ChartOfAccounts.
+     * @example
+     * // Create many ChartOfAccounts
+     * const chartOfAccount = await prisma.chartOfAccount.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ChartOfAccounts and only return the `id`
+     * const chartOfAccountWithIdOnly = await prisma.chartOfAccount.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ChartOfAccountCreateManyAndReturnArgs>(args?: SelectSubset<T, ChartOfAccountCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChartOfAccountPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a ChartOfAccount.
+     * @param {ChartOfAccountDeleteArgs} args - Arguments to delete one ChartOfAccount.
+     * @example
+     * // Delete one ChartOfAccount
+     * const ChartOfAccount = await prisma.chartOfAccount.delete({
+     *   where: {
+     *     // ... filter to delete one ChartOfAccount
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ChartOfAccountDeleteArgs>(args: SelectSubset<T, ChartOfAccountDeleteArgs<ExtArgs>>): Prisma__ChartOfAccountClient<$Result.GetResult<Prisma.$ChartOfAccountPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one ChartOfAccount.
+     * @param {ChartOfAccountUpdateArgs} args - Arguments to update one ChartOfAccount.
+     * @example
+     * // Update one ChartOfAccount
+     * const chartOfAccount = await prisma.chartOfAccount.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ChartOfAccountUpdateArgs>(args: SelectSubset<T, ChartOfAccountUpdateArgs<ExtArgs>>): Prisma__ChartOfAccountClient<$Result.GetResult<Prisma.$ChartOfAccountPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more ChartOfAccounts.
+     * @param {ChartOfAccountDeleteManyArgs} args - Arguments to filter ChartOfAccounts to delete.
+     * @example
+     * // Delete a few ChartOfAccounts
+     * const { count } = await prisma.chartOfAccount.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ChartOfAccountDeleteManyArgs>(args?: SelectSubset<T, ChartOfAccountDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ChartOfAccounts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChartOfAccountUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ChartOfAccounts
+     * const chartOfAccount = await prisma.chartOfAccount.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ChartOfAccountUpdateManyArgs>(args: SelectSubset<T, ChartOfAccountUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ChartOfAccount.
+     * @param {ChartOfAccountUpsertArgs} args - Arguments to update or create a ChartOfAccount.
+     * @example
+     * // Update or create a ChartOfAccount
+     * const chartOfAccount = await prisma.chartOfAccount.upsert({
+     *   create: {
+     *     // ... data to create a ChartOfAccount
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ChartOfAccount we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ChartOfAccountUpsertArgs>(args: SelectSubset<T, ChartOfAccountUpsertArgs<ExtArgs>>): Prisma__ChartOfAccountClient<$Result.GetResult<Prisma.$ChartOfAccountPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of ChartOfAccounts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChartOfAccountCountArgs} args - Arguments to filter ChartOfAccounts to count.
+     * @example
+     * // Count the number of ChartOfAccounts
+     * const count = await prisma.chartOfAccount.count({
+     *   where: {
+     *     // ... the filter for the ChartOfAccounts we want to count
+     *   }
+     * })
+    **/
+    count<T extends ChartOfAccountCountArgs>(
+      args?: Subset<T, ChartOfAccountCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ChartOfAccountCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ChartOfAccount.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChartOfAccountAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ChartOfAccountAggregateArgs>(args: Subset<T, ChartOfAccountAggregateArgs>): Prisma.PrismaPromise<GetChartOfAccountAggregateType<T>>
+
+    /**
+     * Group by ChartOfAccount.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChartOfAccountGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ChartOfAccountGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ChartOfAccountGroupByArgs['orderBy'] }
+        : { orderBy?: ChartOfAccountGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ChartOfAccountGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetChartOfAccountGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ChartOfAccount model
+   */
+  readonly fields: ChartOfAccountFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ChartOfAccount.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ChartOfAccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    parent<T extends ChartOfAccount$parentArgs<ExtArgs> = {}>(args?: Subset<T, ChartOfAccount$parentArgs<ExtArgs>>): Prisma__ChartOfAccountClient<$Result.GetResult<Prisma.$ChartOfAccountPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    children<T extends ChartOfAccount$childrenArgs<ExtArgs> = {}>(args?: Subset<T, ChartOfAccount$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChartOfAccountPayload<ExtArgs>, T, "findMany"> | Null>
+    voucherLines<T extends ChartOfAccount$voucherLinesArgs<ExtArgs> = {}>(args?: Subset<T, ChartOfAccount$voucherLinesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GLVoucherLinePayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ChartOfAccount model
+   */ 
+  interface ChartOfAccountFieldRefs {
+    readonly id: FieldRef<"ChartOfAccount", 'String'>
+    readonly code: FieldRef<"ChartOfAccount", 'String'>
+    readonly name: FieldRef<"ChartOfAccount", 'String'>
+    readonly accountType: FieldRef<"ChartOfAccount", 'String'>
+    readonly subType: FieldRef<"ChartOfAccount", 'String'>
+    readonly normalBalance: FieldRef<"ChartOfAccount", 'String'>
+    readonly description: FieldRef<"ChartOfAccount", 'String'>
+    readonly parentId: FieldRef<"ChartOfAccount", 'String'>
+    readonly isSystem: FieldRef<"ChartOfAccount", 'Boolean'>
+    readonly isActive: FieldRef<"ChartOfAccount", 'Boolean'>
+    readonly companyId: FieldRef<"ChartOfAccount", 'String'>
+    readonly createdBy: FieldRef<"ChartOfAccount", 'String'>
+    readonly createdAt: FieldRef<"ChartOfAccount", 'DateTime'>
+    readonly updatedAt: FieldRef<"ChartOfAccount", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ChartOfAccount findUnique
+   */
+  export type ChartOfAccountFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChartOfAccount
+     */
+    select?: ChartOfAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChartOfAccountInclude<ExtArgs> | null
+    /**
+     * Filter, which ChartOfAccount to fetch.
+     */
+    where: ChartOfAccountWhereUniqueInput
+  }
+
+  /**
+   * ChartOfAccount findUniqueOrThrow
+   */
+  export type ChartOfAccountFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChartOfAccount
+     */
+    select?: ChartOfAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChartOfAccountInclude<ExtArgs> | null
+    /**
+     * Filter, which ChartOfAccount to fetch.
+     */
+    where: ChartOfAccountWhereUniqueInput
+  }
+
+  /**
+   * ChartOfAccount findFirst
+   */
+  export type ChartOfAccountFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChartOfAccount
+     */
+    select?: ChartOfAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChartOfAccountInclude<ExtArgs> | null
+    /**
+     * Filter, which ChartOfAccount to fetch.
+     */
+    where?: ChartOfAccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChartOfAccounts to fetch.
+     */
+    orderBy?: ChartOfAccountOrderByWithRelationInput | ChartOfAccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChartOfAccounts.
+     */
+    cursor?: ChartOfAccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChartOfAccounts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChartOfAccounts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChartOfAccounts.
+     */
+    distinct?: ChartOfAccountScalarFieldEnum | ChartOfAccountScalarFieldEnum[]
+  }
+
+  /**
+   * ChartOfAccount findFirstOrThrow
+   */
+  export type ChartOfAccountFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChartOfAccount
+     */
+    select?: ChartOfAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChartOfAccountInclude<ExtArgs> | null
+    /**
+     * Filter, which ChartOfAccount to fetch.
+     */
+    where?: ChartOfAccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChartOfAccounts to fetch.
+     */
+    orderBy?: ChartOfAccountOrderByWithRelationInput | ChartOfAccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChartOfAccounts.
+     */
+    cursor?: ChartOfAccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChartOfAccounts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChartOfAccounts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChartOfAccounts.
+     */
+    distinct?: ChartOfAccountScalarFieldEnum | ChartOfAccountScalarFieldEnum[]
+  }
+
+  /**
+   * ChartOfAccount findMany
+   */
+  export type ChartOfAccountFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChartOfAccount
+     */
+    select?: ChartOfAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChartOfAccountInclude<ExtArgs> | null
+    /**
+     * Filter, which ChartOfAccounts to fetch.
+     */
+    where?: ChartOfAccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChartOfAccounts to fetch.
+     */
+    orderBy?: ChartOfAccountOrderByWithRelationInput | ChartOfAccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ChartOfAccounts.
+     */
+    cursor?: ChartOfAccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChartOfAccounts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChartOfAccounts.
+     */
+    skip?: number
+    distinct?: ChartOfAccountScalarFieldEnum | ChartOfAccountScalarFieldEnum[]
+  }
+
+  /**
+   * ChartOfAccount create
+   */
+  export type ChartOfAccountCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChartOfAccount
+     */
+    select?: ChartOfAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChartOfAccountInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ChartOfAccount.
+     */
+    data: XOR<ChartOfAccountCreateInput, ChartOfAccountUncheckedCreateInput>
+  }
+
+  /**
+   * ChartOfAccount createMany
+   */
+  export type ChartOfAccountCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ChartOfAccounts.
+     */
+    data: ChartOfAccountCreateManyInput | ChartOfAccountCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ChartOfAccount createManyAndReturn
+   */
+  export type ChartOfAccountCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChartOfAccount
+     */
+    select?: ChartOfAccountSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many ChartOfAccounts.
+     */
+    data: ChartOfAccountCreateManyInput | ChartOfAccountCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChartOfAccountIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ChartOfAccount update
+   */
+  export type ChartOfAccountUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChartOfAccount
+     */
+    select?: ChartOfAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChartOfAccountInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ChartOfAccount.
+     */
+    data: XOR<ChartOfAccountUpdateInput, ChartOfAccountUncheckedUpdateInput>
+    /**
+     * Choose, which ChartOfAccount to update.
+     */
+    where: ChartOfAccountWhereUniqueInput
+  }
+
+  /**
+   * ChartOfAccount updateMany
+   */
+  export type ChartOfAccountUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ChartOfAccounts.
+     */
+    data: XOR<ChartOfAccountUpdateManyMutationInput, ChartOfAccountUncheckedUpdateManyInput>
+    /**
+     * Filter which ChartOfAccounts to update
+     */
+    where?: ChartOfAccountWhereInput
+  }
+
+  /**
+   * ChartOfAccount upsert
+   */
+  export type ChartOfAccountUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChartOfAccount
+     */
+    select?: ChartOfAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChartOfAccountInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ChartOfAccount to update in case it exists.
+     */
+    where: ChartOfAccountWhereUniqueInput
+    /**
+     * In case the ChartOfAccount found by the `where` argument doesn't exist, create a new ChartOfAccount with this data.
+     */
+    create: XOR<ChartOfAccountCreateInput, ChartOfAccountUncheckedCreateInput>
+    /**
+     * In case the ChartOfAccount was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ChartOfAccountUpdateInput, ChartOfAccountUncheckedUpdateInput>
+  }
+
+  /**
+   * ChartOfAccount delete
+   */
+  export type ChartOfAccountDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChartOfAccount
+     */
+    select?: ChartOfAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChartOfAccountInclude<ExtArgs> | null
+    /**
+     * Filter which ChartOfAccount to delete.
+     */
+    where: ChartOfAccountWhereUniqueInput
+  }
+
+  /**
+   * ChartOfAccount deleteMany
+   */
+  export type ChartOfAccountDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChartOfAccounts to delete
+     */
+    where?: ChartOfAccountWhereInput
+  }
+
+  /**
+   * ChartOfAccount.parent
+   */
+  export type ChartOfAccount$parentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChartOfAccount
+     */
+    select?: ChartOfAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChartOfAccountInclude<ExtArgs> | null
+    where?: ChartOfAccountWhereInput
+  }
+
+  /**
+   * ChartOfAccount.children
+   */
+  export type ChartOfAccount$childrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChartOfAccount
+     */
+    select?: ChartOfAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChartOfAccountInclude<ExtArgs> | null
+    where?: ChartOfAccountWhereInput
+    orderBy?: ChartOfAccountOrderByWithRelationInput | ChartOfAccountOrderByWithRelationInput[]
+    cursor?: ChartOfAccountWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ChartOfAccountScalarFieldEnum | ChartOfAccountScalarFieldEnum[]
+  }
+
+  /**
+   * ChartOfAccount.voucherLines
+   */
+  export type ChartOfAccount$voucherLinesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucherLine
+     */
+    select?: GLVoucherLineSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherLineInclude<ExtArgs> | null
+    where?: GLVoucherLineWhereInput
+    orderBy?: GLVoucherLineOrderByWithRelationInput | GLVoucherLineOrderByWithRelationInput[]
+    cursor?: GLVoucherLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: GLVoucherLineScalarFieldEnum | GLVoucherLineScalarFieldEnum[]
+  }
+
+  /**
+   * ChartOfAccount without action
+   */
+  export type ChartOfAccountDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChartOfAccount
+     */
+    select?: ChartOfAccountSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChartOfAccountInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model GLVoucher
+   */
+
+  export type AggregateGLVoucher = {
+    _count: GLVoucherCountAggregateOutputType | null
+    _avg: GLVoucherAvgAggregateOutputType | null
+    _sum: GLVoucherSumAggregateOutputType | null
+    _min: GLVoucherMinAggregateOutputType | null
+    _max: GLVoucherMaxAggregateOutputType | null
+  }
+
+  export type GLVoucherAvgAggregateOutputType = {
+    totalDebit: Decimal | null
+    totalCredit: Decimal | null
+  }
+
+  export type GLVoucherSumAggregateOutputType = {
+    totalDebit: Decimal | null
+    totalCredit: Decimal | null
+  }
+
+  export type GLVoucherMinAggregateOutputType = {
+    id: string | null
+    voucherNo: string | null
+    voucherType: string | null
+    voucherDate: Date | null
+    reference: string | null
+    narration: string | null
+    status: string | null
+    totalDebit: Decimal | null
+    totalCredit: Decimal | null
+    accountId: string | null
+    contactId: string | null
+    productId: string | null
+    vendorId: string | null
+    employeeId: string | null
+    postedAt: Date | null
+    postedBy: string | null
+    companyId: string | null
+    createdBy: string | null
+    updatedBy: string | null
+    sourceInvoiceId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type GLVoucherMaxAggregateOutputType = {
+    id: string | null
+    voucherNo: string | null
+    voucherType: string | null
+    voucherDate: Date | null
+    reference: string | null
+    narration: string | null
+    status: string | null
+    totalDebit: Decimal | null
+    totalCredit: Decimal | null
+    accountId: string | null
+    contactId: string | null
+    productId: string | null
+    vendorId: string | null
+    employeeId: string | null
+    postedAt: Date | null
+    postedBy: string | null
+    companyId: string | null
+    createdBy: string | null
+    updatedBy: string | null
+    sourceInvoiceId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type GLVoucherCountAggregateOutputType = {
+    id: number
+    voucherNo: number
+    voucherType: number
+    voucherDate: number
+    reference: number
+    narration: number
+    status: number
+    totalDebit: number
+    totalCredit: number
+    accountId: number
+    contactId: number
+    productId: number
+    vendorId: number
+    employeeId: number
+    postedAt: number
+    postedBy: number
+    companyId: number
+    createdBy: number
+    updatedBy: number
+    sourceInvoiceId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type GLVoucherAvgAggregateInputType = {
+    totalDebit?: true
+    totalCredit?: true
+  }
+
+  export type GLVoucherSumAggregateInputType = {
+    totalDebit?: true
+    totalCredit?: true
+  }
+
+  export type GLVoucherMinAggregateInputType = {
+    id?: true
+    voucherNo?: true
+    voucherType?: true
+    voucherDate?: true
+    reference?: true
+    narration?: true
+    status?: true
+    totalDebit?: true
+    totalCredit?: true
+    accountId?: true
+    contactId?: true
+    productId?: true
+    vendorId?: true
+    employeeId?: true
+    postedAt?: true
+    postedBy?: true
+    companyId?: true
+    createdBy?: true
+    updatedBy?: true
+    sourceInvoiceId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type GLVoucherMaxAggregateInputType = {
+    id?: true
+    voucherNo?: true
+    voucherType?: true
+    voucherDate?: true
+    reference?: true
+    narration?: true
+    status?: true
+    totalDebit?: true
+    totalCredit?: true
+    accountId?: true
+    contactId?: true
+    productId?: true
+    vendorId?: true
+    employeeId?: true
+    postedAt?: true
+    postedBy?: true
+    companyId?: true
+    createdBy?: true
+    updatedBy?: true
+    sourceInvoiceId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type GLVoucherCountAggregateInputType = {
+    id?: true
+    voucherNo?: true
+    voucherType?: true
+    voucherDate?: true
+    reference?: true
+    narration?: true
+    status?: true
+    totalDebit?: true
+    totalCredit?: true
+    accountId?: true
+    contactId?: true
+    productId?: true
+    vendorId?: true
+    employeeId?: true
+    postedAt?: true
+    postedBy?: true
+    companyId?: true
+    createdBy?: true
+    updatedBy?: true
+    sourceInvoiceId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type GLVoucherAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which GLVoucher to aggregate.
+     */
+    where?: GLVoucherWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GLVouchers to fetch.
+     */
+    orderBy?: GLVoucherOrderByWithRelationInput | GLVoucherOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: GLVoucherWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GLVouchers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GLVouchers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned GLVouchers
+    **/
+    _count?: true | GLVoucherCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: GLVoucherAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: GLVoucherSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: GLVoucherMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: GLVoucherMaxAggregateInputType
+  }
+
+  export type GetGLVoucherAggregateType<T extends GLVoucherAggregateArgs> = {
+        [P in keyof T & keyof AggregateGLVoucher]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateGLVoucher[P]>
+      : GetScalarType<T[P], AggregateGLVoucher[P]>
+  }
+
+
+
+
+  export type GLVoucherGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GLVoucherWhereInput
+    orderBy?: GLVoucherOrderByWithAggregationInput | GLVoucherOrderByWithAggregationInput[]
+    by: GLVoucherScalarFieldEnum[] | GLVoucherScalarFieldEnum
+    having?: GLVoucherScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: GLVoucherCountAggregateInputType | true
+    _avg?: GLVoucherAvgAggregateInputType
+    _sum?: GLVoucherSumAggregateInputType
+    _min?: GLVoucherMinAggregateInputType
+    _max?: GLVoucherMaxAggregateInputType
+  }
+
+  export type GLVoucherGroupByOutputType = {
+    id: string
+    voucherNo: string
+    voucherType: string
+    voucherDate: Date
+    reference: string | null
+    narration: string | null
+    status: string
+    totalDebit: Decimal
+    totalCredit: Decimal
+    accountId: string | null
+    contactId: string | null
+    productId: string | null
+    vendorId: string | null
+    employeeId: string | null
+    postedAt: Date | null
+    postedBy: string | null
+    companyId: string | null
+    createdBy: string | null
+    updatedBy: string | null
+    sourceInvoiceId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: GLVoucherCountAggregateOutputType | null
+    _avg: GLVoucherAvgAggregateOutputType | null
+    _sum: GLVoucherSumAggregateOutputType | null
+    _min: GLVoucherMinAggregateOutputType | null
+    _max: GLVoucherMaxAggregateOutputType | null
+  }
+
+  type GetGLVoucherGroupByPayload<T extends GLVoucherGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<GLVoucherGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof GLVoucherGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], GLVoucherGroupByOutputType[P]>
+            : GetScalarType<T[P], GLVoucherGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type GLVoucherSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    voucherNo?: boolean
+    voucherType?: boolean
+    voucherDate?: boolean
+    reference?: boolean
+    narration?: boolean
+    status?: boolean
+    totalDebit?: boolean
+    totalCredit?: boolean
+    accountId?: boolean
+    contactId?: boolean
+    productId?: boolean
+    vendorId?: boolean
+    employeeId?: boolean
+    postedAt?: boolean
+    postedBy?: boolean
+    companyId?: boolean
+    createdBy?: boolean
+    updatedBy?: boolean
+    sourceInvoiceId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    lines?: boolean | GLVoucher$linesArgs<ExtArgs>
+    _count?: boolean | GLVoucherCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["gLVoucher"]>
+
+  export type GLVoucherSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    voucherNo?: boolean
+    voucherType?: boolean
+    voucherDate?: boolean
+    reference?: boolean
+    narration?: boolean
+    status?: boolean
+    totalDebit?: boolean
+    totalCredit?: boolean
+    accountId?: boolean
+    contactId?: boolean
+    productId?: boolean
+    vendorId?: boolean
+    employeeId?: boolean
+    postedAt?: boolean
+    postedBy?: boolean
+    companyId?: boolean
+    createdBy?: boolean
+    updatedBy?: boolean
+    sourceInvoiceId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["gLVoucher"]>
+
+  export type GLVoucherSelectScalar = {
+    id?: boolean
+    voucherNo?: boolean
+    voucherType?: boolean
+    voucherDate?: boolean
+    reference?: boolean
+    narration?: boolean
+    status?: boolean
+    totalDebit?: boolean
+    totalCredit?: boolean
+    accountId?: boolean
+    contactId?: boolean
+    productId?: boolean
+    vendorId?: boolean
+    employeeId?: boolean
+    postedAt?: boolean
+    postedBy?: boolean
+    companyId?: boolean
+    createdBy?: boolean
+    updatedBy?: boolean
+    sourceInvoiceId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type GLVoucherInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    lines?: boolean | GLVoucher$linesArgs<ExtArgs>
+    _count?: boolean | GLVoucherCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type GLVoucherIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $GLVoucherPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "GLVoucher"
+    objects: {
+      lines: Prisma.$GLVoucherLinePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      voucherNo: string
+      voucherType: string
+      voucherDate: Date
+      reference: string | null
+      narration: string | null
+      status: string
+      totalDebit: Prisma.Decimal
+      totalCredit: Prisma.Decimal
+      accountId: string | null
+      contactId: string | null
+      productId: string | null
+      vendorId: string | null
+      employeeId: string | null
+      postedAt: Date | null
+      postedBy: string | null
+      companyId: string | null
+      createdBy: string | null
+      updatedBy: string | null
+      sourceInvoiceId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["gLVoucher"]>
+    composites: {}
+  }
+
+  type GLVoucherGetPayload<S extends boolean | null | undefined | GLVoucherDefaultArgs> = $Result.GetResult<Prisma.$GLVoucherPayload, S>
+
+  type GLVoucherCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<GLVoucherFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: GLVoucherCountAggregateInputType | true
+    }
+
+  export interface GLVoucherDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['GLVoucher'], meta: { name: 'GLVoucher' } }
+    /**
+     * Find zero or one GLVoucher that matches the filter.
+     * @param {GLVoucherFindUniqueArgs} args - Arguments to find a GLVoucher
+     * @example
+     * // Get one GLVoucher
+     * const gLVoucher = await prisma.gLVoucher.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends GLVoucherFindUniqueArgs>(args: SelectSubset<T, GLVoucherFindUniqueArgs<ExtArgs>>): Prisma__GLVoucherClient<$Result.GetResult<Prisma.$GLVoucherPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one GLVoucher that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {GLVoucherFindUniqueOrThrowArgs} args - Arguments to find a GLVoucher
+     * @example
+     * // Get one GLVoucher
+     * const gLVoucher = await prisma.gLVoucher.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends GLVoucherFindUniqueOrThrowArgs>(args: SelectSubset<T, GLVoucherFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GLVoucherClient<$Result.GetResult<Prisma.$GLVoucherPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first GLVoucher that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GLVoucherFindFirstArgs} args - Arguments to find a GLVoucher
+     * @example
+     * // Get one GLVoucher
+     * const gLVoucher = await prisma.gLVoucher.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends GLVoucherFindFirstArgs>(args?: SelectSubset<T, GLVoucherFindFirstArgs<ExtArgs>>): Prisma__GLVoucherClient<$Result.GetResult<Prisma.$GLVoucherPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first GLVoucher that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GLVoucherFindFirstOrThrowArgs} args - Arguments to find a GLVoucher
+     * @example
+     * // Get one GLVoucher
+     * const gLVoucher = await prisma.gLVoucher.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends GLVoucherFindFirstOrThrowArgs>(args?: SelectSubset<T, GLVoucherFindFirstOrThrowArgs<ExtArgs>>): Prisma__GLVoucherClient<$Result.GetResult<Prisma.$GLVoucherPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more GLVouchers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GLVoucherFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all GLVouchers
+     * const gLVouchers = await prisma.gLVoucher.findMany()
+     * 
+     * // Get first 10 GLVouchers
+     * const gLVouchers = await prisma.gLVoucher.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const gLVoucherWithIdOnly = await prisma.gLVoucher.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends GLVoucherFindManyArgs>(args?: SelectSubset<T, GLVoucherFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GLVoucherPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a GLVoucher.
+     * @param {GLVoucherCreateArgs} args - Arguments to create a GLVoucher.
+     * @example
+     * // Create one GLVoucher
+     * const GLVoucher = await prisma.gLVoucher.create({
+     *   data: {
+     *     // ... data to create a GLVoucher
+     *   }
+     * })
+     * 
+     */
+    create<T extends GLVoucherCreateArgs>(args: SelectSubset<T, GLVoucherCreateArgs<ExtArgs>>): Prisma__GLVoucherClient<$Result.GetResult<Prisma.$GLVoucherPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many GLVouchers.
+     * @param {GLVoucherCreateManyArgs} args - Arguments to create many GLVouchers.
+     * @example
+     * // Create many GLVouchers
+     * const gLVoucher = await prisma.gLVoucher.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends GLVoucherCreateManyArgs>(args?: SelectSubset<T, GLVoucherCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many GLVouchers and returns the data saved in the database.
+     * @param {GLVoucherCreateManyAndReturnArgs} args - Arguments to create many GLVouchers.
+     * @example
+     * // Create many GLVouchers
+     * const gLVoucher = await prisma.gLVoucher.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many GLVouchers and only return the `id`
+     * const gLVoucherWithIdOnly = await prisma.gLVoucher.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends GLVoucherCreateManyAndReturnArgs>(args?: SelectSubset<T, GLVoucherCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GLVoucherPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a GLVoucher.
+     * @param {GLVoucherDeleteArgs} args - Arguments to delete one GLVoucher.
+     * @example
+     * // Delete one GLVoucher
+     * const GLVoucher = await prisma.gLVoucher.delete({
+     *   where: {
+     *     // ... filter to delete one GLVoucher
+     *   }
+     * })
+     * 
+     */
+    delete<T extends GLVoucherDeleteArgs>(args: SelectSubset<T, GLVoucherDeleteArgs<ExtArgs>>): Prisma__GLVoucherClient<$Result.GetResult<Prisma.$GLVoucherPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one GLVoucher.
+     * @param {GLVoucherUpdateArgs} args - Arguments to update one GLVoucher.
+     * @example
+     * // Update one GLVoucher
+     * const gLVoucher = await prisma.gLVoucher.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends GLVoucherUpdateArgs>(args: SelectSubset<T, GLVoucherUpdateArgs<ExtArgs>>): Prisma__GLVoucherClient<$Result.GetResult<Prisma.$GLVoucherPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more GLVouchers.
+     * @param {GLVoucherDeleteManyArgs} args - Arguments to filter GLVouchers to delete.
+     * @example
+     * // Delete a few GLVouchers
+     * const { count } = await prisma.gLVoucher.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends GLVoucherDeleteManyArgs>(args?: SelectSubset<T, GLVoucherDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more GLVouchers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GLVoucherUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many GLVouchers
+     * const gLVoucher = await prisma.gLVoucher.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends GLVoucherUpdateManyArgs>(args: SelectSubset<T, GLVoucherUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one GLVoucher.
+     * @param {GLVoucherUpsertArgs} args - Arguments to update or create a GLVoucher.
+     * @example
+     * // Update or create a GLVoucher
+     * const gLVoucher = await prisma.gLVoucher.upsert({
+     *   create: {
+     *     // ... data to create a GLVoucher
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the GLVoucher we want to update
+     *   }
+     * })
+     */
+    upsert<T extends GLVoucherUpsertArgs>(args: SelectSubset<T, GLVoucherUpsertArgs<ExtArgs>>): Prisma__GLVoucherClient<$Result.GetResult<Prisma.$GLVoucherPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of GLVouchers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GLVoucherCountArgs} args - Arguments to filter GLVouchers to count.
+     * @example
+     * // Count the number of GLVouchers
+     * const count = await prisma.gLVoucher.count({
+     *   where: {
+     *     // ... the filter for the GLVouchers we want to count
+     *   }
+     * })
+    **/
+    count<T extends GLVoucherCountArgs>(
+      args?: Subset<T, GLVoucherCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], GLVoucherCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a GLVoucher.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GLVoucherAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends GLVoucherAggregateArgs>(args: Subset<T, GLVoucherAggregateArgs>): Prisma.PrismaPromise<GetGLVoucherAggregateType<T>>
+
+    /**
+     * Group by GLVoucher.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GLVoucherGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends GLVoucherGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: GLVoucherGroupByArgs['orderBy'] }
+        : { orderBy?: GLVoucherGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, GLVoucherGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGLVoucherGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the GLVoucher model
+   */
+  readonly fields: GLVoucherFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for GLVoucher.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__GLVoucherClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    lines<T extends GLVoucher$linesArgs<ExtArgs> = {}>(args?: Subset<T, GLVoucher$linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GLVoucherLinePayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the GLVoucher model
+   */ 
+  interface GLVoucherFieldRefs {
+    readonly id: FieldRef<"GLVoucher", 'String'>
+    readonly voucherNo: FieldRef<"GLVoucher", 'String'>
+    readonly voucherType: FieldRef<"GLVoucher", 'String'>
+    readonly voucherDate: FieldRef<"GLVoucher", 'DateTime'>
+    readonly reference: FieldRef<"GLVoucher", 'String'>
+    readonly narration: FieldRef<"GLVoucher", 'String'>
+    readonly status: FieldRef<"GLVoucher", 'String'>
+    readonly totalDebit: FieldRef<"GLVoucher", 'Decimal'>
+    readonly totalCredit: FieldRef<"GLVoucher", 'Decimal'>
+    readonly accountId: FieldRef<"GLVoucher", 'String'>
+    readonly contactId: FieldRef<"GLVoucher", 'String'>
+    readonly productId: FieldRef<"GLVoucher", 'String'>
+    readonly vendorId: FieldRef<"GLVoucher", 'String'>
+    readonly employeeId: FieldRef<"GLVoucher", 'String'>
+    readonly postedAt: FieldRef<"GLVoucher", 'DateTime'>
+    readonly postedBy: FieldRef<"GLVoucher", 'String'>
+    readonly companyId: FieldRef<"GLVoucher", 'String'>
+    readonly createdBy: FieldRef<"GLVoucher", 'String'>
+    readonly updatedBy: FieldRef<"GLVoucher", 'String'>
+    readonly sourceInvoiceId: FieldRef<"GLVoucher", 'String'>
+    readonly createdAt: FieldRef<"GLVoucher", 'DateTime'>
+    readonly updatedAt: FieldRef<"GLVoucher", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * GLVoucher findUnique
+   */
+  export type GLVoucherFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucher
+     */
+    select?: GLVoucherSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherInclude<ExtArgs> | null
+    /**
+     * Filter, which GLVoucher to fetch.
+     */
+    where: GLVoucherWhereUniqueInput
+  }
+
+  /**
+   * GLVoucher findUniqueOrThrow
+   */
+  export type GLVoucherFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucher
+     */
+    select?: GLVoucherSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherInclude<ExtArgs> | null
+    /**
+     * Filter, which GLVoucher to fetch.
+     */
+    where: GLVoucherWhereUniqueInput
+  }
+
+  /**
+   * GLVoucher findFirst
+   */
+  export type GLVoucherFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucher
+     */
+    select?: GLVoucherSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherInclude<ExtArgs> | null
+    /**
+     * Filter, which GLVoucher to fetch.
+     */
+    where?: GLVoucherWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GLVouchers to fetch.
+     */
+    orderBy?: GLVoucherOrderByWithRelationInput | GLVoucherOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for GLVouchers.
+     */
+    cursor?: GLVoucherWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GLVouchers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GLVouchers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GLVouchers.
+     */
+    distinct?: GLVoucherScalarFieldEnum | GLVoucherScalarFieldEnum[]
+  }
+
+  /**
+   * GLVoucher findFirstOrThrow
+   */
+  export type GLVoucherFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucher
+     */
+    select?: GLVoucherSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherInclude<ExtArgs> | null
+    /**
+     * Filter, which GLVoucher to fetch.
+     */
+    where?: GLVoucherWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GLVouchers to fetch.
+     */
+    orderBy?: GLVoucherOrderByWithRelationInput | GLVoucherOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for GLVouchers.
+     */
+    cursor?: GLVoucherWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GLVouchers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GLVouchers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GLVouchers.
+     */
+    distinct?: GLVoucherScalarFieldEnum | GLVoucherScalarFieldEnum[]
+  }
+
+  /**
+   * GLVoucher findMany
+   */
+  export type GLVoucherFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucher
+     */
+    select?: GLVoucherSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherInclude<ExtArgs> | null
+    /**
+     * Filter, which GLVouchers to fetch.
+     */
+    where?: GLVoucherWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GLVouchers to fetch.
+     */
+    orderBy?: GLVoucherOrderByWithRelationInput | GLVoucherOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing GLVouchers.
+     */
+    cursor?: GLVoucherWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GLVouchers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GLVouchers.
+     */
+    skip?: number
+    distinct?: GLVoucherScalarFieldEnum | GLVoucherScalarFieldEnum[]
+  }
+
+  /**
+   * GLVoucher create
+   */
+  export type GLVoucherCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucher
+     */
+    select?: GLVoucherSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherInclude<ExtArgs> | null
+    /**
+     * The data needed to create a GLVoucher.
+     */
+    data: XOR<GLVoucherCreateInput, GLVoucherUncheckedCreateInput>
+  }
+
+  /**
+   * GLVoucher createMany
+   */
+  export type GLVoucherCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many GLVouchers.
+     */
+    data: GLVoucherCreateManyInput | GLVoucherCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * GLVoucher createManyAndReturn
+   */
+  export type GLVoucherCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucher
+     */
+    select?: GLVoucherSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many GLVouchers.
+     */
+    data: GLVoucherCreateManyInput | GLVoucherCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * GLVoucher update
+   */
+  export type GLVoucherUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucher
+     */
+    select?: GLVoucherSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherInclude<ExtArgs> | null
+    /**
+     * The data needed to update a GLVoucher.
+     */
+    data: XOR<GLVoucherUpdateInput, GLVoucherUncheckedUpdateInput>
+    /**
+     * Choose, which GLVoucher to update.
+     */
+    where: GLVoucherWhereUniqueInput
+  }
+
+  /**
+   * GLVoucher updateMany
+   */
+  export type GLVoucherUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update GLVouchers.
+     */
+    data: XOR<GLVoucherUpdateManyMutationInput, GLVoucherUncheckedUpdateManyInput>
+    /**
+     * Filter which GLVouchers to update
+     */
+    where?: GLVoucherWhereInput
+  }
+
+  /**
+   * GLVoucher upsert
+   */
+  export type GLVoucherUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucher
+     */
+    select?: GLVoucherSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherInclude<ExtArgs> | null
+    /**
+     * The filter to search for the GLVoucher to update in case it exists.
+     */
+    where: GLVoucherWhereUniqueInput
+    /**
+     * In case the GLVoucher found by the `where` argument doesn't exist, create a new GLVoucher with this data.
+     */
+    create: XOR<GLVoucherCreateInput, GLVoucherUncheckedCreateInput>
+    /**
+     * In case the GLVoucher was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<GLVoucherUpdateInput, GLVoucherUncheckedUpdateInput>
+  }
+
+  /**
+   * GLVoucher delete
+   */
+  export type GLVoucherDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucher
+     */
+    select?: GLVoucherSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherInclude<ExtArgs> | null
+    /**
+     * Filter which GLVoucher to delete.
+     */
+    where: GLVoucherWhereUniqueInput
+  }
+
+  /**
+   * GLVoucher deleteMany
+   */
+  export type GLVoucherDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which GLVouchers to delete
+     */
+    where?: GLVoucherWhereInput
+  }
+
+  /**
+   * GLVoucher.lines
+   */
+  export type GLVoucher$linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucherLine
+     */
+    select?: GLVoucherLineSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherLineInclude<ExtArgs> | null
+    where?: GLVoucherLineWhereInput
+    orderBy?: GLVoucherLineOrderByWithRelationInput | GLVoucherLineOrderByWithRelationInput[]
+    cursor?: GLVoucherLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: GLVoucherLineScalarFieldEnum | GLVoucherLineScalarFieldEnum[]
+  }
+
+  /**
+   * GLVoucher without action
+   */
+  export type GLVoucherDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucher
+     */
+    select?: GLVoucherSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model GLVoucherLine
+   */
+
+  export type AggregateGLVoucherLine = {
+    _count: GLVoucherLineCountAggregateOutputType | null
+    _avg: GLVoucherLineAvgAggregateOutputType | null
+    _sum: GLVoucherLineSumAggregateOutputType | null
+    _min: GLVoucherLineMinAggregateOutputType | null
+    _max: GLVoucherLineMaxAggregateOutputType | null
+  }
+
+  export type GLVoucherLineAvgAggregateOutputType = {
+    lineNumber: number | null
+    debit: Decimal | null
+    credit: Decimal | null
+  }
+
+  export type GLVoucherLineSumAggregateOutputType = {
+    lineNumber: number | null
+    debit: Decimal | null
+    credit: Decimal | null
+  }
+
+  export type GLVoucherLineMinAggregateOutputType = {
+    id: string | null
+    voucherId: string | null
+    glAccountId: string | null
+    lineNumber: number | null
+    description: string | null
+    debit: Decimal | null
+    credit: Decimal | null
+    accountId: string | null
+    productId: string | null
+    companyId: string | null
+    createdAt: Date | null
+  }
+
+  export type GLVoucherLineMaxAggregateOutputType = {
+    id: string | null
+    voucherId: string | null
+    glAccountId: string | null
+    lineNumber: number | null
+    description: string | null
+    debit: Decimal | null
+    credit: Decimal | null
+    accountId: string | null
+    productId: string | null
+    companyId: string | null
+    createdAt: Date | null
+  }
+
+  export type GLVoucherLineCountAggregateOutputType = {
+    id: number
+    voucherId: number
+    glAccountId: number
+    lineNumber: number
+    description: number
+    debit: number
+    credit: number
+    accountId: number
+    productId: number
+    companyId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type GLVoucherLineAvgAggregateInputType = {
+    lineNumber?: true
+    debit?: true
+    credit?: true
+  }
+
+  export type GLVoucherLineSumAggregateInputType = {
+    lineNumber?: true
+    debit?: true
+    credit?: true
+  }
+
+  export type GLVoucherLineMinAggregateInputType = {
+    id?: true
+    voucherId?: true
+    glAccountId?: true
+    lineNumber?: true
+    description?: true
+    debit?: true
+    credit?: true
+    accountId?: true
+    productId?: true
+    companyId?: true
+    createdAt?: true
+  }
+
+  export type GLVoucherLineMaxAggregateInputType = {
+    id?: true
+    voucherId?: true
+    glAccountId?: true
+    lineNumber?: true
+    description?: true
+    debit?: true
+    credit?: true
+    accountId?: true
+    productId?: true
+    companyId?: true
+    createdAt?: true
+  }
+
+  export type GLVoucherLineCountAggregateInputType = {
+    id?: true
+    voucherId?: true
+    glAccountId?: true
+    lineNumber?: true
+    description?: true
+    debit?: true
+    credit?: true
+    accountId?: true
+    productId?: true
+    companyId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type GLVoucherLineAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which GLVoucherLine to aggregate.
+     */
+    where?: GLVoucherLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GLVoucherLines to fetch.
+     */
+    orderBy?: GLVoucherLineOrderByWithRelationInput | GLVoucherLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: GLVoucherLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GLVoucherLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GLVoucherLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned GLVoucherLines
+    **/
+    _count?: true | GLVoucherLineCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: GLVoucherLineAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: GLVoucherLineSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: GLVoucherLineMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: GLVoucherLineMaxAggregateInputType
+  }
+
+  export type GetGLVoucherLineAggregateType<T extends GLVoucherLineAggregateArgs> = {
+        [P in keyof T & keyof AggregateGLVoucherLine]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateGLVoucherLine[P]>
+      : GetScalarType<T[P], AggregateGLVoucherLine[P]>
+  }
+
+
+
+
+  export type GLVoucherLineGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GLVoucherLineWhereInput
+    orderBy?: GLVoucherLineOrderByWithAggregationInput | GLVoucherLineOrderByWithAggregationInput[]
+    by: GLVoucherLineScalarFieldEnum[] | GLVoucherLineScalarFieldEnum
+    having?: GLVoucherLineScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: GLVoucherLineCountAggregateInputType | true
+    _avg?: GLVoucherLineAvgAggregateInputType
+    _sum?: GLVoucherLineSumAggregateInputType
+    _min?: GLVoucherLineMinAggregateInputType
+    _max?: GLVoucherLineMaxAggregateInputType
+  }
+
+  export type GLVoucherLineGroupByOutputType = {
+    id: string
+    voucherId: string
+    glAccountId: string
+    lineNumber: number
+    description: string | null
+    debit: Decimal
+    credit: Decimal
+    accountId: string | null
+    productId: string | null
+    companyId: string | null
+    createdAt: Date
+    _count: GLVoucherLineCountAggregateOutputType | null
+    _avg: GLVoucherLineAvgAggregateOutputType | null
+    _sum: GLVoucherLineSumAggregateOutputType | null
+    _min: GLVoucherLineMinAggregateOutputType | null
+    _max: GLVoucherLineMaxAggregateOutputType | null
+  }
+
+  type GetGLVoucherLineGroupByPayload<T extends GLVoucherLineGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<GLVoucherLineGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof GLVoucherLineGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], GLVoucherLineGroupByOutputType[P]>
+            : GetScalarType<T[P], GLVoucherLineGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type GLVoucherLineSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    voucherId?: boolean
+    glAccountId?: boolean
+    lineNumber?: boolean
+    description?: boolean
+    debit?: boolean
+    credit?: boolean
+    accountId?: boolean
+    productId?: boolean
+    companyId?: boolean
+    createdAt?: boolean
+    voucher?: boolean | GLVoucherDefaultArgs<ExtArgs>
+    glAccount?: boolean | ChartOfAccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["gLVoucherLine"]>
+
+  export type GLVoucherLineSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    voucherId?: boolean
+    glAccountId?: boolean
+    lineNumber?: boolean
+    description?: boolean
+    debit?: boolean
+    credit?: boolean
+    accountId?: boolean
+    productId?: boolean
+    companyId?: boolean
+    createdAt?: boolean
+    voucher?: boolean | GLVoucherDefaultArgs<ExtArgs>
+    glAccount?: boolean | ChartOfAccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["gLVoucherLine"]>
+
+  export type GLVoucherLineSelectScalar = {
+    id?: boolean
+    voucherId?: boolean
+    glAccountId?: boolean
+    lineNumber?: boolean
+    description?: boolean
+    debit?: boolean
+    credit?: boolean
+    accountId?: boolean
+    productId?: boolean
+    companyId?: boolean
+    createdAt?: boolean
+  }
+
+  export type GLVoucherLineInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    voucher?: boolean | GLVoucherDefaultArgs<ExtArgs>
+    glAccount?: boolean | ChartOfAccountDefaultArgs<ExtArgs>
+  }
+  export type GLVoucherLineIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    voucher?: boolean | GLVoucherDefaultArgs<ExtArgs>
+    glAccount?: boolean | ChartOfAccountDefaultArgs<ExtArgs>
+  }
+
+  export type $GLVoucherLinePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "GLVoucherLine"
+    objects: {
+      voucher: Prisma.$GLVoucherPayload<ExtArgs>
+      glAccount: Prisma.$ChartOfAccountPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      voucherId: string
+      glAccountId: string
+      lineNumber: number
+      description: string | null
+      debit: Prisma.Decimal
+      credit: Prisma.Decimal
+      accountId: string | null
+      productId: string | null
+      companyId: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["gLVoucherLine"]>
+    composites: {}
+  }
+
+  type GLVoucherLineGetPayload<S extends boolean | null | undefined | GLVoucherLineDefaultArgs> = $Result.GetResult<Prisma.$GLVoucherLinePayload, S>
+
+  type GLVoucherLineCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<GLVoucherLineFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: GLVoucherLineCountAggregateInputType | true
+    }
+
+  export interface GLVoucherLineDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['GLVoucherLine'], meta: { name: 'GLVoucherLine' } }
+    /**
+     * Find zero or one GLVoucherLine that matches the filter.
+     * @param {GLVoucherLineFindUniqueArgs} args - Arguments to find a GLVoucherLine
+     * @example
+     * // Get one GLVoucherLine
+     * const gLVoucherLine = await prisma.gLVoucherLine.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends GLVoucherLineFindUniqueArgs>(args: SelectSubset<T, GLVoucherLineFindUniqueArgs<ExtArgs>>): Prisma__GLVoucherLineClient<$Result.GetResult<Prisma.$GLVoucherLinePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one GLVoucherLine that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {GLVoucherLineFindUniqueOrThrowArgs} args - Arguments to find a GLVoucherLine
+     * @example
+     * // Get one GLVoucherLine
+     * const gLVoucherLine = await prisma.gLVoucherLine.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends GLVoucherLineFindUniqueOrThrowArgs>(args: SelectSubset<T, GLVoucherLineFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GLVoucherLineClient<$Result.GetResult<Prisma.$GLVoucherLinePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first GLVoucherLine that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GLVoucherLineFindFirstArgs} args - Arguments to find a GLVoucherLine
+     * @example
+     * // Get one GLVoucherLine
+     * const gLVoucherLine = await prisma.gLVoucherLine.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends GLVoucherLineFindFirstArgs>(args?: SelectSubset<T, GLVoucherLineFindFirstArgs<ExtArgs>>): Prisma__GLVoucherLineClient<$Result.GetResult<Prisma.$GLVoucherLinePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first GLVoucherLine that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GLVoucherLineFindFirstOrThrowArgs} args - Arguments to find a GLVoucherLine
+     * @example
+     * // Get one GLVoucherLine
+     * const gLVoucherLine = await prisma.gLVoucherLine.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends GLVoucherLineFindFirstOrThrowArgs>(args?: SelectSubset<T, GLVoucherLineFindFirstOrThrowArgs<ExtArgs>>): Prisma__GLVoucherLineClient<$Result.GetResult<Prisma.$GLVoucherLinePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more GLVoucherLines that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GLVoucherLineFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all GLVoucherLines
+     * const gLVoucherLines = await prisma.gLVoucherLine.findMany()
+     * 
+     * // Get first 10 GLVoucherLines
+     * const gLVoucherLines = await prisma.gLVoucherLine.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const gLVoucherLineWithIdOnly = await prisma.gLVoucherLine.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends GLVoucherLineFindManyArgs>(args?: SelectSubset<T, GLVoucherLineFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GLVoucherLinePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a GLVoucherLine.
+     * @param {GLVoucherLineCreateArgs} args - Arguments to create a GLVoucherLine.
+     * @example
+     * // Create one GLVoucherLine
+     * const GLVoucherLine = await prisma.gLVoucherLine.create({
+     *   data: {
+     *     // ... data to create a GLVoucherLine
+     *   }
+     * })
+     * 
+     */
+    create<T extends GLVoucherLineCreateArgs>(args: SelectSubset<T, GLVoucherLineCreateArgs<ExtArgs>>): Prisma__GLVoucherLineClient<$Result.GetResult<Prisma.$GLVoucherLinePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many GLVoucherLines.
+     * @param {GLVoucherLineCreateManyArgs} args - Arguments to create many GLVoucherLines.
+     * @example
+     * // Create many GLVoucherLines
+     * const gLVoucherLine = await prisma.gLVoucherLine.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends GLVoucherLineCreateManyArgs>(args?: SelectSubset<T, GLVoucherLineCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many GLVoucherLines and returns the data saved in the database.
+     * @param {GLVoucherLineCreateManyAndReturnArgs} args - Arguments to create many GLVoucherLines.
+     * @example
+     * // Create many GLVoucherLines
+     * const gLVoucherLine = await prisma.gLVoucherLine.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many GLVoucherLines and only return the `id`
+     * const gLVoucherLineWithIdOnly = await prisma.gLVoucherLine.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends GLVoucherLineCreateManyAndReturnArgs>(args?: SelectSubset<T, GLVoucherLineCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GLVoucherLinePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a GLVoucherLine.
+     * @param {GLVoucherLineDeleteArgs} args - Arguments to delete one GLVoucherLine.
+     * @example
+     * // Delete one GLVoucherLine
+     * const GLVoucherLine = await prisma.gLVoucherLine.delete({
+     *   where: {
+     *     // ... filter to delete one GLVoucherLine
+     *   }
+     * })
+     * 
+     */
+    delete<T extends GLVoucherLineDeleteArgs>(args: SelectSubset<T, GLVoucherLineDeleteArgs<ExtArgs>>): Prisma__GLVoucherLineClient<$Result.GetResult<Prisma.$GLVoucherLinePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one GLVoucherLine.
+     * @param {GLVoucherLineUpdateArgs} args - Arguments to update one GLVoucherLine.
+     * @example
+     * // Update one GLVoucherLine
+     * const gLVoucherLine = await prisma.gLVoucherLine.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends GLVoucherLineUpdateArgs>(args: SelectSubset<T, GLVoucherLineUpdateArgs<ExtArgs>>): Prisma__GLVoucherLineClient<$Result.GetResult<Prisma.$GLVoucherLinePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more GLVoucherLines.
+     * @param {GLVoucherLineDeleteManyArgs} args - Arguments to filter GLVoucherLines to delete.
+     * @example
+     * // Delete a few GLVoucherLines
+     * const { count } = await prisma.gLVoucherLine.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends GLVoucherLineDeleteManyArgs>(args?: SelectSubset<T, GLVoucherLineDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more GLVoucherLines.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GLVoucherLineUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many GLVoucherLines
+     * const gLVoucherLine = await prisma.gLVoucherLine.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends GLVoucherLineUpdateManyArgs>(args: SelectSubset<T, GLVoucherLineUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one GLVoucherLine.
+     * @param {GLVoucherLineUpsertArgs} args - Arguments to update or create a GLVoucherLine.
+     * @example
+     * // Update or create a GLVoucherLine
+     * const gLVoucherLine = await prisma.gLVoucherLine.upsert({
+     *   create: {
+     *     // ... data to create a GLVoucherLine
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the GLVoucherLine we want to update
+     *   }
+     * })
+     */
+    upsert<T extends GLVoucherLineUpsertArgs>(args: SelectSubset<T, GLVoucherLineUpsertArgs<ExtArgs>>): Prisma__GLVoucherLineClient<$Result.GetResult<Prisma.$GLVoucherLinePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of GLVoucherLines.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GLVoucherLineCountArgs} args - Arguments to filter GLVoucherLines to count.
+     * @example
+     * // Count the number of GLVoucherLines
+     * const count = await prisma.gLVoucherLine.count({
+     *   where: {
+     *     // ... the filter for the GLVoucherLines we want to count
+     *   }
+     * })
+    **/
+    count<T extends GLVoucherLineCountArgs>(
+      args?: Subset<T, GLVoucherLineCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], GLVoucherLineCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a GLVoucherLine.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GLVoucherLineAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends GLVoucherLineAggregateArgs>(args: Subset<T, GLVoucherLineAggregateArgs>): Prisma.PrismaPromise<GetGLVoucherLineAggregateType<T>>
+
+    /**
+     * Group by GLVoucherLine.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GLVoucherLineGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends GLVoucherLineGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: GLVoucherLineGroupByArgs['orderBy'] }
+        : { orderBy?: GLVoucherLineGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, GLVoucherLineGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGLVoucherLineGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the GLVoucherLine model
+   */
+  readonly fields: GLVoucherLineFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for GLVoucherLine.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__GLVoucherLineClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    voucher<T extends GLVoucherDefaultArgs<ExtArgs> = {}>(args?: Subset<T, GLVoucherDefaultArgs<ExtArgs>>): Prisma__GLVoucherClient<$Result.GetResult<Prisma.$GLVoucherPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    glAccount<T extends ChartOfAccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ChartOfAccountDefaultArgs<ExtArgs>>): Prisma__ChartOfAccountClient<$Result.GetResult<Prisma.$ChartOfAccountPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the GLVoucherLine model
+   */ 
+  interface GLVoucherLineFieldRefs {
+    readonly id: FieldRef<"GLVoucherLine", 'String'>
+    readonly voucherId: FieldRef<"GLVoucherLine", 'String'>
+    readonly glAccountId: FieldRef<"GLVoucherLine", 'String'>
+    readonly lineNumber: FieldRef<"GLVoucherLine", 'Int'>
+    readonly description: FieldRef<"GLVoucherLine", 'String'>
+    readonly debit: FieldRef<"GLVoucherLine", 'Decimal'>
+    readonly credit: FieldRef<"GLVoucherLine", 'Decimal'>
+    readonly accountId: FieldRef<"GLVoucherLine", 'String'>
+    readonly productId: FieldRef<"GLVoucherLine", 'String'>
+    readonly companyId: FieldRef<"GLVoucherLine", 'String'>
+    readonly createdAt: FieldRef<"GLVoucherLine", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * GLVoucherLine findUnique
+   */
+  export type GLVoucherLineFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucherLine
+     */
+    select?: GLVoucherLineSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherLineInclude<ExtArgs> | null
+    /**
+     * Filter, which GLVoucherLine to fetch.
+     */
+    where: GLVoucherLineWhereUniqueInput
+  }
+
+  /**
+   * GLVoucherLine findUniqueOrThrow
+   */
+  export type GLVoucherLineFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucherLine
+     */
+    select?: GLVoucherLineSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherLineInclude<ExtArgs> | null
+    /**
+     * Filter, which GLVoucherLine to fetch.
+     */
+    where: GLVoucherLineWhereUniqueInput
+  }
+
+  /**
+   * GLVoucherLine findFirst
+   */
+  export type GLVoucherLineFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucherLine
+     */
+    select?: GLVoucherLineSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherLineInclude<ExtArgs> | null
+    /**
+     * Filter, which GLVoucherLine to fetch.
+     */
+    where?: GLVoucherLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GLVoucherLines to fetch.
+     */
+    orderBy?: GLVoucherLineOrderByWithRelationInput | GLVoucherLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for GLVoucherLines.
+     */
+    cursor?: GLVoucherLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GLVoucherLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GLVoucherLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GLVoucherLines.
+     */
+    distinct?: GLVoucherLineScalarFieldEnum | GLVoucherLineScalarFieldEnum[]
+  }
+
+  /**
+   * GLVoucherLine findFirstOrThrow
+   */
+  export type GLVoucherLineFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucherLine
+     */
+    select?: GLVoucherLineSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherLineInclude<ExtArgs> | null
+    /**
+     * Filter, which GLVoucherLine to fetch.
+     */
+    where?: GLVoucherLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GLVoucherLines to fetch.
+     */
+    orderBy?: GLVoucherLineOrderByWithRelationInput | GLVoucherLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for GLVoucherLines.
+     */
+    cursor?: GLVoucherLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GLVoucherLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GLVoucherLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GLVoucherLines.
+     */
+    distinct?: GLVoucherLineScalarFieldEnum | GLVoucherLineScalarFieldEnum[]
+  }
+
+  /**
+   * GLVoucherLine findMany
+   */
+  export type GLVoucherLineFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucherLine
+     */
+    select?: GLVoucherLineSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherLineInclude<ExtArgs> | null
+    /**
+     * Filter, which GLVoucherLines to fetch.
+     */
+    where?: GLVoucherLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GLVoucherLines to fetch.
+     */
+    orderBy?: GLVoucherLineOrderByWithRelationInput | GLVoucherLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing GLVoucherLines.
+     */
+    cursor?: GLVoucherLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GLVoucherLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GLVoucherLines.
+     */
+    skip?: number
+    distinct?: GLVoucherLineScalarFieldEnum | GLVoucherLineScalarFieldEnum[]
+  }
+
+  /**
+   * GLVoucherLine create
+   */
+  export type GLVoucherLineCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucherLine
+     */
+    select?: GLVoucherLineSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherLineInclude<ExtArgs> | null
+    /**
+     * The data needed to create a GLVoucherLine.
+     */
+    data: XOR<GLVoucherLineCreateInput, GLVoucherLineUncheckedCreateInput>
+  }
+
+  /**
+   * GLVoucherLine createMany
+   */
+  export type GLVoucherLineCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many GLVoucherLines.
+     */
+    data: GLVoucherLineCreateManyInput | GLVoucherLineCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * GLVoucherLine createManyAndReturn
+   */
+  export type GLVoucherLineCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucherLine
+     */
+    select?: GLVoucherLineSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many GLVoucherLines.
+     */
+    data: GLVoucherLineCreateManyInput | GLVoucherLineCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherLineIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * GLVoucherLine update
+   */
+  export type GLVoucherLineUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucherLine
+     */
+    select?: GLVoucherLineSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherLineInclude<ExtArgs> | null
+    /**
+     * The data needed to update a GLVoucherLine.
+     */
+    data: XOR<GLVoucherLineUpdateInput, GLVoucherLineUncheckedUpdateInput>
+    /**
+     * Choose, which GLVoucherLine to update.
+     */
+    where: GLVoucherLineWhereUniqueInput
+  }
+
+  /**
+   * GLVoucherLine updateMany
+   */
+  export type GLVoucherLineUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update GLVoucherLines.
+     */
+    data: XOR<GLVoucherLineUpdateManyMutationInput, GLVoucherLineUncheckedUpdateManyInput>
+    /**
+     * Filter which GLVoucherLines to update
+     */
+    where?: GLVoucherLineWhereInput
+  }
+
+  /**
+   * GLVoucherLine upsert
+   */
+  export type GLVoucherLineUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucherLine
+     */
+    select?: GLVoucherLineSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherLineInclude<ExtArgs> | null
+    /**
+     * The filter to search for the GLVoucherLine to update in case it exists.
+     */
+    where: GLVoucherLineWhereUniqueInput
+    /**
+     * In case the GLVoucherLine found by the `where` argument doesn't exist, create a new GLVoucherLine with this data.
+     */
+    create: XOR<GLVoucherLineCreateInput, GLVoucherLineUncheckedCreateInput>
+    /**
+     * In case the GLVoucherLine was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<GLVoucherLineUpdateInput, GLVoucherLineUncheckedUpdateInput>
+  }
+
+  /**
+   * GLVoucherLine delete
+   */
+  export type GLVoucherLineDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucherLine
+     */
+    select?: GLVoucherLineSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherLineInclude<ExtArgs> | null
+    /**
+     * Filter which GLVoucherLine to delete.
+     */
+    where: GLVoucherLineWhereUniqueInput
+  }
+
+  /**
+   * GLVoucherLine deleteMany
+   */
+  export type GLVoucherLineDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which GLVoucherLines to delete
+     */
+    where?: GLVoucherLineWhereInput
+  }
+
+  /**
+   * GLVoucherLine without action
+   */
+  export type GLVoucherLineDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GLVoucherLine
+     */
+    select?: GLVoucherLineSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GLVoucherLineInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -160127,6 +165889,7 @@ export namespace Prisma {
     contactId: 'contactId',
     salesOrderId: 'salesOrderId',
     quoteId: 'quoteId',
+    glVoucherId: 'glVoucherId',
     billingStreet: 'billingStreet',
     billingCity: 'billingCity',
     billingState: 'billingState',
@@ -160141,6 +165904,7 @@ export namespace Prisma {
     shippingPoBox: 'shippingPoBox',
     assignedTo: 'assignedTo',
     createdBy: 'createdBy',
+    updatedBy: 'updatedBy',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     paymentTerms: 'paymentTerms',
@@ -162155,6 +167919,91 @@ export namespace Prisma {
   export type NewsletterSubscriberScalarFieldEnum = (typeof NewsletterSubscriberScalarFieldEnum)[keyof typeof NewsletterSubscriberScalarFieldEnum]
 
 
+  export const WhatsAppConnectionScalarFieldEnum: {
+    scope: 'scope',
+    enabled: 'enabled',
+    phone: 'phone',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type WhatsAppConnectionScalarFieldEnum = (typeof WhatsAppConnectionScalarFieldEnum)[keyof typeof WhatsAppConnectionScalarFieldEnum]
+
+
+  export const WhatsAppAuthScalarFieldEnum: {
+    scope: 'scope',
+    name: 'name',
+    encrypted: 'encrypted'
+  };
+
+  export type WhatsAppAuthScalarFieldEnum = (typeof WhatsAppAuthScalarFieldEnum)[keyof typeof WhatsAppAuthScalarFieldEnum]
+
+
+  export const ChartOfAccountScalarFieldEnum: {
+    id: 'id',
+    code: 'code',
+    name: 'name',
+    accountType: 'accountType',
+    subType: 'subType',
+    normalBalance: 'normalBalance',
+    description: 'description',
+    parentId: 'parentId',
+    isSystem: 'isSystem',
+    isActive: 'isActive',
+    companyId: 'companyId',
+    createdBy: 'createdBy',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ChartOfAccountScalarFieldEnum = (typeof ChartOfAccountScalarFieldEnum)[keyof typeof ChartOfAccountScalarFieldEnum]
+
+
+  export const GLVoucherScalarFieldEnum: {
+    id: 'id',
+    voucherNo: 'voucherNo',
+    voucherType: 'voucherType',
+    voucherDate: 'voucherDate',
+    reference: 'reference',
+    narration: 'narration',
+    status: 'status',
+    totalDebit: 'totalDebit',
+    totalCredit: 'totalCredit',
+    accountId: 'accountId',
+    contactId: 'contactId',
+    productId: 'productId',
+    vendorId: 'vendorId',
+    employeeId: 'employeeId',
+    postedAt: 'postedAt',
+    postedBy: 'postedBy',
+    companyId: 'companyId',
+    createdBy: 'createdBy',
+    updatedBy: 'updatedBy',
+    sourceInvoiceId: 'sourceInvoiceId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type GLVoucherScalarFieldEnum = (typeof GLVoucherScalarFieldEnum)[keyof typeof GLVoucherScalarFieldEnum]
+
+
+  export const GLVoucherLineScalarFieldEnum: {
+    id: 'id',
+    voucherId: 'voucherId',
+    glAccountId: 'glAccountId',
+    lineNumber: 'lineNumber',
+    description: 'description',
+    debit: 'debit',
+    credit: 'credit',
+    accountId: 'accountId',
+    productId: 'productId',
+    companyId: 'companyId',
+    createdAt: 'createdAt'
+  };
+
+  export type GLVoucherLineScalarFieldEnum = (typeof GLVoucherLineScalarFieldEnum)[keyof typeof GLVoucherLineScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -163812,10 +169661,10 @@ export namespace Prisma {
     id?: StringFilter<"Lead"> | string
     leadNo?: StringNullableFilter<"Lead"> | string | null
     salutation?: StringNullableFilter<"Lead"> | string | null
-    firstName?: StringFilter<"Lead"> | string
-    lastName?: StringFilter<"Lead"> | string
+    firstName?: StringNullableFilter<"Lead"> | string | null
+    lastName?: StringNullableFilter<"Lead"> | string | null
     title?: StringNullableFilter<"Lead"> | string | null
-    company?: StringFilter<"Lead"> | string
+    company?: StringNullableFilter<"Lead"> | string | null
     email?: StringNullableFilter<"Lead"> | string | null
     secondaryEmail?: StringNullableFilter<"Lead"> | string | null
     phone?: StringNullableFilter<"Lead"> | string | null
@@ -163865,10 +169714,10 @@ export namespace Prisma {
     id?: SortOrder
     leadNo?: SortOrderInput | SortOrder
     salutation?: SortOrderInput | SortOrder
-    firstName?: SortOrder
-    lastName?: SortOrder
+    firstName?: SortOrderInput | SortOrder
+    lastName?: SortOrderInput | SortOrder
     title?: SortOrderInput | SortOrder
-    company?: SortOrder
+    company?: SortOrderInput | SortOrder
     email?: SortOrderInput | SortOrder
     secondaryEmail?: SortOrderInput | SortOrder
     phone?: SortOrderInput | SortOrder
@@ -163921,10 +169770,10 @@ export namespace Prisma {
     OR?: LeadWhereInput[]
     NOT?: LeadWhereInput | LeadWhereInput[]
     salutation?: StringNullableFilter<"Lead"> | string | null
-    firstName?: StringFilter<"Lead"> | string
-    lastName?: StringFilter<"Lead"> | string
+    firstName?: StringNullableFilter<"Lead"> | string | null
+    lastName?: StringNullableFilter<"Lead"> | string | null
     title?: StringNullableFilter<"Lead"> | string | null
-    company?: StringFilter<"Lead"> | string
+    company?: StringNullableFilter<"Lead"> | string | null
     email?: StringNullableFilter<"Lead"> | string | null
     secondaryEmail?: StringNullableFilter<"Lead"> | string | null
     phone?: StringNullableFilter<"Lead"> | string | null
@@ -163974,10 +169823,10 @@ export namespace Prisma {
     id?: SortOrder
     leadNo?: SortOrderInput | SortOrder
     salutation?: SortOrderInput | SortOrder
-    firstName?: SortOrder
-    lastName?: SortOrder
+    firstName?: SortOrderInput | SortOrder
+    lastName?: SortOrderInput | SortOrder
     title?: SortOrderInput | SortOrder
-    company?: SortOrder
+    company?: SortOrderInput | SortOrder
     email?: SortOrderInput | SortOrder
     secondaryEmail?: SortOrderInput | SortOrder
     phone?: SortOrderInput | SortOrder
@@ -164035,10 +169884,10 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"Lead"> | string
     leadNo?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     salutation?: StringNullableWithAggregatesFilter<"Lead"> | string | null
-    firstName?: StringWithAggregatesFilter<"Lead"> | string
-    lastName?: StringWithAggregatesFilter<"Lead"> | string
+    firstName?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    lastName?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     title?: StringNullableWithAggregatesFilter<"Lead"> | string | null
-    company?: StringWithAggregatesFilter<"Lead"> | string
+    company?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     email?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     secondaryEmail?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     phone?: StringNullableWithAggregatesFilter<"Lead"> | string | null
@@ -166995,6 +172844,7 @@ export namespace Prisma {
     contactId?: StringNullableFilter<"Invoice"> | string | null
     salesOrderId?: StringNullableFilter<"Invoice"> | string | null
     quoteId?: StringNullableFilter<"Invoice"> | string | null
+    glVoucherId?: StringNullableFilter<"Invoice"> | string | null
     billingStreet?: StringNullableFilter<"Invoice"> | string | null
     billingCity?: StringNullableFilter<"Invoice"> | string | null
     billingState?: StringNullableFilter<"Invoice"> | string | null
@@ -167009,6 +172859,7 @@ export namespace Prisma {
     shippingPoBox?: StringNullableFilter<"Invoice"> | string | null
     assignedTo?: StringNullableFilter<"Invoice"> | string | null
     createdBy?: StringNullableFilter<"Invoice"> | string | null
+    updatedBy?: StringNullableFilter<"Invoice"> | string | null
     createdAt?: DateTimeFilter<"Invoice"> | Date | string
     updatedAt?: DateTimeFilter<"Invoice"> | Date | string
     paymentTerms?: StringNullableFilter<"Invoice"> | string | null
@@ -167054,6 +172905,7 @@ export namespace Prisma {
     contactId?: SortOrderInput | SortOrder
     salesOrderId?: SortOrderInput | SortOrder
     quoteId?: SortOrderInput | SortOrder
+    glVoucherId?: SortOrderInput | SortOrder
     billingStreet?: SortOrderInput | SortOrder
     billingCity?: SortOrderInput | SortOrder
     billingState?: SortOrderInput | SortOrder
@@ -167068,6 +172920,7 @@ export namespace Prisma {
     shippingPoBox?: SortOrderInput | SortOrder
     assignedTo?: SortOrderInput | SortOrder
     createdBy?: SortOrderInput | SortOrder
+    updatedBy?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     paymentTerms?: SortOrderInput | SortOrder
@@ -167116,6 +172969,7 @@ export namespace Prisma {
     contactId?: StringNullableFilter<"Invoice"> | string | null
     salesOrderId?: StringNullableFilter<"Invoice"> | string | null
     quoteId?: StringNullableFilter<"Invoice"> | string | null
+    glVoucherId?: StringNullableFilter<"Invoice"> | string | null
     billingStreet?: StringNullableFilter<"Invoice"> | string | null
     billingCity?: StringNullableFilter<"Invoice"> | string | null
     billingState?: StringNullableFilter<"Invoice"> | string | null
@@ -167130,6 +172984,7 @@ export namespace Prisma {
     shippingPoBox?: StringNullableFilter<"Invoice"> | string | null
     assignedTo?: StringNullableFilter<"Invoice"> | string | null
     createdBy?: StringNullableFilter<"Invoice"> | string | null
+    updatedBy?: StringNullableFilter<"Invoice"> | string | null
     createdAt?: DateTimeFilter<"Invoice"> | Date | string
     updatedAt?: DateTimeFilter<"Invoice"> | Date | string
     paymentTerms?: StringNullableFilter<"Invoice"> | string | null
@@ -167175,6 +173030,7 @@ export namespace Prisma {
     contactId?: SortOrderInput | SortOrder
     salesOrderId?: SortOrderInput | SortOrder
     quoteId?: SortOrderInput | SortOrder
+    glVoucherId?: SortOrderInput | SortOrder
     billingStreet?: SortOrderInput | SortOrder
     billingCity?: SortOrderInput | SortOrder
     billingState?: SortOrderInput | SortOrder
@@ -167189,6 +173045,7 @@ export namespace Prisma {
     shippingPoBox?: SortOrderInput | SortOrder
     assignedTo?: SortOrderInput | SortOrder
     createdBy?: SortOrderInput | SortOrder
+    updatedBy?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     paymentTerms?: SortOrderInput | SortOrder
@@ -167240,6 +173097,7 @@ export namespace Prisma {
     contactId?: StringNullableWithAggregatesFilter<"Invoice"> | string | null
     salesOrderId?: StringNullableWithAggregatesFilter<"Invoice"> | string | null
     quoteId?: StringNullableWithAggregatesFilter<"Invoice"> | string | null
+    glVoucherId?: StringNullableWithAggregatesFilter<"Invoice"> | string | null
     billingStreet?: StringNullableWithAggregatesFilter<"Invoice"> | string | null
     billingCity?: StringNullableWithAggregatesFilter<"Invoice"> | string | null
     billingState?: StringNullableWithAggregatesFilter<"Invoice"> | string | null
@@ -167254,6 +173112,7 @@ export namespace Prisma {
     shippingPoBox?: StringNullableWithAggregatesFilter<"Invoice"> | string | null
     assignedTo?: StringNullableWithAggregatesFilter<"Invoice"> | string | null
     createdBy?: StringNullableWithAggregatesFilter<"Invoice"> | string | null
+    updatedBy?: StringNullableWithAggregatesFilter<"Invoice"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Invoice"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Invoice"> | Date | string
     paymentTerms?: StringNullableWithAggregatesFilter<"Invoice"> | string | null
@@ -177318,6 +183177,447 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"NewsletterSubscriber"> | Date | string
   }
 
+  export type WhatsAppConnectionWhereInput = {
+    AND?: WhatsAppConnectionWhereInput | WhatsAppConnectionWhereInput[]
+    OR?: WhatsAppConnectionWhereInput[]
+    NOT?: WhatsAppConnectionWhereInput | WhatsAppConnectionWhereInput[]
+    scope?: StringFilter<"WhatsAppConnection"> | string
+    enabled?: BoolFilter<"WhatsAppConnection"> | boolean
+    phone?: StringNullableFilter<"WhatsAppConnection"> | string | null
+    createdAt?: DateTimeFilter<"WhatsAppConnection"> | Date | string
+    updatedAt?: DateTimeFilter<"WhatsAppConnection"> | Date | string
+    auth?: WhatsAppAuthListRelationFilter
+  }
+
+  export type WhatsAppConnectionOrderByWithRelationInput = {
+    scope?: SortOrder
+    enabled?: SortOrder
+    phone?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    auth?: WhatsAppAuthOrderByRelationAggregateInput
+  }
+
+  export type WhatsAppConnectionWhereUniqueInput = Prisma.AtLeast<{
+    scope?: string
+    AND?: WhatsAppConnectionWhereInput | WhatsAppConnectionWhereInput[]
+    OR?: WhatsAppConnectionWhereInput[]
+    NOT?: WhatsAppConnectionWhereInput | WhatsAppConnectionWhereInput[]
+    enabled?: BoolFilter<"WhatsAppConnection"> | boolean
+    phone?: StringNullableFilter<"WhatsAppConnection"> | string | null
+    createdAt?: DateTimeFilter<"WhatsAppConnection"> | Date | string
+    updatedAt?: DateTimeFilter<"WhatsAppConnection"> | Date | string
+    auth?: WhatsAppAuthListRelationFilter
+  }, "scope">
+
+  export type WhatsAppConnectionOrderByWithAggregationInput = {
+    scope?: SortOrder
+    enabled?: SortOrder
+    phone?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: WhatsAppConnectionCountOrderByAggregateInput
+    _max?: WhatsAppConnectionMaxOrderByAggregateInput
+    _min?: WhatsAppConnectionMinOrderByAggregateInput
+  }
+
+  export type WhatsAppConnectionScalarWhereWithAggregatesInput = {
+    AND?: WhatsAppConnectionScalarWhereWithAggregatesInput | WhatsAppConnectionScalarWhereWithAggregatesInput[]
+    OR?: WhatsAppConnectionScalarWhereWithAggregatesInput[]
+    NOT?: WhatsAppConnectionScalarWhereWithAggregatesInput | WhatsAppConnectionScalarWhereWithAggregatesInput[]
+    scope?: StringWithAggregatesFilter<"WhatsAppConnection"> | string
+    enabled?: BoolWithAggregatesFilter<"WhatsAppConnection"> | boolean
+    phone?: StringNullableWithAggregatesFilter<"WhatsAppConnection"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"WhatsAppConnection"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"WhatsAppConnection"> | Date | string
+  }
+
+  export type WhatsAppAuthWhereInput = {
+    AND?: WhatsAppAuthWhereInput | WhatsAppAuthWhereInput[]
+    OR?: WhatsAppAuthWhereInput[]
+    NOT?: WhatsAppAuthWhereInput | WhatsAppAuthWhereInput[]
+    scope?: StringFilter<"WhatsAppAuth"> | string
+    name?: StringFilter<"WhatsAppAuth"> | string
+    encrypted?: StringFilter<"WhatsAppAuth"> | string
+    connection?: XOR<WhatsAppConnectionRelationFilter, WhatsAppConnectionWhereInput>
+  }
+
+  export type WhatsAppAuthOrderByWithRelationInput = {
+    scope?: SortOrder
+    name?: SortOrder
+    encrypted?: SortOrder
+    connection?: WhatsAppConnectionOrderByWithRelationInput
+  }
+
+  export type WhatsAppAuthWhereUniqueInput = Prisma.AtLeast<{
+    scope_name?: WhatsAppAuthScopeNameCompoundUniqueInput
+    AND?: WhatsAppAuthWhereInput | WhatsAppAuthWhereInput[]
+    OR?: WhatsAppAuthWhereInput[]
+    NOT?: WhatsAppAuthWhereInput | WhatsAppAuthWhereInput[]
+    scope?: StringFilter<"WhatsAppAuth"> | string
+    name?: StringFilter<"WhatsAppAuth"> | string
+    encrypted?: StringFilter<"WhatsAppAuth"> | string
+    connection?: XOR<WhatsAppConnectionRelationFilter, WhatsAppConnectionWhereInput>
+  }, "scope_name">
+
+  export type WhatsAppAuthOrderByWithAggregationInput = {
+    scope?: SortOrder
+    name?: SortOrder
+    encrypted?: SortOrder
+    _count?: WhatsAppAuthCountOrderByAggregateInput
+    _max?: WhatsAppAuthMaxOrderByAggregateInput
+    _min?: WhatsAppAuthMinOrderByAggregateInput
+  }
+
+  export type WhatsAppAuthScalarWhereWithAggregatesInput = {
+    AND?: WhatsAppAuthScalarWhereWithAggregatesInput | WhatsAppAuthScalarWhereWithAggregatesInput[]
+    OR?: WhatsAppAuthScalarWhereWithAggregatesInput[]
+    NOT?: WhatsAppAuthScalarWhereWithAggregatesInput | WhatsAppAuthScalarWhereWithAggregatesInput[]
+    scope?: StringWithAggregatesFilter<"WhatsAppAuth"> | string
+    name?: StringWithAggregatesFilter<"WhatsAppAuth"> | string
+    encrypted?: StringWithAggregatesFilter<"WhatsAppAuth"> | string
+  }
+
+  export type ChartOfAccountWhereInput = {
+    AND?: ChartOfAccountWhereInput | ChartOfAccountWhereInput[]
+    OR?: ChartOfAccountWhereInput[]
+    NOT?: ChartOfAccountWhereInput | ChartOfAccountWhereInput[]
+    id?: StringFilter<"ChartOfAccount"> | string
+    code?: StringFilter<"ChartOfAccount"> | string
+    name?: StringFilter<"ChartOfAccount"> | string
+    accountType?: StringFilter<"ChartOfAccount"> | string
+    subType?: StringNullableFilter<"ChartOfAccount"> | string | null
+    normalBalance?: StringFilter<"ChartOfAccount"> | string
+    description?: StringNullableFilter<"ChartOfAccount"> | string | null
+    parentId?: StringNullableFilter<"ChartOfAccount"> | string | null
+    isSystem?: BoolFilter<"ChartOfAccount"> | boolean
+    isActive?: BoolFilter<"ChartOfAccount"> | boolean
+    companyId?: StringNullableFilter<"ChartOfAccount"> | string | null
+    createdBy?: StringNullableFilter<"ChartOfAccount"> | string | null
+    createdAt?: DateTimeFilter<"ChartOfAccount"> | Date | string
+    updatedAt?: DateTimeFilter<"ChartOfAccount"> | Date | string
+    parent?: XOR<ChartOfAccountNullableRelationFilter, ChartOfAccountWhereInput> | null
+    children?: ChartOfAccountListRelationFilter
+    voucherLines?: GLVoucherLineListRelationFilter
+  }
+
+  export type ChartOfAccountOrderByWithRelationInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    accountType?: SortOrder
+    subType?: SortOrderInput | SortOrder
+    normalBalance?: SortOrder
+    description?: SortOrderInput | SortOrder
+    parentId?: SortOrderInput | SortOrder
+    isSystem?: SortOrder
+    isActive?: SortOrder
+    companyId?: SortOrderInput | SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    parent?: ChartOfAccountOrderByWithRelationInput
+    children?: ChartOfAccountOrderByRelationAggregateInput
+    voucherLines?: GLVoucherLineOrderByRelationAggregateInput
+  }
+
+  export type ChartOfAccountWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    companyId_code?: ChartOfAccountCompanyIdCodeCompoundUniqueInput
+    AND?: ChartOfAccountWhereInput | ChartOfAccountWhereInput[]
+    OR?: ChartOfAccountWhereInput[]
+    NOT?: ChartOfAccountWhereInput | ChartOfAccountWhereInput[]
+    code?: StringFilter<"ChartOfAccount"> | string
+    name?: StringFilter<"ChartOfAccount"> | string
+    accountType?: StringFilter<"ChartOfAccount"> | string
+    subType?: StringNullableFilter<"ChartOfAccount"> | string | null
+    normalBalance?: StringFilter<"ChartOfAccount"> | string
+    description?: StringNullableFilter<"ChartOfAccount"> | string | null
+    parentId?: StringNullableFilter<"ChartOfAccount"> | string | null
+    isSystem?: BoolFilter<"ChartOfAccount"> | boolean
+    isActive?: BoolFilter<"ChartOfAccount"> | boolean
+    companyId?: StringNullableFilter<"ChartOfAccount"> | string | null
+    createdBy?: StringNullableFilter<"ChartOfAccount"> | string | null
+    createdAt?: DateTimeFilter<"ChartOfAccount"> | Date | string
+    updatedAt?: DateTimeFilter<"ChartOfAccount"> | Date | string
+    parent?: XOR<ChartOfAccountNullableRelationFilter, ChartOfAccountWhereInput> | null
+    children?: ChartOfAccountListRelationFilter
+    voucherLines?: GLVoucherLineListRelationFilter
+  }, "id" | "companyId_code">
+
+  export type ChartOfAccountOrderByWithAggregationInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    accountType?: SortOrder
+    subType?: SortOrderInput | SortOrder
+    normalBalance?: SortOrder
+    description?: SortOrderInput | SortOrder
+    parentId?: SortOrderInput | SortOrder
+    isSystem?: SortOrder
+    isActive?: SortOrder
+    companyId?: SortOrderInput | SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ChartOfAccountCountOrderByAggregateInput
+    _max?: ChartOfAccountMaxOrderByAggregateInput
+    _min?: ChartOfAccountMinOrderByAggregateInput
+  }
+
+  export type ChartOfAccountScalarWhereWithAggregatesInput = {
+    AND?: ChartOfAccountScalarWhereWithAggregatesInput | ChartOfAccountScalarWhereWithAggregatesInput[]
+    OR?: ChartOfAccountScalarWhereWithAggregatesInput[]
+    NOT?: ChartOfAccountScalarWhereWithAggregatesInput | ChartOfAccountScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ChartOfAccount"> | string
+    code?: StringWithAggregatesFilter<"ChartOfAccount"> | string
+    name?: StringWithAggregatesFilter<"ChartOfAccount"> | string
+    accountType?: StringWithAggregatesFilter<"ChartOfAccount"> | string
+    subType?: StringNullableWithAggregatesFilter<"ChartOfAccount"> | string | null
+    normalBalance?: StringWithAggregatesFilter<"ChartOfAccount"> | string
+    description?: StringNullableWithAggregatesFilter<"ChartOfAccount"> | string | null
+    parentId?: StringNullableWithAggregatesFilter<"ChartOfAccount"> | string | null
+    isSystem?: BoolWithAggregatesFilter<"ChartOfAccount"> | boolean
+    isActive?: BoolWithAggregatesFilter<"ChartOfAccount"> | boolean
+    companyId?: StringNullableWithAggregatesFilter<"ChartOfAccount"> | string | null
+    createdBy?: StringNullableWithAggregatesFilter<"ChartOfAccount"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"ChartOfAccount"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ChartOfAccount"> | Date | string
+  }
+
+  export type GLVoucherWhereInput = {
+    AND?: GLVoucherWhereInput | GLVoucherWhereInput[]
+    OR?: GLVoucherWhereInput[]
+    NOT?: GLVoucherWhereInput | GLVoucherWhereInput[]
+    id?: StringFilter<"GLVoucher"> | string
+    voucherNo?: StringFilter<"GLVoucher"> | string
+    voucherType?: StringFilter<"GLVoucher"> | string
+    voucherDate?: DateTimeFilter<"GLVoucher"> | Date | string
+    reference?: StringNullableFilter<"GLVoucher"> | string | null
+    narration?: StringNullableFilter<"GLVoucher"> | string | null
+    status?: StringFilter<"GLVoucher"> | string
+    totalDebit?: DecimalFilter<"GLVoucher"> | Decimal | DecimalJsLike | number | string
+    totalCredit?: DecimalFilter<"GLVoucher"> | Decimal | DecimalJsLike | number | string
+    accountId?: StringNullableFilter<"GLVoucher"> | string | null
+    contactId?: StringNullableFilter<"GLVoucher"> | string | null
+    productId?: StringNullableFilter<"GLVoucher"> | string | null
+    vendorId?: StringNullableFilter<"GLVoucher"> | string | null
+    employeeId?: StringNullableFilter<"GLVoucher"> | string | null
+    postedAt?: DateTimeNullableFilter<"GLVoucher"> | Date | string | null
+    postedBy?: StringNullableFilter<"GLVoucher"> | string | null
+    companyId?: StringNullableFilter<"GLVoucher"> | string | null
+    createdBy?: StringNullableFilter<"GLVoucher"> | string | null
+    updatedBy?: StringNullableFilter<"GLVoucher"> | string | null
+    sourceInvoiceId?: StringNullableFilter<"GLVoucher"> | string | null
+    createdAt?: DateTimeFilter<"GLVoucher"> | Date | string
+    updatedAt?: DateTimeFilter<"GLVoucher"> | Date | string
+    lines?: GLVoucherLineListRelationFilter
+  }
+
+  export type GLVoucherOrderByWithRelationInput = {
+    id?: SortOrder
+    voucherNo?: SortOrder
+    voucherType?: SortOrder
+    voucherDate?: SortOrder
+    reference?: SortOrderInput | SortOrder
+    narration?: SortOrderInput | SortOrder
+    status?: SortOrder
+    totalDebit?: SortOrder
+    totalCredit?: SortOrder
+    accountId?: SortOrderInput | SortOrder
+    contactId?: SortOrderInput | SortOrder
+    productId?: SortOrderInput | SortOrder
+    vendorId?: SortOrderInput | SortOrder
+    employeeId?: SortOrderInput | SortOrder
+    postedAt?: SortOrderInput | SortOrder
+    postedBy?: SortOrderInput | SortOrder
+    companyId?: SortOrderInput | SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    updatedBy?: SortOrderInput | SortOrder
+    sourceInvoiceId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    lines?: GLVoucherLineOrderByRelationAggregateInput
+  }
+
+  export type GLVoucherWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    companyId_voucherNo?: GLVoucherCompanyIdVoucherNoCompoundUniqueInput
+    AND?: GLVoucherWhereInput | GLVoucherWhereInput[]
+    OR?: GLVoucherWhereInput[]
+    NOT?: GLVoucherWhereInput | GLVoucherWhereInput[]
+    voucherNo?: StringFilter<"GLVoucher"> | string
+    voucherType?: StringFilter<"GLVoucher"> | string
+    voucherDate?: DateTimeFilter<"GLVoucher"> | Date | string
+    reference?: StringNullableFilter<"GLVoucher"> | string | null
+    narration?: StringNullableFilter<"GLVoucher"> | string | null
+    status?: StringFilter<"GLVoucher"> | string
+    totalDebit?: DecimalFilter<"GLVoucher"> | Decimal | DecimalJsLike | number | string
+    totalCredit?: DecimalFilter<"GLVoucher"> | Decimal | DecimalJsLike | number | string
+    accountId?: StringNullableFilter<"GLVoucher"> | string | null
+    contactId?: StringNullableFilter<"GLVoucher"> | string | null
+    productId?: StringNullableFilter<"GLVoucher"> | string | null
+    vendorId?: StringNullableFilter<"GLVoucher"> | string | null
+    employeeId?: StringNullableFilter<"GLVoucher"> | string | null
+    postedAt?: DateTimeNullableFilter<"GLVoucher"> | Date | string | null
+    postedBy?: StringNullableFilter<"GLVoucher"> | string | null
+    companyId?: StringNullableFilter<"GLVoucher"> | string | null
+    createdBy?: StringNullableFilter<"GLVoucher"> | string | null
+    updatedBy?: StringNullableFilter<"GLVoucher"> | string | null
+    sourceInvoiceId?: StringNullableFilter<"GLVoucher"> | string | null
+    createdAt?: DateTimeFilter<"GLVoucher"> | Date | string
+    updatedAt?: DateTimeFilter<"GLVoucher"> | Date | string
+    lines?: GLVoucherLineListRelationFilter
+  }, "id" | "companyId_voucherNo">
+
+  export type GLVoucherOrderByWithAggregationInput = {
+    id?: SortOrder
+    voucherNo?: SortOrder
+    voucherType?: SortOrder
+    voucherDate?: SortOrder
+    reference?: SortOrderInput | SortOrder
+    narration?: SortOrderInput | SortOrder
+    status?: SortOrder
+    totalDebit?: SortOrder
+    totalCredit?: SortOrder
+    accountId?: SortOrderInput | SortOrder
+    contactId?: SortOrderInput | SortOrder
+    productId?: SortOrderInput | SortOrder
+    vendorId?: SortOrderInput | SortOrder
+    employeeId?: SortOrderInput | SortOrder
+    postedAt?: SortOrderInput | SortOrder
+    postedBy?: SortOrderInput | SortOrder
+    companyId?: SortOrderInput | SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    updatedBy?: SortOrderInput | SortOrder
+    sourceInvoiceId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: GLVoucherCountOrderByAggregateInput
+    _avg?: GLVoucherAvgOrderByAggregateInput
+    _max?: GLVoucherMaxOrderByAggregateInput
+    _min?: GLVoucherMinOrderByAggregateInput
+    _sum?: GLVoucherSumOrderByAggregateInput
+  }
+
+  export type GLVoucherScalarWhereWithAggregatesInput = {
+    AND?: GLVoucherScalarWhereWithAggregatesInput | GLVoucherScalarWhereWithAggregatesInput[]
+    OR?: GLVoucherScalarWhereWithAggregatesInput[]
+    NOT?: GLVoucherScalarWhereWithAggregatesInput | GLVoucherScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"GLVoucher"> | string
+    voucherNo?: StringWithAggregatesFilter<"GLVoucher"> | string
+    voucherType?: StringWithAggregatesFilter<"GLVoucher"> | string
+    voucherDate?: DateTimeWithAggregatesFilter<"GLVoucher"> | Date | string
+    reference?: StringNullableWithAggregatesFilter<"GLVoucher"> | string | null
+    narration?: StringNullableWithAggregatesFilter<"GLVoucher"> | string | null
+    status?: StringWithAggregatesFilter<"GLVoucher"> | string
+    totalDebit?: DecimalWithAggregatesFilter<"GLVoucher"> | Decimal | DecimalJsLike | number | string
+    totalCredit?: DecimalWithAggregatesFilter<"GLVoucher"> | Decimal | DecimalJsLike | number | string
+    accountId?: StringNullableWithAggregatesFilter<"GLVoucher"> | string | null
+    contactId?: StringNullableWithAggregatesFilter<"GLVoucher"> | string | null
+    productId?: StringNullableWithAggregatesFilter<"GLVoucher"> | string | null
+    vendorId?: StringNullableWithAggregatesFilter<"GLVoucher"> | string | null
+    employeeId?: StringNullableWithAggregatesFilter<"GLVoucher"> | string | null
+    postedAt?: DateTimeNullableWithAggregatesFilter<"GLVoucher"> | Date | string | null
+    postedBy?: StringNullableWithAggregatesFilter<"GLVoucher"> | string | null
+    companyId?: StringNullableWithAggregatesFilter<"GLVoucher"> | string | null
+    createdBy?: StringNullableWithAggregatesFilter<"GLVoucher"> | string | null
+    updatedBy?: StringNullableWithAggregatesFilter<"GLVoucher"> | string | null
+    sourceInvoiceId?: StringNullableWithAggregatesFilter<"GLVoucher"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"GLVoucher"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"GLVoucher"> | Date | string
+  }
+
+  export type GLVoucherLineWhereInput = {
+    AND?: GLVoucherLineWhereInput | GLVoucherLineWhereInput[]
+    OR?: GLVoucherLineWhereInput[]
+    NOT?: GLVoucherLineWhereInput | GLVoucherLineWhereInput[]
+    id?: StringFilter<"GLVoucherLine"> | string
+    voucherId?: StringFilter<"GLVoucherLine"> | string
+    glAccountId?: StringFilter<"GLVoucherLine"> | string
+    lineNumber?: IntFilter<"GLVoucherLine"> | number
+    description?: StringNullableFilter<"GLVoucherLine"> | string | null
+    debit?: DecimalFilter<"GLVoucherLine"> | Decimal | DecimalJsLike | number | string
+    credit?: DecimalFilter<"GLVoucherLine"> | Decimal | DecimalJsLike | number | string
+    accountId?: StringNullableFilter<"GLVoucherLine"> | string | null
+    productId?: StringNullableFilter<"GLVoucherLine"> | string | null
+    companyId?: StringNullableFilter<"GLVoucherLine"> | string | null
+    createdAt?: DateTimeFilter<"GLVoucherLine"> | Date | string
+    voucher?: XOR<GLVoucherRelationFilter, GLVoucherWhereInput>
+    glAccount?: XOR<ChartOfAccountRelationFilter, ChartOfAccountWhereInput>
+  }
+
+  export type GLVoucherLineOrderByWithRelationInput = {
+    id?: SortOrder
+    voucherId?: SortOrder
+    glAccountId?: SortOrder
+    lineNumber?: SortOrder
+    description?: SortOrderInput | SortOrder
+    debit?: SortOrder
+    credit?: SortOrder
+    accountId?: SortOrderInput | SortOrder
+    productId?: SortOrderInput | SortOrder
+    companyId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    voucher?: GLVoucherOrderByWithRelationInput
+    glAccount?: ChartOfAccountOrderByWithRelationInput
+  }
+
+  export type GLVoucherLineWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: GLVoucherLineWhereInput | GLVoucherLineWhereInput[]
+    OR?: GLVoucherLineWhereInput[]
+    NOT?: GLVoucherLineWhereInput | GLVoucherLineWhereInput[]
+    voucherId?: StringFilter<"GLVoucherLine"> | string
+    glAccountId?: StringFilter<"GLVoucherLine"> | string
+    lineNumber?: IntFilter<"GLVoucherLine"> | number
+    description?: StringNullableFilter<"GLVoucherLine"> | string | null
+    debit?: DecimalFilter<"GLVoucherLine"> | Decimal | DecimalJsLike | number | string
+    credit?: DecimalFilter<"GLVoucherLine"> | Decimal | DecimalJsLike | number | string
+    accountId?: StringNullableFilter<"GLVoucherLine"> | string | null
+    productId?: StringNullableFilter<"GLVoucherLine"> | string | null
+    companyId?: StringNullableFilter<"GLVoucherLine"> | string | null
+    createdAt?: DateTimeFilter<"GLVoucherLine"> | Date | string
+    voucher?: XOR<GLVoucherRelationFilter, GLVoucherWhereInput>
+    glAccount?: XOR<ChartOfAccountRelationFilter, ChartOfAccountWhereInput>
+  }, "id">
+
+  export type GLVoucherLineOrderByWithAggregationInput = {
+    id?: SortOrder
+    voucherId?: SortOrder
+    glAccountId?: SortOrder
+    lineNumber?: SortOrder
+    description?: SortOrderInput | SortOrder
+    debit?: SortOrder
+    credit?: SortOrder
+    accountId?: SortOrderInput | SortOrder
+    productId?: SortOrderInput | SortOrder
+    companyId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: GLVoucherLineCountOrderByAggregateInput
+    _avg?: GLVoucherLineAvgOrderByAggregateInput
+    _max?: GLVoucherLineMaxOrderByAggregateInput
+    _min?: GLVoucherLineMinOrderByAggregateInput
+    _sum?: GLVoucherLineSumOrderByAggregateInput
+  }
+
+  export type GLVoucherLineScalarWhereWithAggregatesInput = {
+    AND?: GLVoucherLineScalarWhereWithAggregatesInput | GLVoucherLineScalarWhereWithAggregatesInput[]
+    OR?: GLVoucherLineScalarWhereWithAggregatesInput[]
+    NOT?: GLVoucherLineScalarWhereWithAggregatesInput | GLVoucherLineScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"GLVoucherLine"> | string
+    voucherId?: StringWithAggregatesFilter<"GLVoucherLine"> | string
+    glAccountId?: StringWithAggregatesFilter<"GLVoucherLine"> | string
+    lineNumber?: IntWithAggregatesFilter<"GLVoucherLine"> | number
+    description?: StringNullableWithAggregatesFilter<"GLVoucherLine"> | string | null
+    debit?: DecimalWithAggregatesFilter<"GLVoucherLine"> | Decimal | DecimalJsLike | number | string
+    credit?: DecimalWithAggregatesFilter<"GLVoucherLine"> | Decimal | DecimalJsLike | number | string
+    accountId?: StringNullableWithAggregatesFilter<"GLVoucherLine"> | string | null
+    productId?: StringNullableWithAggregatesFilter<"GLVoucherLine"> | string | null
+    companyId?: StringNullableWithAggregatesFilter<"GLVoucherLine"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"GLVoucherLine"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     userName: string
@@ -179109,10 +185409,10 @@ export namespace Prisma {
     id?: string
     leadNo?: string | null
     salutation?: string | null
-    firstName: string
-    lastName: string
+    firstName?: string | null
+    lastName?: string | null
     title?: string | null
-    company: string
+    company?: string | null
     email?: string | null
     secondaryEmail?: string | null
     phone?: string | null
@@ -179162,10 +185462,10 @@ export namespace Prisma {
     id?: string
     leadNo?: string | null
     salutation?: string | null
-    firstName: string
-    lastName: string
+    firstName?: string | null
+    lastName?: string | null
     title?: string | null
-    company: string
+    company?: string | null
     email?: string | null
     secondaryEmail?: string | null
     phone?: string | null
@@ -179215,10 +185515,10 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     leadNo?: NullableStringFieldUpdateOperationsInput | string | null
     salutation?: NullableStringFieldUpdateOperationsInput | string | null
-    firstName?: StringFieldUpdateOperationsInput | string
-    lastName?: StringFieldUpdateOperationsInput | string
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
-    company?: StringFieldUpdateOperationsInput | string
+    company?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     secondaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -179268,10 +185568,10 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     leadNo?: NullableStringFieldUpdateOperationsInput | string | null
     salutation?: NullableStringFieldUpdateOperationsInput | string | null
-    firstName?: StringFieldUpdateOperationsInput | string
-    lastName?: StringFieldUpdateOperationsInput | string
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
-    company?: StringFieldUpdateOperationsInput | string
+    company?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     secondaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -179321,10 +185621,10 @@ export namespace Prisma {
     id?: string
     leadNo?: string | null
     salutation?: string | null
-    firstName: string
-    lastName: string
+    firstName?: string | null
+    lastName?: string | null
     title?: string | null
-    company: string
+    company?: string | null
     email?: string | null
     secondaryEmail?: string | null
     phone?: string | null
@@ -179374,10 +185674,10 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     leadNo?: NullableStringFieldUpdateOperationsInput | string | null
     salutation?: NullableStringFieldUpdateOperationsInput | string | null
-    firstName?: StringFieldUpdateOperationsInput | string
-    lastName?: StringFieldUpdateOperationsInput | string
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
-    company?: StringFieldUpdateOperationsInput | string
+    company?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     secondaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -179427,10 +185727,10 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     leadNo?: NullableStringFieldUpdateOperationsInput | string | null
     salutation?: NullableStringFieldUpdateOperationsInput | string | null
-    firstName?: StringFieldUpdateOperationsInput | string
-    lastName?: StringFieldUpdateOperationsInput | string
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
-    company?: StringFieldUpdateOperationsInput | string
+    company?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
     secondaryEmail?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
@@ -183101,6 +189401,7 @@ export namespace Prisma {
     accountId?: string | null
     contactId?: string | null
     quoteId?: string | null
+    glVoucherId?: string | null
     billingStreet?: string | null
     billingCity?: string | null
     billingState?: string | null
@@ -183115,6 +189416,7 @@ export namespace Prisma {
     shippingPoBox?: string | null
     assignedTo?: string | null
     createdBy?: string | null
+    updatedBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     paymentTerms?: string | null
@@ -183160,6 +189462,7 @@ export namespace Prisma {
     contactId?: string | null
     salesOrderId?: string | null
     quoteId?: string | null
+    glVoucherId?: string | null
     billingStreet?: string | null
     billingCity?: string | null
     billingState?: string | null
@@ -183174,6 +189477,7 @@ export namespace Prisma {
     shippingPoBox?: string | null
     assignedTo?: string | null
     createdBy?: string | null
+    updatedBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     paymentTerms?: string | null
@@ -183217,6 +189521,7 @@ export namespace Prisma {
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
     contactId?: NullableStringFieldUpdateOperationsInput | string | null
     quoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    glVoucherId?: NullableStringFieldUpdateOperationsInput | string | null
     billingStreet?: NullableStringFieldUpdateOperationsInput | string | null
     billingCity?: NullableStringFieldUpdateOperationsInput | string | null
     billingState?: NullableStringFieldUpdateOperationsInput | string | null
@@ -183231,6 +189536,7 @@ export namespace Prisma {
     shippingPoBox?: NullableStringFieldUpdateOperationsInput | string | null
     assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
     createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentTerms?: NullableStringFieldUpdateOperationsInput | string | null
@@ -183276,6 +189582,7 @@ export namespace Prisma {
     contactId?: NullableStringFieldUpdateOperationsInput | string | null
     salesOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     quoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    glVoucherId?: NullableStringFieldUpdateOperationsInput | string | null
     billingStreet?: NullableStringFieldUpdateOperationsInput | string | null
     billingCity?: NullableStringFieldUpdateOperationsInput | string | null
     billingState?: NullableStringFieldUpdateOperationsInput | string | null
@@ -183290,6 +189597,7 @@ export namespace Prisma {
     shippingPoBox?: NullableStringFieldUpdateOperationsInput | string | null
     assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
     createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentTerms?: NullableStringFieldUpdateOperationsInput | string | null
@@ -183334,6 +189642,7 @@ export namespace Prisma {
     contactId?: string | null
     salesOrderId?: string | null
     quoteId?: string | null
+    glVoucherId?: string | null
     billingStreet?: string | null
     billingCity?: string | null
     billingState?: string | null
@@ -183348,6 +189657,7 @@ export namespace Prisma {
     shippingPoBox?: string | null
     assignedTo?: string | null
     createdBy?: string | null
+    updatedBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     paymentTerms?: string | null
@@ -183390,6 +189700,7 @@ export namespace Prisma {
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
     contactId?: NullableStringFieldUpdateOperationsInput | string | null
     quoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    glVoucherId?: NullableStringFieldUpdateOperationsInput | string | null
     billingStreet?: NullableStringFieldUpdateOperationsInput | string | null
     billingCity?: NullableStringFieldUpdateOperationsInput | string | null
     billingState?: NullableStringFieldUpdateOperationsInput | string | null
@@ -183404,6 +189715,7 @@ export namespace Prisma {
     shippingPoBox?: NullableStringFieldUpdateOperationsInput | string | null
     assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
     createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentTerms?: NullableStringFieldUpdateOperationsInput | string | null
@@ -183447,6 +189759,7 @@ export namespace Prisma {
     contactId?: NullableStringFieldUpdateOperationsInput | string | null
     salesOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     quoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    glVoucherId?: NullableStringFieldUpdateOperationsInput | string | null
     billingStreet?: NullableStringFieldUpdateOperationsInput | string | null
     billingCity?: NullableStringFieldUpdateOperationsInput | string | null
     billingState?: NullableStringFieldUpdateOperationsInput | string | null
@@ -183461,6 +189774,7 @@ export namespace Prisma {
     shippingPoBox?: NullableStringFieldUpdateOperationsInput | string | null
     assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
     createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentTerms?: NullableStringFieldUpdateOperationsInput | string | null
@@ -195396,6 +201710,508 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type WhatsAppConnectionCreateInput = {
+    scope: string
+    enabled?: boolean
+    phone?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    auth?: WhatsAppAuthCreateNestedManyWithoutConnectionInput
+  }
+
+  export type WhatsAppConnectionUncheckedCreateInput = {
+    scope: string
+    enabled?: boolean
+    phone?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    auth?: WhatsAppAuthUncheckedCreateNestedManyWithoutConnectionInput
+  }
+
+  export type WhatsAppConnectionUpdateInput = {
+    scope?: StringFieldUpdateOperationsInput | string
+    enabled?: BoolFieldUpdateOperationsInput | boolean
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    auth?: WhatsAppAuthUpdateManyWithoutConnectionNestedInput
+  }
+
+  export type WhatsAppConnectionUncheckedUpdateInput = {
+    scope?: StringFieldUpdateOperationsInput | string
+    enabled?: BoolFieldUpdateOperationsInput | boolean
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    auth?: WhatsAppAuthUncheckedUpdateManyWithoutConnectionNestedInput
+  }
+
+  export type WhatsAppConnectionCreateManyInput = {
+    scope: string
+    enabled?: boolean
+    phone?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WhatsAppConnectionUpdateManyMutationInput = {
+    scope?: StringFieldUpdateOperationsInput | string
+    enabled?: BoolFieldUpdateOperationsInput | boolean
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhatsAppConnectionUncheckedUpdateManyInput = {
+    scope?: StringFieldUpdateOperationsInput | string
+    enabled?: BoolFieldUpdateOperationsInput | boolean
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhatsAppAuthCreateInput = {
+    name: string
+    encrypted: string
+    connection: WhatsAppConnectionCreateNestedOneWithoutAuthInput
+  }
+
+  export type WhatsAppAuthUncheckedCreateInput = {
+    scope: string
+    name: string
+    encrypted: string
+  }
+
+  export type WhatsAppAuthUpdateInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    encrypted?: StringFieldUpdateOperationsInput | string
+    connection?: WhatsAppConnectionUpdateOneRequiredWithoutAuthNestedInput
+  }
+
+  export type WhatsAppAuthUncheckedUpdateInput = {
+    scope?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    encrypted?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type WhatsAppAuthCreateManyInput = {
+    scope: string
+    name: string
+    encrypted: string
+  }
+
+  export type WhatsAppAuthUpdateManyMutationInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    encrypted?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type WhatsAppAuthUncheckedUpdateManyInput = {
+    scope?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    encrypted?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ChartOfAccountCreateInput = {
+    id?: string
+    code: string
+    name: string
+    accountType: string
+    subType?: string | null
+    normalBalance?: string
+    description?: string | null
+    isSystem?: boolean
+    isActive?: boolean
+    companyId?: string | null
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    parent?: ChartOfAccountCreateNestedOneWithoutChildrenInput
+    children?: ChartOfAccountCreateNestedManyWithoutParentInput
+    voucherLines?: GLVoucherLineCreateNestedManyWithoutGlAccountInput
+  }
+
+  export type ChartOfAccountUncheckedCreateInput = {
+    id?: string
+    code: string
+    name: string
+    accountType: string
+    subType?: string | null
+    normalBalance?: string
+    description?: string | null
+    parentId?: string | null
+    isSystem?: boolean
+    isActive?: boolean
+    companyId?: string | null
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: ChartOfAccountUncheckedCreateNestedManyWithoutParentInput
+    voucherLines?: GLVoucherLineUncheckedCreateNestedManyWithoutGlAccountInput
+  }
+
+  export type ChartOfAccountUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    accountType?: StringFieldUpdateOperationsInput | string
+    subType?: NullableStringFieldUpdateOperationsInput | string | null
+    normalBalance?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: ChartOfAccountUpdateOneWithoutChildrenNestedInput
+    children?: ChartOfAccountUpdateManyWithoutParentNestedInput
+    voucherLines?: GLVoucherLineUpdateManyWithoutGlAccountNestedInput
+  }
+
+  export type ChartOfAccountUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    accountType?: StringFieldUpdateOperationsInput | string
+    subType?: NullableStringFieldUpdateOperationsInput | string | null
+    normalBalance?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: ChartOfAccountUncheckedUpdateManyWithoutParentNestedInput
+    voucherLines?: GLVoucherLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  }
+
+  export type ChartOfAccountCreateManyInput = {
+    id?: string
+    code: string
+    name: string
+    accountType: string
+    subType?: string | null
+    normalBalance?: string
+    description?: string | null
+    parentId?: string | null
+    isSystem?: boolean
+    isActive?: boolean
+    companyId?: string | null
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChartOfAccountUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    accountType?: StringFieldUpdateOperationsInput | string
+    subType?: NullableStringFieldUpdateOperationsInput | string | null
+    normalBalance?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChartOfAccountUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    accountType?: StringFieldUpdateOperationsInput | string
+    subType?: NullableStringFieldUpdateOperationsInput | string | null
+    normalBalance?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GLVoucherCreateInput = {
+    id?: string
+    voucherNo: string
+    voucherType: string
+    voucherDate?: Date | string
+    reference?: string | null
+    narration?: string | null
+    status?: string
+    totalDebit?: Decimal | DecimalJsLike | number | string
+    totalCredit?: Decimal | DecimalJsLike | number | string
+    accountId?: string | null
+    contactId?: string | null
+    productId?: string | null
+    vendorId?: string | null
+    employeeId?: string | null
+    postedAt?: Date | string | null
+    postedBy?: string | null
+    companyId?: string | null
+    createdBy?: string | null
+    updatedBy?: string | null
+    sourceInvoiceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lines?: GLVoucherLineCreateNestedManyWithoutVoucherInput
+  }
+
+  export type GLVoucherUncheckedCreateInput = {
+    id?: string
+    voucherNo: string
+    voucherType: string
+    voucherDate?: Date | string
+    reference?: string | null
+    narration?: string | null
+    status?: string
+    totalDebit?: Decimal | DecimalJsLike | number | string
+    totalCredit?: Decimal | DecimalJsLike | number | string
+    accountId?: string | null
+    contactId?: string | null
+    productId?: string | null
+    vendorId?: string | null
+    employeeId?: string | null
+    postedAt?: Date | string | null
+    postedBy?: string | null
+    companyId?: string | null
+    createdBy?: string | null
+    updatedBy?: string | null
+    sourceInvoiceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lines?: GLVoucherLineUncheckedCreateNestedManyWithoutVoucherInput
+  }
+
+  export type GLVoucherUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    voucherNo?: StringFieldUpdateOperationsInput | string
+    voucherType?: StringFieldUpdateOperationsInput | string
+    voucherDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    narration?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    totalDebit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalCredit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactId?: NullableStringFieldUpdateOperationsInput | string | null
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    vendorId?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    postedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    postedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceInvoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lines?: GLVoucherLineUpdateManyWithoutVoucherNestedInput
+  }
+
+  export type GLVoucherUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    voucherNo?: StringFieldUpdateOperationsInput | string
+    voucherType?: StringFieldUpdateOperationsInput | string
+    voucherDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    narration?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    totalDebit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalCredit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactId?: NullableStringFieldUpdateOperationsInput | string | null
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    vendorId?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    postedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    postedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceInvoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lines?: GLVoucherLineUncheckedUpdateManyWithoutVoucherNestedInput
+  }
+
+  export type GLVoucherCreateManyInput = {
+    id?: string
+    voucherNo: string
+    voucherType: string
+    voucherDate?: Date | string
+    reference?: string | null
+    narration?: string | null
+    status?: string
+    totalDebit?: Decimal | DecimalJsLike | number | string
+    totalCredit?: Decimal | DecimalJsLike | number | string
+    accountId?: string | null
+    contactId?: string | null
+    productId?: string | null
+    vendorId?: string | null
+    employeeId?: string | null
+    postedAt?: Date | string | null
+    postedBy?: string | null
+    companyId?: string | null
+    createdBy?: string | null
+    updatedBy?: string | null
+    sourceInvoiceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type GLVoucherUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    voucherNo?: StringFieldUpdateOperationsInput | string
+    voucherType?: StringFieldUpdateOperationsInput | string
+    voucherDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    narration?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    totalDebit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalCredit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactId?: NullableStringFieldUpdateOperationsInput | string | null
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    vendorId?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    postedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    postedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceInvoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GLVoucherUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    voucherNo?: StringFieldUpdateOperationsInput | string
+    voucherType?: StringFieldUpdateOperationsInput | string
+    voucherDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    narration?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    totalDebit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalCredit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactId?: NullableStringFieldUpdateOperationsInput | string | null
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    vendorId?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    postedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    postedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceInvoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GLVoucherLineCreateInput = {
+    id?: string
+    lineNumber?: number
+    description?: string | null
+    debit?: Decimal | DecimalJsLike | number | string
+    credit?: Decimal | DecimalJsLike | number | string
+    accountId?: string | null
+    productId?: string | null
+    companyId?: string | null
+    createdAt?: Date | string
+    voucher: GLVoucherCreateNestedOneWithoutLinesInput
+    glAccount: ChartOfAccountCreateNestedOneWithoutVoucherLinesInput
+  }
+
+  export type GLVoucherLineUncheckedCreateInput = {
+    id?: string
+    voucherId: string
+    glAccountId: string
+    lineNumber?: number
+    description?: string | null
+    debit?: Decimal | DecimalJsLike | number | string
+    credit?: Decimal | DecimalJsLike | number | string
+    accountId?: string | null
+    productId?: string | null
+    companyId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type GLVoucherLineUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    debit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    credit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    voucher?: GLVoucherUpdateOneRequiredWithoutLinesNestedInput
+    glAccount?: ChartOfAccountUpdateOneRequiredWithoutVoucherLinesNestedInput
+  }
+
+  export type GLVoucherLineUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    voucherId?: StringFieldUpdateOperationsInput | string
+    glAccountId?: StringFieldUpdateOperationsInput | string
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    debit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    credit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GLVoucherLineCreateManyInput = {
+    id?: string
+    voucherId: string
+    glAccountId: string
+    lineNumber?: number
+    description?: string | null
+    debit?: Decimal | DecimalJsLike | number | string
+    credit?: Decimal | DecimalJsLike | number | string
+    accountId?: string | null
+    productId?: string | null
+    companyId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type GLVoucherLineUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    debit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    credit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GLVoucherLineUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    voucherId?: StringFieldUpdateOperationsInput | string
+    glAccountId?: StringFieldUpdateOperationsInput | string
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    debit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    credit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -198908,6 +205724,7 @@ export namespace Prisma {
     contactId?: SortOrder
     salesOrderId?: SortOrder
     quoteId?: SortOrder
+    glVoucherId?: SortOrder
     billingStreet?: SortOrder
     billingCity?: SortOrder
     billingState?: SortOrder
@@ -198922,6 +205739,7 @@ export namespace Prisma {
     shippingPoBox?: SortOrder
     assignedTo?: SortOrder
     createdBy?: SortOrder
+    updatedBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     paymentTerms?: SortOrder
@@ -198983,6 +205801,7 @@ export namespace Prisma {
     contactId?: SortOrder
     salesOrderId?: SortOrder
     quoteId?: SortOrder
+    glVoucherId?: SortOrder
     billingStreet?: SortOrder
     billingCity?: SortOrder
     billingState?: SortOrder
@@ -198997,6 +205816,7 @@ export namespace Prisma {
     shippingPoBox?: SortOrder
     assignedTo?: SortOrder
     createdBy?: SortOrder
+    updatedBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     paymentTerms?: SortOrder
@@ -199040,6 +205860,7 @@ export namespace Prisma {
     contactId?: SortOrder
     salesOrderId?: SortOrder
     quoteId?: SortOrder
+    glVoucherId?: SortOrder
     billingStreet?: SortOrder
     billingCity?: SortOrder
     billingState?: SortOrder
@@ -199054,6 +205875,7 @@ export namespace Prisma {
     shippingPoBox?: SortOrder
     assignedTo?: SortOrder
     createdBy?: SortOrder
+    updatedBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     paymentTerms?: SortOrder
@@ -205167,6 +211989,303 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type WhatsAppAuthListRelationFilter = {
+    every?: WhatsAppAuthWhereInput
+    some?: WhatsAppAuthWhereInput
+    none?: WhatsAppAuthWhereInput
+  }
+
+  export type WhatsAppAuthOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type WhatsAppConnectionCountOrderByAggregateInput = {
+    scope?: SortOrder
+    enabled?: SortOrder
+    phone?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WhatsAppConnectionMaxOrderByAggregateInput = {
+    scope?: SortOrder
+    enabled?: SortOrder
+    phone?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WhatsAppConnectionMinOrderByAggregateInput = {
+    scope?: SortOrder
+    enabled?: SortOrder
+    phone?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WhatsAppConnectionRelationFilter = {
+    is?: WhatsAppConnectionWhereInput
+    isNot?: WhatsAppConnectionWhereInput
+  }
+
+  export type WhatsAppAuthScopeNameCompoundUniqueInput = {
+    scope: string
+    name: string
+  }
+
+  export type WhatsAppAuthCountOrderByAggregateInput = {
+    scope?: SortOrder
+    name?: SortOrder
+    encrypted?: SortOrder
+  }
+
+  export type WhatsAppAuthMaxOrderByAggregateInput = {
+    scope?: SortOrder
+    name?: SortOrder
+    encrypted?: SortOrder
+  }
+
+  export type WhatsAppAuthMinOrderByAggregateInput = {
+    scope?: SortOrder
+    name?: SortOrder
+    encrypted?: SortOrder
+  }
+
+  export type ChartOfAccountNullableRelationFilter = {
+    is?: ChartOfAccountWhereInput | null
+    isNot?: ChartOfAccountWhereInput | null
+  }
+
+  export type ChartOfAccountListRelationFilter = {
+    every?: ChartOfAccountWhereInput
+    some?: ChartOfAccountWhereInput
+    none?: ChartOfAccountWhereInput
+  }
+
+  export type GLVoucherLineListRelationFilter = {
+    every?: GLVoucherLineWhereInput
+    some?: GLVoucherLineWhereInput
+    none?: GLVoucherLineWhereInput
+  }
+
+  export type ChartOfAccountOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type GLVoucherLineOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ChartOfAccountCompanyIdCodeCompoundUniqueInput = {
+    companyId: string
+    code: string
+  }
+
+  export type ChartOfAccountCountOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    accountType?: SortOrder
+    subType?: SortOrder
+    normalBalance?: SortOrder
+    description?: SortOrder
+    parentId?: SortOrder
+    isSystem?: SortOrder
+    isActive?: SortOrder
+    companyId?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChartOfAccountMaxOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    accountType?: SortOrder
+    subType?: SortOrder
+    normalBalance?: SortOrder
+    description?: SortOrder
+    parentId?: SortOrder
+    isSystem?: SortOrder
+    isActive?: SortOrder
+    companyId?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChartOfAccountMinOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    accountType?: SortOrder
+    subType?: SortOrder
+    normalBalance?: SortOrder
+    description?: SortOrder
+    parentId?: SortOrder
+    isSystem?: SortOrder
+    isActive?: SortOrder
+    companyId?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type GLVoucherCompanyIdVoucherNoCompoundUniqueInput = {
+    companyId: string
+    voucherNo: string
+  }
+
+  export type GLVoucherCountOrderByAggregateInput = {
+    id?: SortOrder
+    voucherNo?: SortOrder
+    voucherType?: SortOrder
+    voucherDate?: SortOrder
+    reference?: SortOrder
+    narration?: SortOrder
+    status?: SortOrder
+    totalDebit?: SortOrder
+    totalCredit?: SortOrder
+    accountId?: SortOrder
+    contactId?: SortOrder
+    productId?: SortOrder
+    vendorId?: SortOrder
+    employeeId?: SortOrder
+    postedAt?: SortOrder
+    postedBy?: SortOrder
+    companyId?: SortOrder
+    createdBy?: SortOrder
+    updatedBy?: SortOrder
+    sourceInvoiceId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type GLVoucherAvgOrderByAggregateInput = {
+    totalDebit?: SortOrder
+    totalCredit?: SortOrder
+  }
+
+  export type GLVoucherMaxOrderByAggregateInput = {
+    id?: SortOrder
+    voucherNo?: SortOrder
+    voucherType?: SortOrder
+    voucherDate?: SortOrder
+    reference?: SortOrder
+    narration?: SortOrder
+    status?: SortOrder
+    totalDebit?: SortOrder
+    totalCredit?: SortOrder
+    accountId?: SortOrder
+    contactId?: SortOrder
+    productId?: SortOrder
+    vendorId?: SortOrder
+    employeeId?: SortOrder
+    postedAt?: SortOrder
+    postedBy?: SortOrder
+    companyId?: SortOrder
+    createdBy?: SortOrder
+    updatedBy?: SortOrder
+    sourceInvoiceId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type GLVoucherMinOrderByAggregateInput = {
+    id?: SortOrder
+    voucherNo?: SortOrder
+    voucherType?: SortOrder
+    voucherDate?: SortOrder
+    reference?: SortOrder
+    narration?: SortOrder
+    status?: SortOrder
+    totalDebit?: SortOrder
+    totalCredit?: SortOrder
+    accountId?: SortOrder
+    contactId?: SortOrder
+    productId?: SortOrder
+    vendorId?: SortOrder
+    employeeId?: SortOrder
+    postedAt?: SortOrder
+    postedBy?: SortOrder
+    companyId?: SortOrder
+    createdBy?: SortOrder
+    updatedBy?: SortOrder
+    sourceInvoiceId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type GLVoucherSumOrderByAggregateInput = {
+    totalDebit?: SortOrder
+    totalCredit?: SortOrder
+  }
+
+  export type GLVoucherRelationFilter = {
+    is?: GLVoucherWhereInput
+    isNot?: GLVoucherWhereInput
+  }
+
+  export type ChartOfAccountRelationFilter = {
+    is?: ChartOfAccountWhereInput
+    isNot?: ChartOfAccountWhereInput
+  }
+
+  export type GLVoucherLineCountOrderByAggregateInput = {
+    id?: SortOrder
+    voucherId?: SortOrder
+    glAccountId?: SortOrder
+    lineNumber?: SortOrder
+    description?: SortOrder
+    debit?: SortOrder
+    credit?: SortOrder
+    accountId?: SortOrder
+    productId?: SortOrder
+    companyId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type GLVoucherLineAvgOrderByAggregateInput = {
+    lineNumber?: SortOrder
+    debit?: SortOrder
+    credit?: SortOrder
+  }
+
+  export type GLVoucherLineMaxOrderByAggregateInput = {
+    id?: SortOrder
+    voucherId?: SortOrder
+    glAccountId?: SortOrder
+    lineNumber?: SortOrder
+    description?: SortOrder
+    debit?: SortOrder
+    credit?: SortOrder
+    accountId?: SortOrder
+    productId?: SortOrder
+    companyId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type GLVoucherLineMinOrderByAggregateInput = {
+    id?: SortOrder
+    voucherId?: SortOrder
+    glAccountId?: SortOrder
+    lineNumber?: SortOrder
+    description?: SortOrder
+    debit?: SortOrder
+    credit?: SortOrder
+    accountId?: SortOrder
+    productId?: SortOrder
+    companyId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type GLVoucherLineSumOrderByAggregateInput = {
+    lineNumber?: SortOrder
+    debit?: SortOrder
+    credit?: SortOrder
+  }
+
   export type RoleCreateNestedOneWithoutUsersInput = {
     create?: XOR<RoleCreateWithoutUsersInput, RoleUncheckedCreateWithoutUsersInput>
     connectOrCreate?: RoleCreateOrConnectWithoutUsersInput
@@ -208737,6 +215856,232 @@ export namespace Prisma {
     upsert?: WebhookEndpointUpsertWithoutLogsInput
     connect?: WebhookEndpointWhereUniqueInput
     update?: XOR<XOR<WebhookEndpointUpdateToOneWithWhereWithoutLogsInput, WebhookEndpointUpdateWithoutLogsInput>, WebhookEndpointUncheckedUpdateWithoutLogsInput>
+  }
+
+  export type WhatsAppAuthCreateNestedManyWithoutConnectionInput = {
+    create?: XOR<WhatsAppAuthCreateWithoutConnectionInput, WhatsAppAuthUncheckedCreateWithoutConnectionInput> | WhatsAppAuthCreateWithoutConnectionInput[] | WhatsAppAuthUncheckedCreateWithoutConnectionInput[]
+    connectOrCreate?: WhatsAppAuthCreateOrConnectWithoutConnectionInput | WhatsAppAuthCreateOrConnectWithoutConnectionInput[]
+    createMany?: WhatsAppAuthCreateManyConnectionInputEnvelope
+    connect?: WhatsAppAuthWhereUniqueInput | WhatsAppAuthWhereUniqueInput[]
+  }
+
+  export type WhatsAppAuthUncheckedCreateNestedManyWithoutConnectionInput = {
+    create?: XOR<WhatsAppAuthCreateWithoutConnectionInput, WhatsAppAuthUncheckedCreateWithoutConnectionInput> | WhatsAppAuthCreateWithoutConnectionInput[] | WhatsAppAuthUncheckedCreateWithoutConnectionInput[]
+    connectOrCreate?: WhatsAppAuthCreateOrConnectWithoutConnectionInput | WhatsAppAuthCreateOrConnectWithoutConnectionInput[]
+    createMany?: WhatsAppAuthCreateManyConnectionInputEnvelope
+    connect?: WhatsAppAuthWhereUniqueInput | WhatsAppAuthWhereUniqueInput[]
+  }
+
+  export type WhatsAppAuthUpdateManyWithoutConnectionNestedInput = {
+    create?: XOR<WhatsAppAuthCreateWithoutConnectionInput, WhatsAppAuthUncheckedCreateWithoutConnectionInput> | WhatsAppAuthCreateWithoutConnectionInput[] | WhatsAppAuthUncheckedCreateWithoutConnectionInput[]
+    connectOrCreate?: WhatsAppAuthCreateOrConnectWithoutConnectionInput | WhatsAppAuthCreateOrConnectWithoutConnectionInput[]
+    upsert?: WhatsAppAuthUpsertWithWhereUniqueWithoutConnectionInput | WhatsAppAuthUpsertWithWhereUniqueWithoutConnectionInput[]
+    createMany?: WhatsAppAuthCreateManyConnectionInputEnvelope
+    set?: WhatsAppAuthWhereUniqueInput | WhatsAppAuthWhereUniqueInput[]
+    disconnect?: WhatsAppAuthWhereUniqueInput | WhatsAppAuthWhereUniqueInput[]
+    delete?: WhatsAppAuthWhereUniqueInput | WhatsAppAuthWhereUniqueInput[]
+    connect?: WhatsAppAuthWhereUniqueInput | WhatsAppAuthWhereUniqueInput[]
+    update?: WhatsAppAuthUpdateWithWhereUniqueWithoutConnectionInput | WhatsAppAuthUpdateWithWhereUniqueWithoutConnectionInput[]
+    updateMany?: WhatsAppAuthUpdateManyWithWhereWithoutConnectionInput | WhatsAppAuthUpdateManyWithWhereWithoutConnectionInput[]
+    deleteMany?: WhatsAppAuthScalarWhereInput | WhatsAppAuthScalarWhereInput[]
+  }
+
+  export type WhatsAppAuthUncheckedUpdateManyWithoutConnectionNestedInput = {
+    create?: XOR<WhatsAppAuthCreateWithoutConnectionInput, WhatsAppAuthUncheckedCreateWithoutConnectionInput> | WhatsAppAuthCreateWithoutConnectionInput[] | WhatsAppAuthUncheckedCreateWithoutConnectionInput[]
+    connectOrCreate?: WhatsAppAuthCreateOrConnectWithoutConnectionInput | WhatsAppAuthCreateOrConnectWithoutConnectionInput[]
+    upsert?: WhatsAppAuthUpsertWithWhereUniqueWithoutConnectionInput | WhatsAppAuthUpsertWithWhereUniqueWithoutConnectionInput[]
+    createMany?: WhatsAppAuthCreateManyConnectionInputEnvelope
+    set?: WhatsAppAuthWhereUniqueInput | WhatsAppAuthWhereUniqueInput[]
+    disconnect?: WhatsAppAuthWhereUniqueInput | WhatsAppAuthWhereUniqueInput[]
+    delete?: WhatsAppAuthWhereUniqueInput | WhatsAppAuthWhereUniqueInput[]
+    connect?: WhatsAppAuthWhereUniqueInput | WhatsAppAuthWhereUniqueInput[]
+    update?: WhatsAppAuthUpdateWithWhereUniqueWithoutConnectionInput | WhatsAppAuthUpdateWithWhereUniqueWithoutConnectionInput[]
+    updateMany?: WhatsAppAuthUpdateManyWithWhereWithoutConnectionInput | WhatsAppAuthUpdateManyWithWhereWithoutConnectionInput[]
+    deleteMany?: WhatsAppAuthScalarWhereInput | WhatsAppAuthScalarWhereInput[]
+  }
+
+  export type WhatsAppConnectionCreateNestedOneWithoutAuthInput = {
+    create?: XOR<WhatsAppConnectionCreateWithoutAuthInput, WhatsAppConnectionUncheckedCreateWithoutAuthInput>
+    connectOrCreate?: WhatsAppConnectionCreateOrConnectWithoutAuthInput
+    connect?: WhatsAppConnectionWhereUniqueInput
+  }
+
+  export type WhatsAppConnectionUpdateOneRequiredWithoutAuthNestedInput = {
+    create?: XOR<WhatsAppConnectionCreateWithoutAuthInput, WhatsAppConnectionUncheckedCreateWithoutAuthInput>
+    connectOrCreate?: WhatsAppConnectionCreateOrConnectWithoutAuthInput
+    upsert?: WhatsAppConnectionUpsertWithoutAuthInput
+    connect?: WhatsAppConnectionWhereUniqueInput
+    update?: XOR<XOR<WhatsAppConnectionUpdateToOneWithWhereWithoutAuthInput, WhatsAppConnectionUpdateWithoutAuthInput>, WhatsAppConnectionUncheckedUpdateWithoutAuthInput>
+  }
+
+  export type ChartOfAccountCreateNestedOneWithoutChildrenInput = {
+    create?: XOR<ChartOfAccountCreateWithoutChildrenInput, ChartOfAccountUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: ChartOfAccountCreateOrConnectWithoutChildrenInput
+    connect?: ChartOfAccountWhereUniqueInput
+  }
+
+  export type ChartOfAccountCreateNestedManyWithoutParentInput = {
+    create?: XOR<ChartOfAccountCreateWithoutParentInput, ChartOfAccountUncheckedCreateWithoutParentInput> | ChartOfAccountCreateWithoutParentInput[] | ChartOfAccountUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: ChartOfAccountCreateOrConnectWithoutParentInput | ChartOfAccountCreateOrConnectWithoutParentInput[]
+    createMany?: ChartOfAccountCreateManyParentInputEnvelope
+    connect?: ChartOfAccountWhereUniqueInput | ChartOfAccountWhereUniqueInput[]
+  }
+
+  export type GLVoucherLineCreateNestedManyWithoutGlAccountInput = {
+    create?: XOR<GLVoucherLineCreateWithoutGlAccountInput, GLVoucherLineUncheckedCreateWithoutGlAccountInput> | GLVoucherLineCreateWithoutGlAccountInput[] | GLVoucherLineUncheckedCreateWithoutGlAccountInput[]
+    connectOrCreate?: GLVoucherLineCreateOrConnectWithoutGlAccountInput | GLVoucherLineCreateOrConnectWithoutGlAccountInput[]
+    createMany?: GLVoucherLineCreateManyGlAccountInputEnvelope
+    connect?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+  }
+
+  export type ChartOfAccountUncheckedCreateNestedManyWithoutParentInput = {
+    create?: XOR<ChartOfAccountCreateWithoutParentInput, ChartOfAccountUncheckedCreateWithoutParentInput> | ChartOfAccountCreateWithoutParentInput[] | ChartOfAccountUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: ChartOfAccountCreateOrConnectWithoutParentInput | ChartOfAccountCreateOrConnectWithoutParentInput[]
+    createMany?: ChartOfAccountCreateManyParentInputEnvelope
+    connect?: ChartOfAccountWhereUniqueInput | ChartOfAccountWhereUniqueInput[]
+  }
+
+  export type GLVoucherLineUncheckedCreateNestedManyWithoutGlAccountInput = {
+    create?: XOR<GLVoucherLineCreateWithoutGlAccountInput, GLVoucherLineUncheckedCreateWithoutGlAccountInput> | GLVoucherLineCreateWithoutGlAccountInput[] | GLVoucherLineUncheckedCreateWithoutGlAccountInput[]
+    connectOrCreate?: GLVoucherLineCreateOrConnectWithoutGlAccountInput | GLVoucherLineCreateOrConnectWithoutGlAccountInput[]
+    createMany?: GLVoucherLineCreateManyGlAccountInputEnvelope
+    connect?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+  }
+
+  export type ChartOfAccountUpdateOneWithoutChildrenNestedInput = {
+    create?: XOR<ChartOfAccountCreateWithoutChildrenInput, ChartOfAccountUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: ChartOfAccountCreateOrConnectWithoutChildrenInput
+    upsert?: ChartOfAccountUpsertWithoutChildrenInput
+    disconnect?: ChartOfAccountWhereInput | boolean
+    delete?: ChartOfAccountWhereInput | boolean
+    connect?: ChartOfAccountWhereUniqueInput
+    update?: XOR<XOR<ChartOfAccountUpdateToOneWithWhereWithoutChildrenInput, ChartOfAccountUpdateWithoutChildrenInput>, ChartOfAccountUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type ChartOfAccountUpdateManyWithoutParentNestedInput = {
+    create?: XOR<ChartOfAccountCreateWithoutParentInput, ChartOfAccountUncheckedCreateWithoutParentInput> | ChartOfAccountCreateWithoutParentInput[] | ChartOfAccountUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: ChartOfAccountCreateOrConnectWithoutParentInput | ChartOfAccountCreateOrConnectWithoutParentInput[]
+    upsert?: ChartOfAccountUpsertWithWhereUniqueWithoutParentInput | ChartOfAccountUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: ChartOfAccountCreateManyParentInputEnvelope
+    set?: ChartOfAccountWhereUniqueInput | ChartOfAccountWhereUniqueInput[]
+    disconnect?: ChartOfAccountWhereUniqueInput | ChartOfAccountWhereUniqueInput[]
+    delete?: ChartOfAccountWhereUniqueInput | ChartOfAccountWhereUniqueInput[]
+    connect?: ChartOfAccountWhereUniqueInput | ChartOfAccountWhereUniqueInput[]
+    update?: ChartOfAccountUpdateWithWhereUniqueWithoutParentInput | ChartOfAccountUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: ChartOfAccountUpdateManyWithWhereWithoutParentInput | ChartOfAccountUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: ChartOfAccountScalarWhereInput | ChartOfAccountScalarWhereInput[]
+  }
+
+  export type GLVoucherLineUpdateManyWithoutGlAccountNestedInput = {
+    create?: XOR<GLVoucherLineCreateWithoutGlAccountInput, GLVoucherLineUncheckedCreateWithoutGlAccountInput> | GLVoucherLineCreateWithoutGlAccountInput[] | GLVoucherLineUncheckedCreateWithoutGlAccountInput[]
+    connectOrCreate?: GLVoucherLineCreateOrConnectWithoutGlAccountInput | GLVoucherLineCreateOrConnectWithoutGlAccountInput[]
+    upsert?: GLVoucherLineUpsertWithWhereUniqueWithoutGlAccountInput | GLVoucherLineUpsertWithWhereUniqueWithoutGlAccountInput[]
+    createMany?: GLVoucherLineCreateManyGlAccountInputEnvelope
+    set?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+    disconnect?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+    delete?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+    connect?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+    update?: GLVoucherLineUpdateWithWhereUniqueWithoutGlAccountInput | GLVoucherLineUpdateWithWhereUniqueWithoutGlAccountInput[]
+    updateMany?: GLVoucherLineUpdateManyWithWhereWithoutGlAccountInput | GLVoucherLineUpdateManyWithWhereWithoutGlAccountInput[]
+    deleteMany?: GLVoucherLineScalarWhereInput | GLVoucherLineScalarWhereInput[]
+  }
+
+  export type ChartOfAccountUncheckedUpdateManyWithoutParentNestedInput = {
+    create?: XOR<ChartOfAccountCreateWithoutParentInput, ChartOfAccountUncheckedCreateWithoutParentInput> | ChartOfAccountCreateWithoutParentInput[] | ChartOfAccountUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: ChartOfAccountCreateOrConnectWithoutParentInput | ChartOfAccountCreateOrConnectWithoutParentInput[]
+    upsert?: ChartOfAccountUpsertWithWhereUniqueWithoutParentInput | ChartOfAccountUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: ChartOfAccountCreateManyParentInputEnvelope
+    set?: ChartOfAccountWhereUniqueInput | ChartOfAccountWhereUniqueInput[]
+    disconnect?: ChartOfAccountWhereUniqueInput | ChartOfAccountWhereUniqueInput[]
+    delete?: ChartOfAccountWhereUniqueInput | ChartOfAccountWhereUniqueInput[]
+    connect?: ChartOfAccountWhereUniqueInput | ChartOfAccountWhereUniqueInput[]
+    update?: ChartOfAccountUpdateWithWhereUniqueWithoutParentInput | ChartOfAccountUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: ChartOfAccountUpdateManyWithWhereWithoutParentInput | ChartOfAccountUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: ChartOfAccountScalarWhereInput | ChartOfAccountScalarWhereInput[]
+  }
+
+  export type GLVoucherLineUncheckedUpdateManyWithoutGlAccountNestedInput = {
+    create?: XOR<GLVoucherLineCreateWithoutGlAccountInput, GLVoucherLineUncheckedCreateWithoutGlAccountInput> | GLVoucherLineCreateWithoutGlAccountInput[] | GLVoucherLineUncheckedCreateWithoutGlAccountInput[]
+    connectOrCreate?: GLVoucherLineCreateOrConnectWithoutGlAccountInput | GLVoucherLineCreateOrConnectWithoutGlAccountInput[]
+    upsert?: GLVoucherLineUpsertWithWhereUniqueWithoutGlAccountInput | GLVoucherLineUpsertWithWhereUniqueWithoutGlAccountInput[]
+    createMany?: GLVoucherLineCreateManyGlAccountInputEnvelope
+    set?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+    disconnect?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+    delete?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+    connect?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+    update?: GLVoucherLineUpdateWithWhereUniqueWithoutGlAccountInput | GLVoucherLineUpdateWithWhereUniqueWithoutGlAccountInput[]
+    updateMany?: GLVoucherLineUpdateManyWithWhereWithoutGlAccountInput | GLVoucherLineUpdateManyWithWhereWithoutGlAccountInput[]
+    deleteMany?: GLVoucherLineScalarWhereInput | GLVoucherLineScalarWhereInput[]
+  }
+
+  export type GLVoucherLineCreateNestedManyWithoutVoucherInput = {
+    create?: XOR<GLVoucherLineCreateWithoutVoucherInput, GLVoucherLineUncheckedCreateWithoutVoucherInput> | GLVoucherLineCreateWithoutVoucherInput[] | GLVoucherLineUncheckedCreateWithoutVoucherInput[]
+    connectOrCreate?: GLVoucherLineCreateOrConnectWithoutVoucherInput | GLVoucherLineCreateOrConnectWithoutVoucherInput[]
+    createMany?: GLVoucherLineCreateManyVoucherInputEnvelope
+    connect?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+  }
+
+  export type GLVoucherLineUncheckedCreateNestedManyWithoutVoucherInput = {
+    create?: XOR<GLVoucherLineCreateWithoutVoucherInput, GLVoucherLineUncheckedCreateWithoutVoucherInput> | GLVoucherLineCreateWithoutVoucherInput[] | GLVoucherLineUncheckedCreateWithoutVoucherInput[]
+    connectOrCreate?: GLVoucherLineCreateOrConnectWithoutVoucherInput | GLVoucherLineCreateOrConnectWithoutVoucherInput[]
+    createMany?: GLVoucherLineCreateManyVoucherInputEnvelope
+    connect?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+  }
+
+  export type GLVoucherLineUpdateManyWithoutVoucherNestedInput = {
+    create?: XOR<GLVoucherLineCreateWithoutVoucherInput, GLVoucherLineUncheckedCreateWithoutVoucherInput> | GLVoucherLineCreateWithoutVoucherInput[] | GLVoucherLineUncheckedCreateWithoutVoucherInput[]
+    connectOrCreate?: GLVoucherLineCreateOrConnectWithoutVoucherInput | GLVoucherLineCreateOrConnectWithoutVoucherInput[]
+    upsert?: GLVoucherLineUpsertWithWhereUniqueWithoutVoucherInput | GLVoucherLineUpsertWithWhereUniqueWithoutVoucherInput[]
+    createMany?: GLVoucherLineCreateManyVoucherInputEnvelope
+    set?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+    disconnect?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+    delete?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+    connect?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+    update?: GLVoucherLineUpdateWithWhereUniqueWithoutVoucherInput | GLVoucherLineUpdateWithWhereUniqueWithoutVoucherInput[]
+    updateMany?: GLVoucherLineUpdateManyWithWhereWithoutVoucherInput | GLVoucherLineUpdateManyWithWhereWithoutVoucherInput[]
+    deleteMany?: GLVoucherLineScalarWhereInput | GLVoucherLineScalarWhereInput[]
+  }
+
+  export type GLVoucherLineUncheckedUpdateManyWithoutVoucherNestedInput = {
+    create?: XOR<GLVoucherLineCreateWithoutVoucherInput, GLVoucherLineUncheckedCreateWithoutVoucherInput> | GLVoucherLineCreateWithoutVoucherInput[] | GLVoucherLineUncheckedCreateWithoutVoucherInput[]
+    connectOrCreate?: GLVoucherLineCreateOrConnectWithoutVoucherInput | GLVoucherLineCreateOrConnectWithoutVoucherInput[]
+    upsert?: GLVoucherLineUpsertWithWhereUniqueWithoutVoucherInput | GLVoucherLineUpsertWithWhereUniqueWithoutVoucherInput[]
+    createMany?: GLVoucherLineCreateManyVoucherInputEnvelope
+    set?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+    disconnect?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+    delete?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+    connect?: GLVoucherLineWhereUniqueInput | GLVoucherLineWhereUniqueInput[]
+    update?: GLVoucherLineUpdateWithWhereUniqueWithoutVoucherInput | GLVoucherLineUpdateWithWhereUniqueWithoutVoucherInput[]
+    updateMany?: GLVoucherLineUpdateManyWithWhereWithoutVoucherInput | GLVoucherLineUpdateManyWithWhereWithoutVoucherInput[]
+    deleteMany?: GLVoucherLineScalarWhereInput | GLVoucherLineScalarWhereInput[]
+  }
+
+  export type GLVoucherCreateNestedOneWithoutLinesInput = {
+    create?: XOR<GLVoucherCreateWithoutLinesInput, GLVoucherUncheckedCreateWithoutLinesInput>
+    connectOrCreate?: GLVoucherCreateOrConnectWithoutLinesInput
+    connect?: GLVoucherWhereUniqueInput
+  }
+
+  export type ChartOfAccountCreateNestedOneWithoutVoucherLinesInput = {
+    create?: XOR<ChartOfAccountCreateWithoutVoucherLinesInput, ChartOfAccountUncheckedCreateWithoutVoucherLinesInput>
+    connectOrCreate?: ChartOfAccountCreateOrConnectWithoutVoucherLinesInput
+    connect?: ChartOfAccountWhereUniqueInput
+  }
+
+  export type GLVoucherUpdateOneRequiredWithoutLinesNestedInput = {
+    create?: XOR<GLVoucherCreateWithoutLinesInput, GLVoucherUncheckedCreateWithoutLinesInput>
+    connectOrCreate?: GLVoucherCreateOrConnectWithoutLinesInput
+    upsert?: GLVoucherUpsertWithoutLinesInput
+    connect?: GLVoucherWhereUniqueInput
+    update?: XOR<XOR<GLVoucherUpdateToOneWithWhereWithoutLinesInput, GLVoucherUpdateWithoutLinesInput>, GLVoucherUncheckedUpdateWithoutLinesInput>
+  }
+
+  export type ChartOfAccountUpdateOneRequiredWithoutVoucherLinesNestedInput = {
+    create?: XOR<ChartOfAccountCreateWithoutVoucherLinesInput, ChartOfAccountUncheckedCreateWithoutVoucherLinesInput>
+    connectOrCreate?: ChartOfAccountCreateOrConnectWithoutVoucherLinesInput
+    upsert?: ChartOfAccountUpsertWithoutVoucherLinesInput
+    connect?: ChartOfAccountWhereUniqueInput
+    update?: XOR<XOR<ChartOfAccountUpdateToOneWithWhereWithoutVoucherLinesInput, ChartOfAccountUpdateWithoutVoucherLinesInput>, ChartOfAccountUncheckedUpdateWithoutVoucherLinesInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -213442,6 +220787,7 @@ export namespace Prisma {
     accountId?: string | null
     contactId?: string | null
     quoteId?: string | null
+    glVoucherId?: string | null
     billingStreet?: string | null
     billingCity?: string | null
     billingState?: string | null
@@ -213456,6 +220802,7 @@ export namespace Prisma {
     shippingPoBox?: string | null
     assignedTo?: string | null
     createdBy?: string | null
+    updatedBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     paymentTerms?: string | null
@@ -213499,6 +220846,7 @@ export namespace Prisma {
     accountId?: string | null
     contactId?: string | null
     quoteId?: string | null
+    glVoucherId?: string | null
     billingStreet?: string | null
     billingCity?: string | null
     billingState?: string | null
@@ -213513,6 +220861,7 @@ export namespace Prisma {
     shippingPoBox?: string | null
     assignedTo?: string | null
     createdBy?: string | null
+    updatedBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     paymentTerms?: string | null
@@ -213636,6 +220985,7 @@ export namespace Prisma {
     contactId?: StringNullableFilter<"Invoice"> | string | null
     salesOrderId?: StringNullableFilter<"Invoice"> | string | null
     quoteId?: StringNullableFilter<"Invoice"> | string | null
+    glVoucherId?: StringNullableFilter<"Invoice"> | string | null
     billingStreet?: StringNullableFilter<"Invoice"> | string | null
     billingCity?: StringNullableFilter<"Invoice"> | string | null
     billingState?: StringNullableFilter<"Invoice"> | string | null
@@ -213650,6 +221000,7 @@ export namespace Prisma {
     shippingPoBox?: StringNullableFilter<"Invoice"> | string | null
     assignedTo?: StringNullableFilter<"Invoice"> | string | null
     createdBy?: StringNullableFilter<"Invoice"> | string | null
+    updatedBy?: StringNullableFilter<"Invoice"> | string | null
     createdAt?: DateTimeFilter<"Invoice"> | Date | string
     updatedAt?: DateTimeFilter<"Invoice"> | Date | string
     paymentTerms?: StringNullableFilter<"Invoice"> | string | null
@@ -214592,6 +221943,7 @@ export namespace Prisma {
     accountId?: string | null
     contactId?: string | null
     quoteId?: string | null
+    glVoucherId?: string | null
     billingStreet?: string | null
     billingCity?: string | null
     billingState?: string | null
@@ -214606,6 +221958,7 @@ export namespace Prisma {
     shippingPoBox?: string | null
     assignedTo?: string | null
     createdBy?: string | null
+    updatedBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     paymentTerms?: string | null
@@ -214650,6 +222003,7 @@ export namespace Prisma {
     contactId?: string | null
     salesOrderId?: string | null
     quoteId?: string | null
+    glVoucherId?: string | null
     billingStreet?: string | null
     billingCity?: string | null
     billingState?: string | null
@@ -214664,6 +222018,7 @@ export namespace Prisma {
     shippingPoBox?: string | null
     assignedTo?: string | null
     createdBy?: string | null
+    updatedBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     paymentTerms?: string | null
@@ -214722,6 +222077,7 @@ export namespace Prisma {
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
     contactId?: NullableStringFieldUpdateOperationsInput | string | null
     quoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    glVoucherId?: NullableStringFieldUpdateOperationsInput | string | null
     billingStreet?: NullableStringFieldUpdateOperationsInput | string | null
     billingCity?: NullableStringFieldUpdateOperationsInput | string | null
     billingState?: NullableStringFieldUpdateOperationsInput | string | null
@@ -214736,6 +222092,7 @@ export namespace Prisma {
     shippingPoBox?: NullableStringFieldUpdateOperationsInput | string | null
     assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
     createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentTerms?: NullableStringFieldUpdateOperationsInput | string | null
@@ -214780,6 +222137,7 @@ export namespace Prisma {
     contactId?: NullableStringFieldUpdateOperationsInput | string | null
     salesOrderId?: NullableStringFieldUpdateOperationsInput | string | null
     quoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    glVoucherId?: NullableStringFieldUpdateOperationsInput | string | null
     billingStreet?: NullableStringFieldUpdateOperationsInput | string | null
     billingCity?: NullableStringFieldUpdateOperationsInput | string | null
     billingState?: NullableStringFieldUpdateOperationsInput | string | null
@@ -214794,6 +222152,7 @@ export namespace Prisma {
     shippingPoBox?: NullableStringFieldUpdateOperationsInput | string | null
     assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
     createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentTerms?: NullableStringFieldUpdateOperationsInput | string | null
@@ -223421,6 +230780,594 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type WhatsAppAuthCreateWithoutConnectionInput = {
+    name: string
+    encrypted: string
+  }
+
+  export type WhatsAppAuthUncheckedCreateWithoutConnectionInput = {
+    name: string
+    encrypted: string
+  }
+
+  export type WhatsAppAuthCreateOrConnectWithoutConnectionInput = {
+    where: WhatsAppAuthWhereUniqueInput
+    create: XOR<WhatsAppAuthCreateWithoutConnectionInput, WhatsAppAuthUncheckedCreateWithoutConnectionInput>
+  }
+
+  export type WhatsAppAuthCreateManyConnectionInputEnvelope = {
+    data: WhatsAppAuthCreateManyConnectionInput | WhatsAppAuthCreateManyConnectionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type WhatsAppAuthUpsertWithWhereUniqueWithoutConnectionInput = {
+    where: WhatsAppAuthWhereUniqueInput
+    update: XOR<WhatsAppAuthUpdateWithoutConnectionInput, WhatsAppAuthUncheckedUpdateWithoutConnectionInput>
+    create: XOR<WhatsAppAuthCreateWithoutConnectionInput, WhatsAppAuthUncheckedCreateWithoutConnectionInput>
+  }
+
+  export type WhatsAppAuthUpdateWithWhereUniqueWithoutConnectionInput = {
+    where: WhatsAppAuthWhereUniqueInput
+    data: XOR<WhatsAppAuthUpdateWithoutConnectionInput, WhatsAppAuthUncheckedUpdateWithoutConnectionInput>
+  }
+
+  export type WhatsAppAuthUpdateManyWithWhereWithoutConnectionInput = {
+    where: WhatsAppAuthScalarWhereInput
+    data: XOR<WhatsAppAuthUpdateManyMutationInput, WhatsAppAuthUncheckedUpdateManyWithoutConnectionInput>
+  }
+
+  export type WhatsAppAuthScalarWhereInput = {
+    AND?: WhatsAppAuthScalarWhereInput | WhatsAppAuthScalarWhereInput[]
+    OR?: WhatsAppAuthScalarWhereInput[]
+    NOT?: WhatsAppAuthScalarWhereInput | WhatsAppAuthScalarWhereInput[]
+    scope?: StringFilter<"WhatsAppAuth"> | string
+    name?: StringFilter<"WhatsAppAuth"> | string
+    encrypted?: StringFilter<"WhatsAppAuth"> | string
+  }
+
+  export type WhatsAppConnectionCreateWithoutAuthInput = {
+    scope: string
+    enabled?: boolean
+    phone?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WhatsAppConnectionUncheckedCreateWithoutAuthInput = {
+    scope: string
+    enabled?: boolean
+    phone?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WhatsAppConnectionCreateOrConnectWithoutAuthInput = {
+    where: WhatsAppConnectionWhereUniqueInput
+    create: XOR<WhatsAppConnectionCreateWithoutAuthInput, WhatsAppConnectionUncheckedCreateWithoutAuthInput>
+  }
+
+  export type WhatsAppConnectionUpsertWithoutAuthInput = {
+    update: XOR<WhatsAppConnectionUpdateWithoutAuthInput, WhatsAppConnectionUncheckedUpdateWithoutAuthInput>
+    create: XOR<WhatsAppConnectionCreateWithoutAuthInput, WhatsAppConnectionUncheckedCreateWithoutAuthInput>
+    where?: WhatsAppConnectionWhereInput
+  }
+
+  export type WhatsAppConnectionUpdateToOneWithWhereWithoutAuthInput = {
+    where?: WhatsAppConnectionWhereInput
+    data: XOR<WhatsAppConnectionUpdateWithoutAuthInput, WhatsAppConnectionUncheckedUpdateWithoutAuthInput>
+  }
+
+  export type WhatsAppConnectionUpdateWithoutAuthInput = {
+    scope?: StringFieldUpdateOperationsInput | string
+    enabled?: BoolFieldUpdateOperationsInput | boolean
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhatsAppConnectionUncheckedUpdateWithoutAuthInput = {
+    scope?: StringFieldUpdateOperationsInput | string
+    enabled?: BoolFieldUpdateOperationsInput | boolean
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChartOfAccountCreateWithoutChildrenInput = {
+    id?: string
+    code: string
+    name: string
+    accountType: string
+    subType?: string | null
+    normalBalance?: string
+    description?: string | null
+    isSystem?: boolean
+    isActive?: boolean
+    companyId?: string | null
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    parent?: ChartOfAccountCreateNestedOneWithoutChildrenInput
+    voucherLines?: GLVoucherLineCreateNestedManyWithoutGlAccountInput
+  }
+
+  export type ChartOfAccountUncheckedCreateWithoutChildrenInput = {
+    id?: string
+    code: string
+    name: string
+    accountType: string
+    subType?: string | null
+    normalBalance?: string
+    description?: string | null
+    parentId?: string | null
+    isSystem?: boolean
+    isActive?: boolean
+    companyId?: string | null
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    voucherLines?: GLVoucherLineUncheckedCreateNestedManyWithoutGlAccountInput
+  }
+
+  export type ChartOfAccountCreateOrConnectWithoutChildrenInput = {
+    where: ChartOfAccountWhereUniqueInput
+    create: XOR<ChartOfAccountCreateWithoutChildrenInput, ChartOfAccountUncheckedCreateWithoutChildrenInput>
+  }
+
+  export type ChartOfAccountCreateWithoutParentInput = {
+    id?: string
+    code: string
+    name: string
+    accountType: string
+    subType?: string | null
+    normalBalance?: string
+    description?: string | null
+    isSystem?: boolean
+    isActive?: boolean
+    companyId?: string | null
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: ChartOfAccountCreateNestedManyWithoutParentInput
+    voucherLines?: GLVoucherLineCreateNestedManyWithoutGlAccountInput
+  }
+
+  export type ChartOfAccountUncheckedCreateWithoutParentInput = {
+    id?: string
+    code: string
+    name: string
+    accountType: string
+    subType?: string | null
+    normalBalance?: string
+    description?: string | null
+    isSystem?: boolean
+    isActive?: boolean
+    companyId?: string | null
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: ChartOfAccountUncheckedCreateNestedManyWithoutParentInput
+    voucherLines?: GLVoucherLineUncheckedCreateNestedManyWithoutGlAccountInput
+  }
+
+  export type ChartOfAccountCreateOrConnectWithoutParentInput = {
+    where: ChartOfAccountWhereUniqueInput
+    create: XOR<ChartOfAccountCreateWithoutParentInput, ChartOfAccountUncheckedCreateWithoutParentInput>
+  }
+
+  export type ChartOfAccountCreateManyParentInputEnvelope = {
+    data: ChartOfAccountCreateManyParentInput | ChartOfAccountCreateManyParentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type GLVoucherLineCreateWithoutGlAccountInput = {
+    id?: string
+    lineNumber?: number
+    description?: string | null
+    debit?: Decimal | DecimalJsLike | number | string
+    credit?: Decimal | DecimalJsLike | number | string
+    accountId?: string | null
+    productId?: string | null
+    companyId?: string | null
+    createdAt?: Date | string
+    voucher: GLVoucherCreateNestedOneWithoutLinesInput
+  }
+
+  export type GLVoucherLineUncheckedCreateWithoutGlAccountInput = {
+    id?: string
+    voucherId: string
+    lineNumber?: number
+    description?: string | null
+    debit?: Decimal | DecimalJsLike | number | string
+    credit?: Decimal | DecimalJsLike | number | string
+    accountId?: string | null
+    productId?: string | null
+    companyId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type GLVoucherLineCreateOrConnectWithoutGlAccountInput = {
+    where: GLVoucherLineWhereUniqueInput
+    create: XOR<GLVoucherLineCreateWithoutGlAccountInput, GLVoucherLineUncheckedCreateWithoutGlAccountInput>
+  }
+
+  export type GLVoucherLineCreateManyGlAccountInputEnvelope = {
+    data: GLVoucherLineCreateManyGlAccountInput | GLVoucherLineCreateManyGlAccountInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ChartOfAccountUpsertWithoutChildrenInput = {
+    update: XOR<ChartOfAccountUpdateWithoutChildrenInput, ChartOfAccountUncheckedUpdateWithoutChildrenInput>
+    create: XOR<ChartOfAccountCreateWithoutChildrenInput, ChartOfAccountUncheckedCreateWithoutChildrenInput>
+    where?: ChartOfAccountWhereInput
+  }
+
+  export type ChartOfAccountUpdateToOneWithWhereWithoutChildrenInput = {
+    where?: ChartOfAccountWhereInput
+    data: XOR<ChartOfAccountUpdateWithoutChildrenInput, ChartOfAccountUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type ChartOfAccountUpdateWithoutChildrenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    accountType?: StringFieldUpdateOperationsInput | string
+    subType?: NullableStringFieldUpdateOperationsInput | string | null
+    normalBalance?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: ChartOfAccountUpdateOneWithoutChildrenNestedInput
+    voucherLines?: GLVoucherLineUpdateManyWithoutGlAccountNestedInput
+  }
+
+  export type ChartOfAccountUncheckedUpdateWithoutChildrenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    accountType?: StringFieldUpdateOperationsInput | string
+    subType?: NullableStringFieldUpdateOperationsInput | string | null
+    normalBalance?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    voucherLines?: GLVoucherLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  }
+
+  export type ChartOfAccountUpsertWithWhereUniqueWithoutParentInput = {
+    where: ChartOfAccountWhereUniqueInput
+    update: XOR<ChartOfAccountUpdateWithoutParentInput, ChartOfAccountUncheckedUpdateWithoutParentInput>
+    create: XOR<ChartOfAccountCreateWithoutParentInput, ChartOfAccountUncheckedCreateWithoutParentInput>
+  }
+
+  export type ChartOfAccountUpdateWithWhereUniqueWithoutParentInput = {
+    where: ChartOfAccountWhereUniqueInput
+    data: XOR<ChartOfAccountUpdateWithoutParentInput, ChartOfAccountUncheckedUpdateWithoutParentInput>
+  }
+
+  export type ChartOfAccountUpdateManyWithWhereWithoutParentInput = {
+    where: ChartOfAccountScalarWhereInput
+    data: XOR<ChartOfAccountUpdateManyMutationInput, ChartOfAccountUncheckedUpdateManyWithoutParentInput>
+  }
+
+  export type ChartOfAccountScalarWhereInput = {
+    AND?: ChartOfAccountScalarWhereInput | ChartOfAccountScalarWhereInput[]
+    OR?: ChartOfAccountScalarWhereInput[]
+    NOT?: ChartOfAccountScalarWhereInput | ChartOfAccountScalarWhereInput[]
+    id?: StringFilter<"ChartOfAccount"> | string
+    code?: StringFilter<"ChartOfAccount"> | string
+    name?: StringFilter<"ChartOfAccount"> | string
+    accountType?: StringFilter<"ChartOfAccount"> | string
+    subType?: StringNullableFilter<"ChartOfAccount"> | string | null
+    normalBalance?: StringFilter<"ChartOfAccount"> | string
+    description?: StringNullableFilter<"ChartOfAccount"> | string | null
+    parentId?: StringNullableFilter<"ChartOfAccount"> | string | null
+    isSystem?: BoolFilter<"ChartOfAccount"> | boolean
+    isActive?: BoolFilter<"ChartOfAccount"> | boolean
+    companyId?: StringNullableFilter<"ChartOfAccount"> | string | null
+    createdBy?: StringNullableFilter<"ChartOfAccount"> | string | null
+    createdAt?: DateTimeFilter<"ChartOfAccount"> | Date | string
+    updatedAt?: DateTimeFilter<"ChartOfAccount"> | Date | string
+  }
+
+  export type GLVoucherLineUpsertWithWhereUniqueWithoutGlAccountInput = {
+    where: GLVoucherLineWhereUniqueInput
+    update: XOR<GLVoucherLineUpdateWithoutGlAccountInput, GLVoucherLineUncheckedUpdateWithoutGlAccountInput>
+    create: XOR<GLVoucherLineCreateWithoutGlAccountInput, GLVoucherLineUncheckedCreateWithoutGlAccountInput>
+  }
+
+  export type GLVoucherLineUpdateWithWhereUniqueWithoutGlAccountInput = {
+    where: GLVoucherLineWhereUniqueInput
+    data: XOR<GLVoucherLineUpdateWithoutGlAccountInput, GLVoucherLineUncheckedUpdateWithoutGlAccountInput>
+  }
+
+  export type GLVoucherLineUpdateManyWithWhereWithoutGlAccountInput = {
+    where: GLVoucherLineScalarWhereInput
+    data: XOR<GLVoucherLineUpdateManyMutationInput, GLVoucherLineUncheckedUpdateManyWithoutGlAccountInput>
+  }
+
+  export type GLVoucherLineScalarWhereInput = {
+    AND?: GLVoucherLineScalarWhereInput | GLVoucherLineScalarWhereInput[]
+    OR?: GLVoucherLineScalarWhereInput[]
+    NOT?: GLVoucherLineScalarWhereInput | GLVoucherLineScalarWhereInput[]
+    id?: StringFilter<"GLVoucherLine"> | string
+    voucherId?: StringFilter<"GLVoucherLine"> | string
+    glAccountId?: StringFilter<"GLVoucherLine"> | string
+    lineNumber?: IntFilter<"GLVoucherLine"> | number
+    description?: StringNullableFilter<"GLVoucherLine"> | string | null
+    debit?: DecimalFilter<"GLVoucherLine"> | Decimal | DecimalJsLike | number | string
+    credit?: DecimalFilter<"GLVoucherLine"> | Decimal | DecimalJsLike | number | string
+    accountId?: StringNullableFilter<"GLVoucherLine"> | string | null
+    productId?: StringNullableFilter<"GLVoucherLine"> | string | null
+    companyId?: StringNullableFilter<"GLVoucherLine"> | string | null
+    createdAt?: DateTimeFilter<"GLVoucherLine"> | Date | string
+  }
+
+  export type GLVoucherLineCreateWithoutVoucherInput = {
+    id?: string
+    lineNumber?: number
+    description?: string | null
+    debit?: Decimal | DecimalJsLike | number | string
+    credit?: Decimal | DecimalJsLike | number | string
+    accountId?: string | null
+    productId?: string | null
+    companyId?: string | null
+    createdAt?: Date | string
+    glAccount: ChartOfAccountCreateNestedOneWithoutVoucherLinesInput
+  }
+
+  export type GLVoucherLineUncheckedCreateWithoutVoucherInput = {
+    id?: string
+    glAccountId: string
+    lineNumber?: number
+    description?: string | null
+    debit?: Decimal | DecimalJsLike | number | string
+    credit?: Decimal | DecimalJsLike | number | string
+    accountId?: string | null
+    productId?: string | null
+    companyId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type GLVoucherLineCreateOrConnectWithoutVoucherInput = {
+    where: GLVoucherLineWhereUniqueInput
+    create: XOR<GLVoucherLineCreateWithoutVoucherInput, GLVoucherLineUncheckedCreateWithoutVoucherInput>
+  }
+
+  export type GLVoucherLineCreateManyVoucherInputEnvelope = {
+    data: GLVoucherLineCreateManyVoucherInput | GLVoucherLineCreateManyVoucherInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type GLVoucherLineUpsertWithWhereUniqueWithoutVoucherInput = {
+    where: GLVoucherLineWhereUniqueInput
+    update: XOR<GLVoucherLineUpdateWithoutVoucherInput, GLVoucherLineUncheckedUpdateWithoutVoucherInput>
+    create: XOR<GLVoucherLineCreateWithoutVoucherInput, GLVoucherLineUncheckedCreateWithoutVoucherInput>
+  }
+
+  export type GLVoucherLineUpdateWithWhereUniqueWithoutVoucherInput = {
+    where: GLVoucherLineWhereUniqueInput
+    data: XOR<GLVoucherLineUpdateWithoutVoucherInput, GLVoucherLineUncheckedUpdateWithoutVoucherInput>
+  }
+
+  export type GLVoucherLineUpdateManyWithWhereWithoutVoucherInput = {
+    where: GLVoucherLineScalarWhereInput
+    data: XOR<GLVoucherLineUpdateManyMutationInput, GLVoucherLineUncheckedUpdateManyWithoutVoucherInput>
+  }
+
+  export type GLVoucherCreateWithoutLinesInput = {
+    id?: string
+    voucherNo: string
+    voucherType: string
+    voucherDate?: Date | string
+    reference?: string | null
+    narration?: string | null
+    status?: string
+    totalDebit?: Decimal | DecimalJsLike | number | string
+    totalCredit?: Decimal | DecimalJsLike | number | string
+    accountId?: string | null
+    contactId?: string | null
+    productId?: string | null
+    vendorId?: string | null
+    employeeId?: string | null
+    postedAt?: Date | string | null
+    postedBy?: string | null
+    companyId?: string | null
+    createdBy?: string | null
+    updatedBy?: string | null
+    sourceInvoiceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type GLVoucherUncheckedCreateWithoutLinesInput = {
+    id?: string
+    voucherNo: string
+    voucherType: string
+    voucherDate?: Date | string
+    reference?: string | null
+    narration?: string | null
+    status?: string
+    totalDebit?: Decimal | DecimalJsLike | number | string
+    totalCredit?: Decimal | DecimalJsLike | number | string
+    accountId?: string | null
+    contactId?: string | null
+    productId?: string | null
+    vendorId?: string | null
+    employeeId?: string | null
+    postedAt?: Date | string | null
+    postedBy?: string | null
+    companyId?: string | null
+    createdBy?: string | null
+    updatedBy?: string | null
+    sourceInvoiceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type GLVoucherCreateOrConnectWithoutLinesInput = {
+    where: GLVoucherWhereUniqueInput
+    create: XOR<GLVoucherCreateWithoutLinesInput, GLVoucherUncheckedCreateWithoutLinesInput>
+  }
+
+  export type ChartOfAccountCreateWithoutVoucherLinesInput = {
+    id?: string
+    code: string
+    name: string
+    accountType: string
+    subType?: string | null
+    normalBalance?: string
+    description?: string | null
+    isSystem?: boolean
+    isActive?: boolean
+    companyId?: string | null
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    parent?: ChartOfAccountCreateNestedOneWithoutChildrenInput
+    children?: ChartOfAccountCreateNestedManyWithoutParentInput
+  }
+
+  export type ChartOfAccountUncheckedCreateWithoutVoucherLinesInput = {
+    id?: string
+    code: string
+    name: string
+    accountType: string
+    subType?: string | null
+    normalBalance?: string
+    description?: string | null
+    parentId?: string | null
+    isSystem?: boolean
+    isActive?: boolean
+    companyId?: string | null
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: ChartOfAccountUncheckedCreateNestedManyWithoutParentInput
+  }
+
+  export type ChartOfAccountCreateOrConnectWithoutVoucherLinesInput = {
+    where: ChartOfAccountWhereUniqueInput
+    create: XOR<ChartOfAccountCreateWithoutVoucherLinesInput, ChartOfAccountUncheckedCreateWithoutVoucherLinesInput>
+  }
+
+  export type GLVoucherUpsertWithoutLinesInput = {
+    update: XOR<GLVoucherUpdateWithoutLinesInput, GLVoucherUncheckedUpdateWithoutLinesInput>
+    create: XOR<GLVoucherCreateWithoutLinesInput, GLVoucherUncheckedCreateWithoutLinesInput>
+    where?: GLVoucherWhereInput
+  }
+
+  export type GLVoucherUpdateToOneWithWhereWithoutLinesInput = {
+    where?: GLVoucherWhereInput
+    data: XOR<GLVoucherUpdateWithoutLinesInput, GLVoucherUncheckedUpdateWithoutLinesInput>
+  }
+
+  export type GLVoucherUpdateWithoutLinesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    voucherNo?: StringFieldUpdateOperationsInput | string
+    voucherType?: StringFieldUpdateOperationsInput | string
+    voucherDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    narration?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    totalDebit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalCredit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactId?: NullableStringFieldUpdateOperationsInput | string | null
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    vendorId?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    postedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    postedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceInvoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GLVoucherUncheckedUpdateWithoutLinesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    voucherNo?: StringFieldUpdateOperationsInput | string
+    voucherType?: StringFieldUpdateOperationsInput | string
+    voucherDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    narration?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    totalDebit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalCredit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactId?: NullableStringFieldUpdateOperationsInput | string | null
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    vendorId?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    postedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    postedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceInvoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChartOfAccountUpsertWithoutVoucherLinesInput = {
+    update: XOR<ChartOfAccountUpdateWithoutVoucherLinesInput, ChartOfAccountUncheckedUpdateWithoutVoucherLinesInput>
+    create: XOR<ChartOfAccountCreateWithoutVoucherLinesInput, ChartOfAccountUncheckedCreateWithoutVoucherLinesInput>
+    where?: ChartOfAccountWhereInput
+  }
+
+  export type ChartOfAccountUpdateToOneWithWhereWithoutVoucherLinesInput = {
+    where?: ChartOfAccountWhereInput
+    data: XOR<ChartOfAccountUpdateWithoutVoucherLinesInput, ChartOfAccountUncheckedUpdateWithoutVoucherLinesInput>
+  }
+
+  export type ChartOfAccountUpdateWithoutVoucherLinesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    accountType?: StringFieldUpdateOperationsInput | string
+    subType?: NullableStringFieldUpdateOperationsInput | string | null
+    normalBalance?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: ChartOfAccountUpdateOneWithoutChildrenNestedInput
+    children?: ChartOfAccountUpdateManyWithoutParentNestedInput
+  }
+
+  export type ChartOfAccountUncheckedUpdateWithoutVoucherLinesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    accountType?: StringFieldUpdateOperationsInput | string
+    subType?: NullableStringFieldUpdateOperationsInput | string | null
+    normalBalance?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: ChartOfAccountUncheckedUpdateManyWithoutParentNestedInput
+  }
+
   export type UserGroupMemberCreateManyUserInput = {
     id?: string
     groupId: string
@@ -224463,6 +232410,7 @@ export namespace Prisma {
     accountId?: string | null
     contactId?: string | null
     quoteId?: string | null
+    glVoucherId?: string | null
     billingStreet?: string | null
     billingCity?: string | null
     billingState?: string | null
@@ -224477,6 +232425,7 @@ export namespace Prisma {
     shippingPoBox?: string | null
     assignedTo?: string | null
     createdBy?: string | null
+    updatedBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     paymentTerms?: string | null
@@ -224539,6 +232488,7 @@ export namespace Prisma {
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
     contactId?: NullableStringFieldUpdateOperationsInput | string | null
     quoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    glVoucherId?: NullableStringFieldUpdateOperationsInput | string | null
     billingStreet?: NullableStringFieldUpdateOperationsInput | string | null
     billingCity?: NullableStringFieldUpdateOperationsInput | string | null
     billingState?: NullableStringFieldUpdateOperationsInput | string | null
@@ -224553,6 +232503,7 @@ export namespace Prisma {
     shippingPoBox?: NullableStringFieldUpdateOperationsInput | string | null
     assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
     createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentTerms?: NullableStringFieldUpdateOperationsInput | string | null
@@ -224596,6 +232547,7 @@ export namespace Prisma {
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
     contactId?: NullableStringFieldUpdateOperationsInput | string | null
     quoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    glVoucherId?: NullableStringFieldUpdateOperationsInput | string | null
     billingStreet?: NullableStringFieldUpdateOperationsInput | string | null
     billingCity?: NullableStringFieldUpdateOperationsInput | string | null
     billingState?: NullableStringFieldUpdateOperationsInput | string | null
@@ -224610,6 +232562,7 @@ export namespace Prisma {
     shippingPoBox?: NullableStringFieldUpdateOperationsInput | string | null
     assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
     createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentTerms?: NullableStringFieldUpdateOperationsInput | string | null
@@ -224653,6 +232606,7 @@ export namespace Prisma {
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
     contactId?: NullableStringFieldUpdateOperationsInput | string | null
     quoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    glVoucherId?: NullableStringFieldUpdateOperationsInput | string | null
     billingStreet?: NullableStringFieldUpdateOperationsInput | string | null
     billingCity?: NullableStringFieldUpdateOperationsInput | string | null
     billingState?: NullableStringFieldUpdateOperationsInput | string | null
@@ -224667,6 +232621,7 @@ export namespace Prisma {
     shippingPoBox?: NullableStringFieldUpdateOperationsInput | string | null
     assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
     createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentTerms?: NullableStringFieldUpdateOperationsInput | string | null
@@ -227647,6 +235602,198 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type WhatsAppAuthCreateManyConnectionInput = {
+    name: string
+    encrypted: string
+  }
+
+  export type WhatsAppAuthUpdateWithoutConnectionInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    encrypted?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type WhatsAppAuthUncheckedUpdateWithoutConnectionInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    encrypted?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type WhatsAppAuthUncheckedUpdateManyWithoutConnectionInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    encrypted?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ChartOfAccountCreateManyParentInput = {
+    id?: string
+    code: string
+    name: string
+    accountType: string
+    subType?: string | null
+    normalBalance?: string
+    description?: string | null
+    isSystem?: boolean
+    isActive?: boolean
+    companyId?: string | null
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type GLVoucherLineCreateManyGlAccountInput = {
+    id?: string
+    voucherId: string
+    lineNumber?: number
+    description?: string | null
+    debit?: Decimal | DecimalJsLike | number | string
+    credit?: Decimal | DecimalJsLike | number | string
+    accountId?: string | null
+    productId?: string | null
+    companyId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ChartOfAccountUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    accountType?: StringFieldUpdateOperationsInput | string
+    subType?: NullableStringFieldUpdateOperationsInput | string | null
+    normalBalance?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: ChartOfAccountUpdateManyWithoutParentNestedInput
+    voucherLines?: GLVoucherLineUpdateManyWithoutGlAccountNestedInput
+  }
+
+  export type ChartOfAccountUncheckedUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    accountType?: StringFieldUpdateOperationsInput | string
+    subType?: NullableStringFieldUpdateOperationsInput | string | null
+    normalBalance?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: ChartOfAccountUncheckedUpdateManyWithoutParentNestedInput
+    voucherLines?: GLVoucherLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  }
+
+  export type ChartOfAccountUncheckedUpdateManyWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    accountType?: StringFieldUpdateOperationsInput | string
+    subType?: NullableStringFieldUpdateOperationsInput | string | null
+    normalBalance?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GLVoucherLineUpdateWithoutGlAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    debit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    credit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    voucher?: GLVoucherUpdateOneRequiredWithoutLinesNestedInput
+  }
+
+  export type GLVoucherLineUncheckedUpdateWithoutGlAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    voucherId?: StringFieldUpdateOperationsInput | string
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    debit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    credit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GLVoucherLineUncheckedUpdateManyWithoutGlAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    voucherId?: StringFieldUpdateOperationsInput | string
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    debit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    credit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GLVoucherLineCreateManyVoucherInput = {
+    id?: string
+    glAccountId: string
+    lineNumber?: number
+    description?: string | null
+    debit?: Decimal | DecimalJsLike | number | string
+    credit?: Decimal | DecimalJsLike | number | string
+    accountId?: string | null
+    productId?: string | null
+    companyId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type GLVoucherLineUpdateWithoutVoucherInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    debit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    credit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    glAccount?: ChartOfAccountUpdateOneRequiredWithoutVoucherLinesNestedInput
+  }
+
+  export type GLVoucherLineUncheckedUpdateWithoutVoucherInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    glAccountId?: StringFieldUpdateOperationsInput | string
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    debit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    credit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GLVoucherLineUncheckedUpdateManyWithoutVoucherInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    glAccountId?: StringFieldUpdateOperationsInput | string
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    debit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    credit?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    productId?: NullableStringFieldUpdateOperationsInput | string | null
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
 
 
   /**
@@ -227776,6 +235923,18 @@ export namespace Prisma {
      * @deprecated Use WebhookEndpointCountOutputTypeDefaultArgs instead
      */
     export type WebhookEndpointCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = WebhookEndpointCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use WhatsAppConnectionCountOutputTypeDefaultArgs instead
+     */
+    export type WhatsAppConnectionCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = WhatsAppConnectionCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use ChartOfAccountCountOutputTypeDefaultArgs instead
+     */
+    export type ChartOfAccountCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ChartOfAccountCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use GLVoucherCountOutputTypeDefaultArgs instead
+     */
+    export type GLVoucherCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = GLVoucherCountOutputTypeDefaultArgs<ExtArgs>
     /**
      * @deprecated Use UserDefaultArgs instead
      */
@@ -228320,6 +236479,26 @@ export namespace Prisma {
      * @deprecated Use NewsletterSubscriberDefaultArgs instead
      */
     export type NewsletterSubscriberArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = NewsletterSubscriberDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use WhatsAppConnectionDefaultArgs instead
+     */
+    export type WhatsAppConnectionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = WhatsAppConnectionDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use WhatsAppAuthDefaultArgs instead
+     */
+    export type WhatsAppAuthArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = WhatsAppAuthDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use ChartOfAccountDefaultArgs instead
+     */
+    export type ChartOfAccountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ChartOfAccountDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use GLVoucherDefaultArgs instead
+     */
+    export type GLVoucherArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = GLVoucherDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use GLVoucherLineDefaultArgs instead
+     */
+    export type GLVoucherLineArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = GLVoucherLineDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

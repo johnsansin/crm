@@ -33,6 +33,7 @@ interface DataTableProps<T> {
   hidePagination?: boolean
   selectedCount?: number
   bulkActions?: React.ReactNode
+  rowClassName?: (record: T) => string | undefined
 }
 
 const PAGE_SIZES = [10, 25, 50, 100]
@@ -41,7 +42,7 @@ export function DataTable<T extends Record<string, any>>({
   columns, data, pagination, onPageChange, onSort,
   sortKey, sortOrder, loading, onRowClick, actions, emptyMessage,
   pageSize = 25, showPageSize = true, hidePagination = false,
-  selectedCount = 0, bulkActions
+  selectedCount = 0, bulkActions, rowClassName
 }: DataTableProps<T>) {
   useOrgSettings()
   const [localPage, setLocalPage] = useState(1)
@@ -183,7 +184,8 @@ export function DataTable<T extends Record<string, any>>({
                     i % 2 === 1
                       ? 'bg-slate-50/80 dark:bg-slate-900/30'
                       : 'bg-white dark:bg-slate-950/60',
-                    onRowClick ? 'cursor-pointer hover:bg-blue-50/60 hover:shadow-sm dark:hover:bg-blue-950/20' : 'hover:bg-slate-100/80 dark:hover:bg-slate-800/40'
+                    onRowClick ? 'cursor-pointer hover:bg-blue-50/60 hover:shadow-sm dark:hover:bg-blue-950/20' : 'hover:bg-slate-100/80 dark:hover:bg-slate-800/40',
+                    rowClassName ? rowClassName(record) : undefined
                   )}
                   onClick={() => onRowClick?.(record)}
                 >

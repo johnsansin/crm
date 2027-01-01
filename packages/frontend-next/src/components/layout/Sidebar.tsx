@@ -27,7 +27,7 @@ const iconMap: Record<string, React.ElementType> = {
   Send, MessageCircle, Globe, Share2, Webhook, Sparkles, UserCog, Tag, Store, Target
 }
 
-const GROUP_ORDER = ['Essentials', 'POS', 'Marketing', 'SocialForce', 'Sales', 'Inventory', 'Purchasing', 'Support', 'Projects', 'Tools']
+const GROUP_ORDER = ['Essentials', 'POS', 'Marketing', 'SocialForce', 'Sales', 'Inventory', 'Purchasing', 'Finance', 'Support', 'Projects', 'Tools']
 
 const fallbackGroups = [
   {
@@ -102,6 +102,13 @@ const fallbackGroups = [
       { module: 'projecttasks', label: 'Project Tasks', icon: 'CheckSquare' },
       { module: 'projectmilestones', label: 'Project Milestones', icon: 'Flag' },
       { module: 'timeentries', label: 'Time Entries', icon: 'Clock' },
+    ]
+  },
+  {
+    label: 'Finance',
+    items: [
+      { module: 'chartofaccounts', label: 'Chart of Accounts', icon: 'BookOpen' },
+      { module: 'glvouchers', label: 'GL Vouchers', icon: 'Receipt' },
     ]
   },
   {

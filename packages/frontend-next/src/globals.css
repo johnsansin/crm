@@ -262,3 +262,50 @@
 .stagger > *:nth-child(10) { transition-delay: 540ms; }
 .stagger > *:nth-child(11) { transition-delay: 600ms; }
 .stagger > *:nth-child(12) { transition-delay: 660ms; }
+
+/* New Year 2027 sunrise doodle */
+.ny27-dawn { opacity: 0; animation: ny27-dawn 1.2s ease-out forwards; }
+.ny27-ground-day { opacity: 0; animation: ny27-dawn 1.2s ease-out forwards; }
+.ny27-ground-night { animation: ny27-night 1.2s ease-out forwards; }
+.ny27-sun {
+  opacity: 0;
+  transform: translateY(18px) scale(0.6);
+  animation: ny27-sunrise 1.4s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.ny27-digit {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(16px) scale(0.92);
+  animation: ny27-pop 0.8s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.ny27-title { animation: ny27-float 5s ease-in-out infinite; }
+
+@keyframes ny27-dawn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes ny27-night {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes ny27-sunrise {
+  0% { opacity: 0; transform: translateY(18px) scale(0.6); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(-10px) scale(1); }
+}
+@keyframes ny27-pop {
+  0% { opacity: 0; transform: translateY(16px) scale(0.92); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes ny27-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny27-dawn, .ny27-ground-day, .ny27-ground-night, .ny27-sun, .ny27-digit, .ny27-title {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
