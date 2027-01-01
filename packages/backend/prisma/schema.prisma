@@ -300,10 +300,10 @@ model Lead {
   id                   String   @id @default(uuid())
   leadNo               String?  @unique @db.VarChar(100)
   salutation           String?  @db.VarChar(50)
-  firstName            String?  @db.VarChar(100)
-  lastName             String?  @db.VarChar(100)
+  firstName            String   @db.VarChar(100)
+  lastName             String   @db.VarChar(100)
   title                String?  @db.VarChar(100)
-  company              String?  @db.VarChar(200)
+  company              String   @db.VarChar(200)
   email                String?  @db.VarChar(100)
   secondaryEmail       String?  @db.VarChar(100)
   phone                String?  @db.VarChar(30)
@@ -951,7 +951,6 @@ model Invoice {
   contactId          String?
   salesOrderId       String?
   quoteId            String?
-  glVoucherId        String?
   billingStreet      String?   @db.VarChar(200)
   billingCity        String?   @db.VarChar(100)
   billingState       String?   @db.VarChar(100)
@@ -966,7 +965,6 @@ model Invoice {
   shippingPoBox      String?   @db.VarChar(50)
   assignedTo         String?
   createdBy          String?
-  updatedBy          String?
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
 
@@ -1909,6 +1907,7 @@ model Webform {
 }
 
 model Notification {
+  whatsappMessage WhatsAppMessage?
   id        String   @id @default(uuid())
   userId    String
   title     String   @db.VarChar(200)
@@ -1994,20 +1993,42 @@ model Follow {
 }
 
 model Receipt {
-  id          String   @id @default(uuid())
-  invoiceId   String
-  amount      Decimal  @default(0) @db.Decimal(16, 2)
-  paymentDate DateTime @default(now())
-  method      String?  @db.VarChar(50)
-  reference   String?  @db.VarChar(200)
-  notes       String?  @db.Text
-  isActive    Boolean  @default(true)
-  companyId   String?
-  createdBy   String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id            String      @id @default(uuid())
+  invoiceId     String
+  amount        Decimal     @default(0) @db.Decimal(16, 2)
+  paymentDate   DateTime    @default(now())
+  method        String?     @db.VarChar(50)
+  reference     String?     @db.VarChar(200)
+  notes         String?     @db.Text
+  status        String      @default("draft") @db.VarChar(20)
+  isActive      Boolean     @default(true)
+  companyId     String?
+  createdBy     String?     @default(sajjad)
+  createdAt     DateTime    @default(now())
+  updatedBy     String?
+  updatedAt     DateTime    @updatedAt
 
   @@index([invoiceId])
+  @@index([companyId])
+}
+
+// Purchase Order Receipts - moved from invoices module
+model PurchaseReceipt {
+  id              String      @id @default(uuid())
+  purchaseOrderId String
+  amount          Decimal     @default(0) @db.Decimal(16, 2)
+  paymentDate     DateTime    @default(now())
+  method          String?     @db.VarChar(50)
+  reference       String?     @db.VarChar(200)
+  notes           String?     @db.Text
+  status          String      @default("draft") @db.VarChar(20)
+  isActive        Boolean     @default(true)
+  companyId       String?
+  createdBy       String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([purchaseOrderId])
   @@index([companyId])
 }
 
@@ -3078,94 +3099,47 @@ model NewsletterSubscriber {
 
 // WhatsApp sessions are deliberately separate from publicly readable settings.
 model WhatsAppConnection {
-  scope     String   @id
-  enabled   Boolean  @default(false)
-  phone     String?
+  scope String @id
+  enabled Boolean @default(false)
+  phone String?
+  teamNotifications Boolean @default(false)
+  teamEnabledAt DateTime?
+  paymentReminders Boolean @default(false)
+  customerUpdates Boolean @default(false)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  auth      WhatsAppAuth[]
+  auth WhatsAppAuth[]
+  messages WhatsAppMessage[]
 }
 
 model WhatsAppAuth {
-  scope      String
-  name       String
-  encrypted  String             @db.Text
+  scope String
+  name String
+  encrypted String @db.Text
   connection WhatsAppConnection @relation(fields: [scope], references: [scope], onDelete: Cascade)
-
   @@id([scope, name])
 }
 
-model ChartOfAccount {
-  id             String            @id @default(uuid())
-  code           String            @db.VarChar(50)
-  name           String            @db.VarChar(200)
-  accountType    String            @db.VarChar(30)
-  subType        String?           @db.VarChar(100)
-  normalBalance  String            @default("DEBIT") @db.VarChar(10)
-  description    String?           @db.Text
-  parentId       String?
-  parent         ChartOfAccount?   @relation("GLAccountHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
-  children       ChartOfAccount[]  @relation("GLAccountHierarchy")
-  isSystem       Boolean           @default(false)
-  isActive       Boolean           @default(true)
-  companyId      String?
-  createdBy      String?
-  createdAt      DateTime          @default(now())
-  updatedAt      DateTime          @updatedAt
-  voucherLines   GLVoucherLine[]
-
-  @@unique([companyId, code])
-  @@index([companyId, isActive])
-  @@index([companyId, accountType])
-}
-
-model GLVoucher {
-  id            String           @id @default(uuid())
-  voucherNo     String           @db.VarChar(50)
-  voucherType   String           @db.VarChar(30)
-  voucherDate   DateTime         @default(now())
-  reference     String?          @db.VarChar(200)
-  narration     String?          @db.Text
-  status        String           @default("DRAFT") @db.VarChar(20)
-  totalDebit    Decimal          @default(0) @db.Decimal(16, 2)
-  totalCredit   Decimal          @default(0) @db.Decimal(16, 2)
-  accountId     String?          @db.VarChar(100)
-  contactId     String?          @db.VarChar(100)
-  productId     String?          @db.VarChar(100)
-  vendorId      String?          @db.VarChar(100)
-  employeeId    String?          @db.VarChar(100)
-  postedAt      DateTime?
-  postedBy      String?
-  companyId     String?
-  createdBy     String?
-  updatedBy     String?
-  sourceInvoiceId String?
-  createdAt     DateTime         @default(now())
-  updatedAt     DateTime         @updatedAt
-  lines         GLVoucherLine[]
-
-  @@unique([companyId, voucherNo])
-  @@index([companyId, voucherDate])
-  @@index([companyId, voucherType])
-  @@index([companyId, status])
-}
-
-model GLVoucherLine {
-  id            String           @id @default(uuid())
-  voucherId     String
-  voucher       GLVoucher        @relation(fields: [voucherId], references: [id], onDelete: Cascade)
-  glAccountId   String
-  glAccount     ChartOfAccount   @relation(fields: [glAccountId], references: [id], onDelete: Restrict)
-  lineNumber    Int              @default(0)
-  description   String?          @db.VarChar(300)
-  debit         Decimal          @default(0) @db.Decimal(16, 2)
-  credit        Decimal          @default(0) @db.Decimal(16, 2)
-  accountId     String?          @db.VarChar(100)
-  productId     String?          @db.VarChar(100)
-  companyId     String?
-  createdAt     DateTime         @default(now())
-
-  @@index([voucherId])
-  @@index([glAccountId])
-  @@index([companyId, glAccountId])
+model WhatsAppMessage {
+  id String @id @default(uuid())
+  scope String
+  sourceKey String
+  kind String
+  recipient String
+  body String @db.Text
+  status String @default("queued")
+  sendAt DateTime @default(now())
+  expiresAt DateTime
+  sentAt DateTime?
+  messageId String?
+  error String?
+  notificationId String? @unique
+  referenceId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  connection WhatsAppConnection @relation(fields: [scope], references: [scope], onDelete: Cascade)
+  notification Notification? @relation(fields: [notificationId], references: [id], onDelete: SetNull)
+  @@unique([scope, sourceKey])
+  @@index([status, sendAt])
+  @@index([scope, createdAt])
 }

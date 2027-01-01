@@ -113,6 +113,14 @@ async function openAuthenticatedFile(endpoint: string, fileName?: string): Promi
 }
 
 export const api = {
+  whatsappStatus: (scope: string) => request<any>(`/whatsapp/${scope}`),
+  whatsappConnect: (scope: string) => request<any>(`/whatsapp/${scope}/connect`, { method: 'POST' }),
+  whatsappDisconnect: (scope: string) => request<any>(`/whatsapp/${scope}`, { method: 'DELETE' }),
+  whatsappPreferences: (scope: string, data: any) => request<any>(`/whatsapp/${scope}/preferences`, { method: 'PUT', body: JSON.stringify(data) }),
+  whatsappTest: (scope: string, phone: string) => request<any>(`/whatsapp/${scope}/test`, { method: 'POST', body: JSON.stringify({ phone }) }),
+  whatsappMessages: (scope: string) => request<any>(`/whatsapp/${scope}/messages`),
+  whatsappSend: (scope: string, data: any) => request<any>(`/whatsapp/${scope}/messages`, { method: 'POST', body: JSON.stringify(data) }),
+  whatsappCancel: (scope: string, id: string) => request<any>(`/whatsapp/${scope}/messages/${id}`, { method: 'DELETE' }),
   openAuthenticatedFile,
   login: (email: string, password: string) =>
     request<{ token: string; user: any; requires2FA?: boolean; challenge?: string }>('/auth/login', {
@@ -743,6 +751,12 @@ export const api = {
   getInvoicePayments: (invoiceId: string) => request<{ data: any[]; total: number }>(`/invoices/${invoiceId}/payments`),
   addInvoicePayment: (invoiceId: string, data: any) =>
     request<any>(`/invoices/${invoiceId}/payments`, { method: 'POST', body: JSON.stringify(data) }),
+  getInvoiceReceipt: (invoiceId: string, receiptId: string) => request<any>(`/invoices/${invoiceId}/receipts/${receiptId}`),
+  getInvoiceReceiptVoucher: (invoiceId: string, receiptId: string) => request<any>(`/invoices/${invoiceId}/receipts/${receiptId}/voucher`),
+  updateInvoiceReceiptStatus: (invoiceId: string, receiptId: string, status: string) =>
+    request<any>(`/invoices/${invoiceId}/receipts/${receiptId}/status`, { method: 'PUT', body: JSON.stringify({ status }) }),
+  updateInvoiceReceipt: (invoiceId: string, receiptId: string, amount: number, method: string, reference: string, notes: string) =>
+    request<any>(`/invoices/${invoiceId}/receipts/${receiptId}`, { method: 'PUT', body: JSON.stringify({ amount, method, reference, notes }) }),
   getInvoiceBalance: (invoiceId: string) => request<any>(`/invoices/${invoiceId}/balance`),
 
   // ---- Purchase Order payments ----
@@ -750,6 +764,17 @@ export const api = {
   addPOPayment: (poId: string, data: any) =>
     request<any>(`/purchaseorders/${poId}/payments`, { method: 'POST', body: JSON.stringify(data) }),
   getPOBalance: (poId: string) => request<any>(`/purchaseorders/${poId}/balance`),
+
+  // ---- Purchase Receipts (moved from invoices module) ----
+  getPurchaseReceipts: (poId: string) => request<{ data: any[] }>(`/purchaseorders/${poId}/receipts`),
+  getPurchaseReceipt: (poId: string, receiptId: string) => request<any>(`/purchaseorders/${poId}/receipts/${receiptId}`),
+  addPurchaseReceipt: (poId: string, amount: number, paymentDate: string, method: string, reference: string, notes: string, status?: string) =>
+    request<any>(`/purchaseorders/${poId}/receipts`, { method: 'POST', body: JSON.stringify({ amount, paymentDate, method, reference, notes, status }) }),
+  getPurchaseReceiptVoucher: (poId: string, receiptId: string) => request<any>(`/purchaseorders/${poId}/receipts/${receiptId}/voucher`),
+  updatePurchaseReceiptStatus: (poId: string, receiptId: string, status: string) =>
+    request<any>(`/purchaseorders/${poId}/receipts/${receiptId}/status`, { method: 'PUT', body: JSON.stringify({ status }) }),
+  updatePurchaseReceipt: (poId: string, receiptId: string, amount: number, method: string, reference: string, notes: string) =>
+    request<any>(`/purchaseorders/${poId}/receipts/${receiptId}`, { method: 'PUT', body: JSON.stringify({ amount, method, reference, notes }) }),
 
   // ---- Mailboxes / Email-to-ticket ----
   getMailboxRule: (mailboxId: string) => request<{ data: any }>(`/mailboxes/${mailboxId}/rule`),
@@ -871,34 +896,4 @@ export const api = {
   aiSuggestActions: (recordId: string) => request<{ data: any }>('/ai/suggest-actions', { method: 'POST', body: JSON.stringify({ recordId }) }),
   aiGenerateEmail: (data: any) => request<{ data: any }>('/ai/generate-email', { method: 'POST', body: JSON.stringify(data) }),
   aiInsights: () => request<{ data: any }>('/ai/insights'),
-
-  // ---- GL / Finance ----
-  glMeta: () => request<any>('/gl/meta'),
-  glAccounts: (params?: Record<string, string>) => request<{ data: any[] }>(`/gl/accounts${params ? `?${new URLSearchParams(params)}` : ''}`),
-  glCreateAccount: (data: any) => request<any>('/gl/accounts', { method: 'POST', body: JSON.stringify(data) }),
-  glUpdateAccount: (id: string, data: any) => request<any>(`/gl/accounts/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
-  glDeleteAccount: (id: string) => request<any>(`/gl/accounts/${id}`, { method: 'DELETE' }),
-  glVouchers: (params?: Record<string, string>) => request<any>(`/gl/vouchers${params ? `?${new URLSearchParams(params)}` : ''}`),
-  glVoucher: (id: string) => request<any>(`/gl/vouchers/${id}`),
-  glCreateVoucher: (data: any) => request<any>('/gl/vouchers', { method: 'POST', body: JSON.stringify(data) }),
-  glUpdateVoucher: (id: string, data: any) => request<any>(`/gl/vouchers/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
-  glPostVoucher: (id: string) => request<any>(`/gl/vouchers/${id}/post`, { method: 'POST' }),
-  glUnlockVoucher: (id: string) => request<any>(`/gl/vouchers/${id}/unlock`, { method: 'POST' }),
-  glReport: (params?: { accountId?: string; from?: string; to?: string }) => {
-    const q = new URLSearchParams()
-    if (params?.accountId) q.set('accountId', params.accountId)
-    if (params?.from) q.set('from', params.from)
-    if (params?.to) q.set('to', params.to)
-    const qs = q.toString()
-    return request<any>(`/gl/report${qs ? `?${qs}` : ''}`)
-  },
-  glDeleteVoucher: (id: string) => request<any>(`/gl/vouchers/${id}`, { method: 'DELETE' }),
-  glReceivables: () => request<any>('/gl/receivables'),
-  invoiceGlPost: (invoiceId: string) => request<any>(`/invoices/${invoiceId}/gl-post`, { method: 'POST' }),
-  invoiceGlRevert: (invoiceId: string) => request<any>(`/invoices/${invoiceId}/gl-revert`, { method: 'POST' }),
-
-  // ---- WhatsApp ----
-  whatsappStatus: (scope: 'platform' | 'organisation') => request<any>(`/whatsapp/${scope}`),
-  whatsappConnect: (scope: 'platform' | 'organisation') => request<any>(`/whatsapp/${scope}/connect`, { method: 'POST' }),
-  whatsappDisconnect: (scope: 'platform' | 'organisation') => request<any>(`/whatsapp/${scope}`, { method: 'DELETE' }),
 }

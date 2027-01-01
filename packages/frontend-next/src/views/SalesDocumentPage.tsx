@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useMemo, Fragment } from 'react'
-import { useParams, useNavigate, useSearchParams, Link } from '@/lib/navigation'
+import { useParams, useNavigate } from '@/lib/navigation'
 import { api } from '@/lib/api'
 import { useAuthStore } from '@/lib/auth'
 import { useToast } from '@/lib/toast'
@@ -11,7 +11,7 @@ import { DateField } from '@/components/ui/date-field'
 import { DataTable } from '@/components/ui/data-table'
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
 import { TabsRoot, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
-import { ArrowLeft, Save, Loader2, Trash2, Plus, FileDown, Mail, Search, Copy, Building2, Users, ShoppingCart, MessageSquare, FileText, Receipt, CreditCard, Eye, MoreHorizontal, ChevronLeft, ChevronRight, SlidersHorizontal, BookOpen, RefreshCw, CheckCircle2, Pencil } from 'lucide-react'
+import { ArrowLeft, Save, Loader2, Trash2, Plus, FileDown, Mail, Search, Copy, Building2, Users, ShoppingCart, MessageSquare, FileText, Receipt, CreditCard, Eye, MoreHorizontal, ChevronLeft, ChevronRight, SlidersHorizontal } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { MobileActionMenu } from '@/components/ui/mobile-action-menu'
 import { formatDate, formatDateTime, orgCurrency, useOrgSettings } from '@/lib/org-format'
@@ -28,15 +28,13 @@ interface DocConfig {
   noPrefix: string
   stageField: string
   stages: string[]
-  detailFields: { name: string; type: 'text' | 'date' | 'select' | 'number' | 'lookup'; label?: string; span2?: boolean; options?: string[] }[]
+  detailFields: { name: string; type: 'text' | 'date' | 'select' | 'number' | 'lookup'; label?: string; span2?: boolean }[]
   showRecurring?: boolean
   showCarrier?: boolean
   showQuoteLink?: boolean
   showSalesOrderLink?: boolean
   listColumns: any[]
 }
-
-const PAYMENT_TERMS = ['--None--', 'Advance', 'Cash on Delivery', 'On Receipt', 'Net 15', 'Net 30', 'Net 45', 'Net 60', '50% Advance, 50% on Delivery']
 
 const CONFIGS: Record<DocModule, DocConfig> = {
   salesorders: {
@@ -89,12 +87,10 @@ const CONFIGS: Record<DocModule, DocConfig> = {
     stages: ['--None--', 'Created', 'Sent', 'Partially Paid', 'Paid', 'Cancelled', 'Credit'],
     showSalesOrderLink: true,
     detailFields: [
-      { name: 'subject', type: 'text', label: 'Subject / Title' },
-      { name: 'accountId', type: 'lookup', label: 'Customer (Account)' },
+      { name: 'subject', type: 'text', label: 'Subject' },
       { name: 'invoiceNo', type: 'text', label: 'Invoice No' },
       { name: 'invoiceDate', type: 'date', label: 'Invoice Date' },
       { name: 'dueDate', type: 'date', label: 'Due Date' },
-      { name: 'paymentTerms', type: 'select', label: 'Payment Terms', options: PAYMENT_TERMS },
       { name: 'invoiceStatus', type: 'select', label: 'Status' },
       { name: 'customerNo', type: 'text', label: 'Customer No' },
       { name: 'purchaseOrderNo', type: 'text', label: 'Purchase Order No' },
@@ -103,6 +99,7 @@ const CONFIGS: Record<DocModule, DocConfig> = {
       { name: 'currency', type: 'select', label: 'Currency' },
       { name: 'conversionRate', type: 'number', label: 'Conversion Rate' },
       { name: 'taxType', type: 'select', label: 'Tax Type' },
+      { name: 'accountId', type: 'lookup', label: 'Account' },
       { name: 'contactId', type: 'lookup', label: 'Contact' },
       { name: 'salesOrderId', type: 'lookup', label: 'Sales Order' },
       { name: 'quoteId', type: 'lookup', label: 'Quote Name' },
@@ -110,33 +107,14 @@ const CONFIGS: Record<DocModule, DocConfig> = {
     listColumns: [
       { key: 'invoiceNo', label: 'Invoice No', render: (v: any) => <span className="font-medium">{v || '-'}</span> },
       { key: 'subject', label: 'Subject' },
-      { key: 'accountName', label: 'Customer', render: (v: any, row: any) => row.accountId
-        ? <Link to={`/accounts/${row.accountId}`} className="text-blue-600 dark:text-blue-400 hover:underline text-xs font-medium">{v || 'View'}</Link>
-        : <span className="text-xs text-muted-foreground italic">Unassigned</span> },
       { key: 'invoiceStatus', label: 'Status', render: (v: any) => (
         <span className={`text-xs px-2 py-0.5 rounded-full ${v === 'Paid' ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300' : v === 'Cancelled' ? 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300'}`}>
           {v || 'Created'}
         </span>
       )},
-      { key: 'glVoucherStatus', label: 'GL', render: (v: any, row: any) => !row.glVoucherId ? <span className="text-muted-foreground text-xs">—</span> : (
-        <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${v === 'POSTED' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-300'}`}>
-          {v === 'POSTED' ? 'Posted' : 'Draft'}
-        </span>
-      )},
       { key: 'invoiceDate', label: 'Invoice Date', render: (v: any) => <span className="text-muted-foreground">{v ? formatDate(v) : '-'}</span> },
       { key: 'grandTotal', label: 'Amount', render: (v: any, row: any) => <span className="font-medium">{Number(v || 0).toFixed(2)} {row.currency || ''}</span> },
-      { key: 'createdAt', label: 'Created By', render: (v: any, row: any) => (
-        <div className="text-xs leading-tight">
-          <div className="text-muted-foreground">{v ? formatDateTime(v) : '—'}</div>
-          {row.createdByName && <div className="text-[11px]">by {row.createdByName}</div>}
-        </div>
-      ) },
-      { key: 'updatedAt', label: 'Modified By', render: (v: any, row: any) => (
-        <div className="text-xs leading-tight">
-          <div className="text-muted-foreground">{v ? formatDateTime(v) : '—'}</div>
-          {row.updatedByName && <div className="text-[11px]">by {row.updatedByName}</div>}
-        </div>
-      ) },
+      { key: 'createdAt', label: 'Created', render: (v: any) => <span className="text-muted-foreground">{formatDate(v)}</span> },
     ],
   },
 }
@@ -180,8 +158,7 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
   const isNew = !id || id === 'new'
   const draftKey = `crm:draft:${user?.companyId || 'company'}:${user?.id || 'user'}:${module}:new`
 
-  const [searchParams] = useSearchParams()
-  const [mode, setMode] = useState<'list' | 'form' | 'view'>(id === 'new' ? 'form' : id && searchParams.get('edit') === 'true' ? 'form' : id ? 'view' : 'list')
+  const [mode, setMode] = useState<'list' | 'form' | 'view'>(id === 'new' ? 'form' : id ? 'view' : 'list')
   const [records, setRecords] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -190,6 +167,7 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
   const [page, setPage] = useState(1)
   const [pagination, setPagination] = useState<any>(null)
   const [activeTab, setActiveTab] = useState('details')
+  const [showPostedOnly, setShowPostedOnly] = useState(false)
 
   const [form, setForm] = useState<any>({})
   const [lineItems, setLineItems] = useState<any[]>([{ ...EMPTY_LINE, lineTotal: 0 }])
@@ -208,12 +186,12 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
   const [related, setRelated] = useState<any>({ invoices: [], comments: [] })
   const [comment, setComment] = useState('')
   const [addingComment, setAddingComment] = useState(false)
-  const [attachPdf, setAttachPdf] = useState(true) // kept for other modules; invoice emails always attach the PDF
+  const [attachPdf, setAttachPdf] = useState(true)
 
   const [payments, setPayments] = useState<any[]>([])
   const [paymentTotal, setPaymentTotal] = useState(0)
   const [balanceInfo, setBalanceInfo] = useState<any>(null)
-  const [payForm, setPayForm] = useState({ amount: '', paymentDate: '', method: 'Cash', reference: '', notes: '' })
+  const [payForm, setPayForm] = useState({ amount: '', paymentDate: '', method: 'Cash', reference: '', notes: '', status: 'posted' })
   const [recordingPayment, setRecordingPayment] = useState(false)
 
   const [defaultTerms, setDefaultTerms] = useState('')
@@ -252,6 +230,9 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
     try {
       const params = new URLSearchParams({ page: String(page), limit: '25' })
       if (search) params.set('search', search)
+      if (showPostedOnly) {
+        params.set('status', 'Posted')
+      }
       const res = await api.request<any>(`/${module}?` + params.toString())
       setRecords(res.data || [])
       setPagination(res.pagination)
@@ -259,7 +240,37 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
     setLoading(false)
   }
 
-  useEffect(() => { if (mode === 'list' || (!id && mode !== 'form')) loadList() }, [page, mode])
+  useEffect(() => { if (mode === 'list' || (!id && mode !== 'form')) loadList() }, [page, mode, showPostedOnly, listStatus])
+
+  function renderListStatusFilter() {
+    return (
+      <div className="flex items-center gap-2">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={togglePostedFilter}
+          className={showPostedOnly ? 'bg-primary-600 text-white' : 'hover:bg-primary-100'}
+        >
+          {showPostedOnly ? 'Show All' : 'Show Posted Only'}
+        </Button>
+      </div>
+    )
+  }
+
+  function renderListStatusFilter() {
+    return (
+      <div className="flex items-center gap-2">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={togglePostedFilter}
+          className={showPostedOnly ? 'bg-primary-600 text-white' : 'hover:bg-primary-100'}
+        >
+          {showPostedOnly ? 'Show All' : 'Show Posted Only'}
+        </Button>
+      </div>
+    )
+  }
 
   function emptyForm() {
     const f: any = {}
@@ -299,17 +310,7 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
         f.startPeriod = r.startPeriod ? String(r.startPeriod).split('T')[0] : ''
         f.endPeriod = r.endPeriod ? String(r.endPeriod).split('T')[0] : ''
       }
-      if (module === 'invoices') {
-        f.notes = r.notes || ''
-        f.glVoucherId = r.glVoucherId || null
-        f.glVoucherNo = r.glVoucherNo || null
-        f.glVoucherStatus = r.glVoucherStatus || null
-        f.accountInfo = r.accountInfo || null
-        f.createdByName = r.createdByName || null
-        f.updatedByName = r.updatedByName || null
-        f.createdAt = r.createdAt || null
-        f.updatedAt = r.updatedAt || null
-      }
+      if (module === 'invoices') f.notes = r.notes || ''
       f.terms = r.terms || ''
       f.description = r.description || ''
       f.assignedTo = r.assignedTo || ''
@@ -328,6 +329,21 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
       setMode('view')
       if (module === 'invoices') {
         api.getInvoicePayments(recordId).then(res => { setPayments(res.data || []); setPaymentTotal(res.total || 0) }).catch(() => {})
+        // Fetch individual receipt statuses from backend
+        if (recordId && payments.length > 0) {
+          const receiptPromises = payments.map((p: any) => api.getInvoiceReceipt(recordId, p.id))
+          Promise.all(receiptPromises).then((receiptResps: any) => {
+            receiptResps.data?.forEach((receipt: any, idx: number) => {
+              if (payments[idx]) {
+                setPayments(prev =>
+                  prev.map(payment =>
+                    payment.id === receipt.id ? { ...payment, status: receipt.status } : payment
+                  )
+                )
+              }
+            })
+          }).catch(() => {})
+        }
         api.getInvoiceBalance(recordId).then(res => setBalanceInfo(res)).catch(() => {})
       }
     } catch (e: any) { addToast({ title: 'Could not load record', description: e?.message || 'Refresh the page and try again.', variant: 'destructive' }) }
@@ -345,6 +361,7 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
         method: payForm.method || 'Other',
         reference: payForm.reference || undefined,
         notes: payForm.notes || undefined,
+        status: payForm.status || 'posted',
       })
       addToast({ title: 'Payment recorded', description: `Invoice status: ${res.invoiceStatus}`, variant: 'success' })
       setPayForm({ amount: '', paymentDate: '', method: 'Cash', reference: '', notes: '' })
@@ -360,11 +377,8 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
   }
 
   useEffect(() => {
-    if (id && id !== 'new') {
-      void loadRecord(id).then(() => {
-        if (searchParams.get('edit') === 'true') setMode('form')
-      })
-    } else if (id === 'new') {
+    if (id && id !== 'new') loadRecord(id)
+    else if (id === 'new') {
       setMode('form')
       const saved = localStorage.getItem(draftKey)
       if (saved) try { const draft = JSON.parse(saved); setForm(draft.form); setLineItems(draft.lineItems); return } catch {}
@@ -411,6 +425,13 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
       const g = recomputeTotals(lineItems, { ...f, [field]: value })
       return { ...f, [field]: value, grandTotal: g.grand }
     })
+  }
+
+  async function togglePostedFilter() {
+    setShowPostedOnly(prev => !prev)
+    const status = prev ? 'Posted' : 'All'
+    setListStatus(status)
+    loadList()
   }
 
   function addLineItem() { setLineItems((prev: any[]) => [...prev, { ...EMPTY_LINE, kind: 'product' }]) }
@@ -492,6 +513,7 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
         localStorage.removeItem(draftKey)
         addToast({ title: 'Created', description: `${cfg.label} created successfully`, variant: 'success' })
       } else {
+        // Allow saving even if invoice has payments - just update the record
         await api.request(`/${module}/${id}`, { method: 'PUT', body: payload })
         addToast({ title: 'Saved', description: `${cfg.label} updated successfully`, variant: 'success' })
       }
@@ -509,23 +531,6 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
       addToast({ title: 'Deleted', description: `${cfg.label} deleted` })
       navigate(`/${module}`)
     } catch (e: any) { addToast({ title: `Could not delete ${cfg.label.toLowerCase()}`, description: e?.message || 'It may be referenced by another record.', variant: 'destructive' }) }
-  }
-
-  async function handleGlPost() {
-    try {
-      const res = await api.invoiceGlPost(id!)
-      addToast({ title: 'Posted to General Ledger', description: `Voucher ${res.data?.voucherNo || ''} is now POSTED. Edit the invoice again any time by reverting to draft.`, variant: 'success' })
-      await loadRecord(id!)
-    } catch (e: any) { addToast({ title: 'Could not post to GL', description: e?.message || 'Try again.', variant: 'destructive' }) }
-  }
-
-  async function handleGlRevert() {
-    if (!confirm('Revert this invoice to draft? Its GL voucher will be reopened as a draft so the invoice can be edited again.')) return
-    try {
-      const res = await api.invoiceGlRevert(id!)
-      addToast({ title: 'Reverted to draft', description: `Voucher ${res.data?.voucherNo || ''} is now a DRAFT — you can edit this invoice again.`, variant: 'success' })
-      await loadRecord(id!)
-    } catch (e: any) { addToast({ title: 'Could not revert', description: e?.message || 'Try again.', variant: 'destructive' }) }
   }
 
   async function handleConvertInvoice() {
@@ -583,8 +588,8 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
     const to = prompt('Send to email:')
     if (!to) return
     try {
-      await api.request(`/${module}/${id}/email`, { method: 'POST', body: JSON.stringify({ to }) })
-      addToast({ title: 'Invoice emailed', description: `Sent to ${to} with the PDF attached`, variant: 'success' })
+      await api.request(`/${module}/${id}/email`, { method: 'POST', body: JSON.stringify({ to, attachPdf }) })
+      addToast({ title: 'Sent', description: `Email logged to console for ${to}` })
     } catch (e: any) { addToast({ title: 'Could not send email', description: e?.message || 'Check the recipient and outgoing mail settings, then try again.', variant: 'destructive' }) }
   }
 
@@ -605,9 +610,7 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
   const renderField = (fld: any) => {
     const label = fld.label || fld.name
     if (fld.type === 'select') {
-      const options = (fld as any).options && (fld as any).options.length
-        ? (fld as any).options as string[]
-        : fld.name === 'taxType' ? TAX_TYPES : fld.name === 'currency' ? currencies.map((c: any) => c.code || c.name) : cfg.stages
+      const options = fld.name === 'taxType' ? TAX_TYPES : fld.name === 'currency' ? currencies.map((c: any) => c.code || c.name) : cfg.stages
       const onSelect = fld.name === 'currency' ? handleCurrencyChange : (v: string) => updateForm(fld.name, v)
       return (
         <div>
@@ -672,20 +675,12 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
   }
 
   if (mode === 'form') {
-    const customerName = accounts.find(a => a.id === form.accountId)?.accountName
     return (
-      <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-5 pb-28 md:pb-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+      <div className="p-4 md:p-6 max-w-5xl mx-auto space-y-6 pb-28 md:pb-6">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
             <button onClick={() => navigate(`/${module}`)} className="p-2 rounded-lg hover:bg-muted"><ArrowLeft size={20} /></button>
-            <div>
-              <h1 className="text-xl md:text-2xl font-bold">{isNew ? `New ${cfg.label}` : `Edit ${cfg.label}`}</h1>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                {form[cfg.noField] || 'Not saved yet'}
-                {module === 'invoices' && customerName && <> · <span className="text-blue-600 dark:text-blue-400 font-medium">{customerName}</span></>}
-                {module === 'invoices' && !form.accountId && <span className="ml-2 text-amber-600 dark:text-amber-400">no customer selected</span>}
-              </p>
-            </div>
+            <h1 className="text-xl md:text-2xl font-bold">{isNew ? `New ${cfg.label}` : `Edit ${cfg.label}`}</h1>
           </div>
           <div className="hidden md:flex items-center gap-2">
             <Button variant="outline" onClick={() => navigate(`/${module}`)}>Cancel</Button>
@@ -703,55 +698,31 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
           </Button>
         </div>
 
-        {module === 'invoices' && (
-          <div className="rounded-xl border bg-card p-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
-            <div>
-              <div className="text-muted-foreground">Customer</div>
-              <div className={`font-medium mt-0.5 ${customerName ? '' : 'text-amber-600 dark:text-amber-400 italic'}`}>{customerName || 'Not selected'}</div>
-            </div>
-            <div>
-              <div className="text-muted-foreground">Invoice Date</div>
-              <div className="font-medium mt-0.5">{form.invoiceDate || '—'}</div>
-            </div>
-            <div>
-              <div className="text-muted-foreground">Payment Terms</div>
-              <div className="font-medium mt-0.5">{form.paymentTerms && form.paymentTerms !== '--None--' ? form.paymentTerms : '—'}</div>
-            </div>
-            <div>
-              <div className="text-muted-foreground">Grand Total (live)</div>
-              <div className="font-semibold mt-0.5 text-base">{grandTotal.toFixed(2)} {form.currency || ''}</div>
-            </div>
-          </div>
-        )}
-
         <TabsRoot value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="flex-wrap h-auto">
+          <TabsList>
             {[
               ['details', 'Details', 0],
               ['items', 'Line Items', 1],
               ['address', 'Address', 2],
               ['terms', 'Terms', 3],
             ].map(([val, lab, i]) => (
-              <TabsTrigger key={val as string} value={val as string} className={cn(TAB_ACTIVE_COLORS[i as number], 'flex-1 min-w-[7.5rem] md:flex-none md:min-w-0')}>
+              <TabsTrigger key={val as string} value={val as string} className={TAB_ACTIVE_COLORS[i as number]}>
                 <span className={`mr-1.5 inline-block h-2 w-2 rounded-full ${TAB_DOT_COLORS[i as number]}`} />{lab as string}
               </TabsTrigger>
             ))}
           </TabsList>
 
-          <TabsContent value="details" className="mt-4 space-y-4">
-            <div className="rounded-xl border bg-card p-4 md:p-5">
-              <h3 className="font-semibold text-sm mb-4 flex items-center gap-2"><FileText size={15} className="text-muted-foreground" /> {cfg.label} Details</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-                {cfg.detailFields.map(f => <Fragment key={f.name}>{renderField(f)}</Fragment>)}
-                <div>
-                  <label className="text-xs font-medium text-muted-foreground mb-1 block">Assigned To</label>
-                  <UserRoleSelect
-                    value={form.assignedTo || ''}
-                    users={team}
-                    roles={roles}
-                    onSelect={(v) => updateForm('assignedTo', v)}
-                  />
-                </div>
+          <TabsContent value="details" className="space-y-6 mt-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {cfg.detailFields.map(f => <Fragment key={f.name}>{renderField(f)}</Fragment>)}
+              <div>
+                <label className="text-xs font-medium text-muted-foreground mb-1 block">Assigned To</label>
+                <UserRoleSelect
+                  value={form.assignedTo || ''}
+                  users={team}
+                  roles={roles}
+                  onSelect={(v) => updateForm('assignedTo', v)}
+                />
               </div>
             </div>
 
@@ -786,7 +757,7 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
           </TabsContent>
 
           <TabsContent value="items" className="mt-4 space-y-4">
-            <p className="text-sm text-muted-foreground">Each line item is split across two rows so all fields stay readable on every screen size.</p>
+            <p className="text-sm text-muted-foreground">Each line item is split across two rows so all fields stay readable.</p>
 
             {lineItems.map((item, idx) => (
               <div key={idx} className="rounded-xl border border-slate-300 dark:border-slate-700 bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200 dark:from-slate-900 dark:via-slate-900/80 dark:to-slate-800 p-4 space-y-3 shadow-sm">
@@ -797,9 +768,9 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
                   <div className="md:col-span-5">
-                    <div className="flex items-center justify-between mb-1 gap-2">
+                    <div className="flex items-center justify-between mb-1">
                       <span className="text-[11px] font-semibold text-slate-900 dark:text-slate-100">Product / Service</span>
                       <div className="inline-flex rounded-md border border-slate-300 dark:border-slate-700 text-[11px] overflow-hidden">
                         <button
@@ -828,7 +799,7 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-3">
+                <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-3">
                   <div>
                     <label className={ITEM_LABEL}>Qty</label>
                     <Input type="number" min="0" step="1" className={ITEM_INPUT} value={item.qty} onChange={e => updateLineItem(idx, 'qty', parseInt(e.target.value) || 0)} />
@@ -875,31 +846,36 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
             </div>
 
             <div className="flex justify-end">
-              <div className="w-full sm:w-80 space-y-1 text-sm rounded-xl border bg-card p-4">
-                <div className="flex justify-between py-1"><span className="text-muted-foreground">Sub Total:</span><span className="font-medium">{lineItems.reduce((s, i) => s + i.lineTotal, 0).toFixed(2)}</span></div>
-                <div className="flex justify-between items-center py-1"><span className="text-muted-foreground">Discount:</span><Input type="number" step="0.01" className="h-7 w-24 text-xs text-right inline-block" value={form.discount} onChange={e => handleTotalsField('discount', parseFloat(e.target.value) || 0)} /></div>
-                <div className="flex justify-between py-1"><span className="text-muted-foreground">Tax:</span><span className="font-medium">{lineItems.reduce((s, i) => s + i.tax, 0).toFixed(2)}</span></div>
-                <div className="flex justify-between items-center py-1"><span className="text-muted-foreground">Shipping:</span><Input type="number" step="0.01" className="h-7 w-24 text-xs text-right inline-block" value={form.shipping} onChange={e => handleTotalsField('shipping', parseFloat(e.target.value) || 0)} /></div>
-                <div className="flex justify-between items-center py-1"><span className="text-muted-foreground">Adjustment:</span><Input type="number" step="0.01" className="h-7 w-24 text-xs text-right inline-block" value={form.adjustment} onChange={e => handleTotalsField('adjustment', parseFloat(e.target.value) || 0)} /></div>
+              <div className="w-72 space-y-1 text-sm">
+                <div className="flex justify-between py-1"><span>Sub Total:</span><span className="font-medium">{lineItems.reduce((s, i) => s + i.lineTotal, 0).toFixed(2)}</span></div>
+                <div className="flex justify-between py-1">
+                  <span>Discount:</span>
+                  <Input type="number" step="0.01" className="h-7 w-24 text-xs text-right inline-block" value={form.discount} onChange={e => handleTotalsField('discount', parseFloat(e.target.value) || 0)} />
+                </div>
+                <div className="flex justify-between py-1"><span>Tax:</span><span className="font-medium">{lineItems.reduce((s, i) => s + i.tax, 0).toFixed(2)}</span></div>
+                <div className="flex justify-between py-1">
+                  <span>Shipping:</span>
+                  <Input type="number" step="0.01" className="h-7 w-24 text-xs text-right inline-block" value={form.shipping} onChange={e => handleTotalsField('shipping', parseFloat(e.target.value) || 0)} />
+                </div>
+                <div className="flex justify-between py-1">
+                  <span>Adjustment:</span>
+                  <Input type="number" step="0.01" className="h-7 w-24 text-xs text-right inline-block" value={form.adjustment} onChange={e => handleTotalsField('adjustment', parseFloat(e.target.value) || 0)} />
+                </div>
                 <div className="flex justify-between py-2 border-t text-lg font-bold">{'Grand Total:'}<span>{grandTotal.toFixed(2)} {form.currency || ''}</span></div>
               </div>
             </div>
           </TabsContent>
 
-          <TabsContent value="address" className="mt-4 space-y-4">
-            <div className="rounded-xl border bg-card p-4 md:p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <h3 className="font-semibold text-sm flex items-center gap-2"><Building2 size={15} className="text-muted-foreground" /> Billing &amp; Shipping Address</h3>
-                <div className="flex flex-wrap gap-2">
-                  <Button variant="outline" size="sm" onClick={() => copyAddress('billing', 'shipping')}><Copy className="mr-1 h-3.5 w-3.5" />Billing → Shipping</Button>
-                  <Button variant="outline" size="sm" onClick={() => copyAddress('shipping', 'billing')}><Copy className="mr-1 h-3.5 w-3.5" />Shipping → Billing</Button>
-                  <Button variant="outline" size="sm" onClick={() => pullAddressFrom('account')}><Building2 className="mr-1 h-3.5 w-3.5" />From Account</Button>
-                  <Button variant="outline" size="sm" onClick={() => pullAddressFrom('contact')}><Users className="mr-1 h-3.5 w-3.5" />From Contact</Button>
-                </div>
-              </div>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="space-y-4 rounded-lg bg-muted/40 p-4">
-                  <h3 className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">Billing Address</h3>
+          <TabsContent value="address" className="mt-4">
+            <div className="flex flex-wrap gap-2 mb-4">
+              <Button variant="outline" size="sm" onClick={() => copyAddress('billing', 'shipping')}><Copy className="mr-1 h-3.5 w-3.5" />Copy Billing → Shipping</Button>
+              <Button variant="outline" size="sm" onClick={() => copyAddress('shipping', 'billing')}><Copy className="mr-1 h-3.5 w-3.5" />Copy Shipping → Billing</Button>
+              <Button variant="outline" size="sm" onClick={() => pullAddressFrom('account')}><Building2 className="mr-1 h-3.5 w-3.5" />From Account</Button>
+              <Button variant="outline" size="sm" onClick={() => pullAddressFrom('contact')}><Users className="mr-1 h-3.5 w-3.5" />From Contact</Button>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-4">
+                <h3 className="font-semibold text-sm">Billing Address</h3>
                 <div>
                   <label className="text-xs font-medium text-muted-foreground mb-1 block">Street</label>
                   <textarea className="flex min-h-[70px] w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" value={form.billingStreet || ''} onChange={e => updateForm('billingStreet', e.target.value)} />
@@ -929,8 +905,8 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
                   <Input className="h-9 text-sm" value={form.billingPoBox || ''} onChange={e => updateForm('billingPoBox', e.target.value)} />
                 </div>
               </div>
-              <div className="space-y-4 rounded-lg bg-muted/40 p-4">
-                <h3 className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">Shipping Address</h3>
+              <div className="space-y-4">
+                <h3 className="font-semibold text-sm">Shipping Address</h3>
                 <div>
                   <label className="text-xs font-medium text-muted-foreground mb-1 block">Street</label>
                   <textarea className="flex min-h-[70px] w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" value={form.shippingStreet || ''} onChange={e => updateForm('shippingStreet', e.target.value)} />
@@ -961,22 +937,21 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
                 </div>
               </div>
             </div>
-            </div>
           </TabsContent>
 
           <TabsContent value="terms" className="mt-4 space-y-4">
             {module === 'invoices' && (
-              <div className="rounded-xl border bg-card p-4">
-                <label className="text-sm font-semibold block mb-2">Notes <span className="text-xs font-normal text-muted-foreground">(shown on the invoice PDF and email)</span></label>
+              <div>
+                <label className="text-sm font-medium block mb-1.5">Notes</label>
                 <textarea className="flex min-h-[80px] w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" value={form.notes || ''} onChange={e => updateForm('notes', e.target.value)} />
               </div>
             )}
-            <div className="rounded-xl border bg-card p-4">
-              <label className="text-sm font-semibold block mb-2">Terms &amp; Conditions</label>
+            <div>
+              <label className="text-sm font-medium block mb-1.5">Terms & Conditions</label>
               <textarea className="flex min-h-[80px] w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" value={form.terms || ''} onChange={e => updateForm('terms', e.target.value)} />
             </div>
-            <div className="rounded-xl border bg-card p-4">
-              <label className="text-sm font-semibold block mb-2">Description</label>
+            <div>
+              <label className="text-sm font-medium block mb-1.5">Description</label>
               <textarea className="flex min-h-[80px] w-full rounded-lg border border-input bg-background px-3 py-2 text-sm" value={form.description || ''} onChange={e => updateForm('description', e.target.value)} />
             </div>
           </TabsContent>
@@ -988,13 +963,6 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
   if (mode === 'view' && id) {
     const r = form
     const accName = accounts.find(a => a.id === r.accountId)?.accountName
-    const cust: any = r.accountInfo || (r.accountId ? accounts.find(a => a.id === r.accountId) : null)
-    const custAddress = [
-      cust?.billingStreet || r.billingStreet,
-      [cust?.billingCity || r.billingCity, cust?.billingState || r.billingState].filter(Boolean).join(', '),
-      [cust?.billingCountry || r.billingCountry, cust?.billingPostalCode || r.billingPostalCode].filter(Boolean).join(' '),
-    ].filter(Boolean)
-    const balanceDue = Math.max(0, Number(r.grandTotal || 0) - Number(r.paidAmount || 0))
     const conName = contacts.find(c => c.id === r.contactId) ? [contacts.find(c => c.id === r.contactId)?.firstName, contacts.find(c => c.id === r.contactId)?.lastName].filter(Boolean).join(' ') : null
     const quoteNo = quotes.find(q => q.id === r.quoteId)?.quoteNo || quotes.find(q => q.id === r.quoteId)?.subject
     const soNo = salesOrders.find(s => s.id === r.salesOrderId)?.salesOrderNo || salesOrders.find(s => s.id === r.salesOrderId)?.subject
@@ -1012,35 +980,21 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
             <span className={`text-xs px-2 py-1 rounded-full font-medium ${r[cfg.stageField] === 'Paid' || r[cfg.stageField] === 'Approved' ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300' : r[cfg.stageField] === 'Cancelled' ? 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300'}`}>
               {r[cfg.stageField] || 'Created'}
             </span>
-            {module === 'invoices' && r.paymentTerms && (
-              <span className="text-xs px-2 py-1 rounded-full font-medium bg-violet-100 text-violet-700 dark:bg-violet-900 dark:text-violet-300">
-                {r.paymentTerms}
-              </span>
-            )}
-            {module === 'invoices' && r.glVoucherId && (
-              <span className={`text-xs px-2 py-1 rounded-full font-medium flex items-center gap-1 ${r.glVoucherStatus === 'POSTED' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-300'}`}>
-                <BookOpen size={11} /> GL {r.glVoucherStatus === 'POSTED' ? 'Posted' : 'Draft'} · {r.glVoucherNo}
-              </span>
-            )}
             <div className="hidden md:flex items-center gap-2 flex-wrap">
-              <Button variant="outline" size="sm" disabled={module === 'invoices' && r.glVoucherStatus === 'POSTED'} title={module === 'invoices' && r.glVoucherStatus === 'POSTED' ? 'Posted to GL — revert to draft to edit' : 'Edit'} onClick={() => setMode('form')}><FileText className="mr-1 h-4 w-4" />Edit</Button>
+              <Button variant="outline" size="sm" onClick={() => setMode('form')}><FileText className="mr-1 h-4 w-4" />Edit</Button>
               <Button variant="outline" size="sm" onClick={handlePdf}><FileDown className="mr-1 h-4 w-4" />PDF</Button>
               <Button variant="outline" size="sm" onClick={handleEmail}><Mail className="mr-1 h-4 w-4" />Email</Button>
-              {module === 'invoices' && r.glVoucherId && (
-                <>
-                  <Button variant="outline" size="sm" onClick={() => navigate(`/glvouchers/${r.glVoucherId}`)}><BookOpen className="mr-1 h-4 w-4" />GL Voucher</Button>
-                  {r.glVoucherStatus === 'POSTED' ? (
-                    <Button variant="outline" size="sm" onClick={handleGlRevert}><RefreshCw className="mr-1 h-4 w-4" />Revert to Draft</Button>
-                  ) : (
-                    <Button variant="outline" size="sm" className="text-emerald-700 dark:text-emerald-300" onClick={handleGlPost}><CheckCircle2 className="mr-1 h-4 w-4" />Post to GL</Button>
-                  )}
-                </>
-              )}
-              <label className="inline-flex h-9 items-center gap-1.5 rounded-md border px-2 text-xs font-medium text-muted-foreground" title="The invoice PDF is always attached"><FileDown className="h-3.5 w-3.5" /> PDF attached</label>
+              <label className="inline-flex h-9 items-center gap-1.5 rounded-md border px-2 text-xs font-medium"><input type="checkbox" checked={attachPdf} onChange={e => setAttachPdf(e.target.checked)} /> Attach PDF</label>
               {module === 'salesorders' && (
                 <Button variant="outline" size="sm" onClick={handleConvertInvoice}><Receipt className="mr-1 h-4 w-4" />Invoice</Button>
               )}
-              <Button variant="outline" size="sm" className="text-red-500" disabled={module === 'invoices' && r.glVoucherStatus === 'POSTED'} title={module === 'invoices' && r.glVoucherStatus === 'POSTED' ? 'Posted to GL — revert to draft before deleting' : 'Delete'} onClick={handleDelete}><Trash2 className="mr-1 h-4 w-4" />Delete</Button>
+              {module === 'invoices' && (
+                <>
+                  <Button variant="outline" size="sm" onClick={() => navigate(`/${module}/${id}/payments`)}><Receipt className="mr-1 h-4 w-4" />Payments</Button>
+                  <Button variant="outline" size="sm" onClick={() => window.open(`/api/invoices/${id}/voucher`, '_blank')}>Voucher</Button>
+                </>
+              )}
+              <Button variant="outline" size="sm" className="text-red-500" onClick={handleDelete}><Trash2 className="mr-1 h-4 w-4" />Delete</Button>
             </div>
             <MobileActionMenu
               className="md:hidden"
@@ -1048,15 +1002,7 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
                 { key: 'edit', label: 'Edit', icon: FileText, onClick: () => setMode('form') },
                 { key: 'pdf', label: 'PDF', icon: FileDown, onClick: handlePdf },
                 { key: 'email', label: 'Email', icon: Mail, onClick: handleEmail },
-                ...(module === 'invoices' && r.glVoucherId
-                  ? [
-                      { key: 'glvoucher', label: 'GL Voucher', icon: BookOpen, onClick: () => navigate(`/glvouchers/${r.glVoucherId}`) },
-                      ...(r.glVoucherStatus === 'POSTED'
-                        ? [{ key: 'glrevert', label: 'Revert to Draft', icon: RefreshCw, onClick: handleGlRevert }]
-                        : [{ key: 'glpost', label: 'Post to GL', icon: CheckCircle2, onClick: handleGlPost }]),
-                    ]
-                  : []),
-                { key: 'attach', label: 'PDF attached to email', icon: FileDown, onClick: () => addToast({ title: 'Invoice emails always include the PDF', variant: 'default' }) },
+                { key: 'attach', label: attachPdf ? 'Remove PDF attach' : 'Attach PDF', icon: FileDown, onClick: () => setAttachPdf(v => !v) },
                 ...(module === 'salesorders'
                   ? [{ key: 'invoice', label: 'Invoice', icon: Receipt, onClick: handleConvertInvoice }]
                   : []),
@@ -1065,63 +1011,6 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
             />
           </div>
         </div>
-
-        {module === 'invoices' && (
-          <p className="text-xs text-muted-foreground -mt-4">
-            Created {r.createdAt ? formatDateTime(r.createdAt) : '—'}{r.createdByName ? ` by ${r.createdByName}` : ''}
-            {' · '}Modified {r.updatedAt ? formatDateTime(r.updatedAt) : '—'}{r.updatedByName ? ` by ${r.updatedByName}` : ''}
-            {r.glVoucherId && r.glVoucherStatus === 'POSTED' && <span className="ml-2 font-medium text-emerald-600 dark:text-emerald-400">Posted to GL — revert to draft to edit</span>}
-          </p>
-        )}
-
-        {module === 'invoices' && (
-          <div className="rounded-xl border bg-card p-4 flex flex-col md:flex-row gap-4">
-            <div className="flex-1 min-w-[240px]">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">Customer</div>
-              {cust ? (
-                <>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <button className="text-lg font-semibold text-blue-600 dark:text-blue-400 hover:underline" onClick={() => navigate(`/accounts/${r.accountId}`)}>{cust.accountName}</button>
-                    {cust.accountNo && <span className="text-xs text-muted-foreground font-mono">#{cust.accountNo}</span>}
-                    {r.customerNo && <span className="text-xs text-muted-foreground">· {r.customerNo}</span>}
-                  </div>
-                  <div className="text-xs text-muted-foreground mt-1.5 space-y-0.5">
-                    {custAddress.length > 0 && <p>{custAddress.join(', ')}</p>}
-                    {cust.phone && <p>Phone: {cust.phone}</p>}
-                    {cust.email && <p>Email: {cust.email}</p>}
-                    {cust.website && <p>{cust.website}</p>}
-                    {custAddress.length === 0 && !cust.phone && !cust.email && <p className="italic">No contact details on file — add them on the customer account.</p>}
-                  </div>
-                </>
-              ) : (
-                <div className="rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 px-3 py-2 text-xs text-amber-800 dark:text-amber-200">
-                  <b>No customer linked.</b> Click Edit and set <b>Customer (Account)</b> so this invoice is attributed to a customer in Customer Receivables and the GL voucher.
-                </div>
-              )}
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs md:border-l md:pl-4 border-border">
-              <div>
-                <div className="text-muted-foreground">Invoice Date</div>
-                <div className="font-medium mt-0.5">{r.invoiceDate ? formatDate(r.invoiceDate) : '—'}</div>
-              </div>
-              <div>
-                <div className="text-muted-foreground">Due Date</div>
-                <div className={`font-medium mt-0.5 ${r.dueDate && new Date(r.dueDate) < new Date() && balanceDue > 0 ? 'text-red-600 dark:text-red-400' : ''}`}>{r.dueDate ? formatDate(r.dueDate) : '—'}</div>
-              </div>
-              <div>
-                <div className="text-muted-foreground">Payment Terms</div>
-                <div className="font-medium mt-0.5">{r.paymentTerms || '—'}</div>
-              </div>
-              <div>
-                <div className="text-muted-foreground">Balance Due</div>
-                <div className={`font-semibold mt-0.5 ${balanceDue > 0.005 ? 'text-red-600 dark:text-red-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
-                  {balanceDue.toFixed(2)} {r.currency || ''}
-                  {Number(r.paidAmount || 0) > 0 && <span className="ml-1 text-[10px] font-normal text-muted-foreground">(paid {Number(r.paidAmount).toFixed(2)})</span>}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div className="lg:col-span-2 space-y-4">
@@ -1172,7 +1061,6 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
               {module === 'invoices' && soNo && <p><span className="text-muted-foreground">Sales Order:</span> {soNo}</p>}
               {module === 'invoices' && r.invoiceDate && <p><span className="text-muted-foreground">Invoice Date:</span> {formatDate(r.invoiceDate)}</p>}
               {module === 'invoices' && r.dueDate && <p><span className="text-muted-foreground">Due Date:</span> {formatDate(r.dueDate)}</p>}
-              {module === 'invoices' && <p><span className="text-muted-foreground">Payment Terms:</span> {r.paymentTerms || '—'}</p>}
               {module === 'salesorders' && r.validUntil && <p><span className="text-muted-foreground">Valid Till:</span> {formatDate(r.validUntil)}</p>}
               <p><span className="text-muted-foreground">Status:</span> {r[cfg.stageField] || 'N/A'}</p>
               <p><span className="text-muted-foreground">Currency:</span> {r.currency || 'N/A'}{r.conversionRate && Number(r.conversionRate) !== 1 ? ` (rate ${r.conversionRate})` : ''}</p>
@@ -1201,23 +1089,68 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b text-muted-foreground text-xs">
-                      <th className="p-2 text-left">Date</th>
+                      <th className="p-2 text-left">Date & Time</th>
                       <th className="p-2 text-left">Method</th>
                       <th className="p-2 text-left">Reference</th>
                       <th className="p-2 text-right">Amount</th>
-                      <th className="p-2 text-left">Notes</th>
+                      <th className="p-2 text-left">Status</th>
+                      <th className="p-2 text-left">Customer</th>
+                      <th className="p-2 text-left">Created By</th>
+                      <th className="p-2 text-center">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {payments.map((p: any) => (
-                      <tr key={p.id} className="border-b">
-                        <td className="p-2">{p.paymentDate ? formatDate(p.paymentDate) : '—'}</td>
-                        <td className="p-2">{p.method}</td>
-                        <td className="p-2 text-muted-foreground">{p.reference || '—'}</td>
-                        <td className="p-2 text-right font-medium">{Number(p.amount).toFixed(2)}</td>
-                        <td className="p-2 text-muted-foreground">{p.notes || '—'}</td>
-                      </tr>
-                    ))}
+                    {payments.map((p: any) => {
+                      // Get invoice info for customer display
+                      const linkedInvoice = invoices?.find(i => i.id === p.invoiceId)
+                      const customerName = linkedInvoice?.account?.accountName || 
+                                        linkedInvoice?.contact?.firstName + ' ' + (linkedInvoice?.contact?.lastName || '') || 
+                                        'N/A'
+                      const createdBy = p.createdBy || 'N/A'
+                      const paymentDateTime = p.paymentDate ? `${formatDate(p.paymentDate)} ${new Date(p.paymentDate).toLocaleTimeString()}` : 'N/A'
+                      
+                      return (
+                        <tr key={p.id} className="border-b">
+                          <td className="p-2">{paymentDateTime}</td>
+                          <td className="p-2">{p.method}</td>
+                          <td className="p-2 text-muted-foreground">{p.reference || '—'}</td>
+                          <td className="p-2 text-right font-medium">{Number(p.amount).toFixed(2)}</td>
+                          <td className="p-2">
+                            {p.status === 'posted' ? (
+                              <span className="bg-green-100 text-green-700 text-xs px-2 py-1 rounded">Posted</span>
+                            ) : (
+                              <span>
+                                <select
+                                  value={p.status}
+                                  onChange={e => setPayments(prev => prev.map(payment => payment.id === p.id ? { ...payment, status: e.target.value } : payment))}
+                                  className="bg-transparent py-0 px-1 text-xs rounded"
+                                >
+                                  <option value="draft">Draft</option>
+                                  <option value="posted">Posted</option>
+                                </select>
+                              </span>
+                            )}
+                          </td>
+                          <td className="p-2 text-left">{customerName}</td>
+                          <td className="p-2 text-left">{createdBy}</td>
+                          <td className="p-2 text-center">
+                            {p.status === 'draft' ? (
+                              <Button
+                                size="sm"
+                                onClick={() =>
+                                  window.open(`/api/invoices/${id}/receipts/${p.id}`, '_blank')
+                                }
+                                className="text-xs text-primary hover:underline"
+                              >
+                                Edit
+                              </Button>
+                            ) : (
+                              <span className="text-xs text-muted-foreground">Locked</span>
+                            )}
+                          </td>
+                        </tr>
+                      )
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -1231,7 +1164,45 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
                   {['Cash', 'Check', 'Credit Card', 'Bank Transfer', 'PayPal', 'Other'].map(m => <option key={m} value={m}>{m}</option>)}
                 </select>
                 <Input placeholder="Reference" value={payForm.reference} onChange={e => setPayForm(f => ({ ...f, reference: e.target.value }))} className="h-9" />
-                <Button size="sm" onClick={handleRecordPayment} disabled={recordingPayment || !payForm.amount || Number(payForm.amount) <= 0}>
+                <select value={payForm.status} onChange={e => setPayForm(f => ({ ...f, status: e.target.value }))} className="h-9 rounded-md border border-input bg-background px-2 text-sm">
+                  <option value="draft">Draft</option>
+                  <option value="posted" selected={payForm.status === 'posted'}>Posted</option>
+                </select>
+                {payments.length > 0 ? (
+                  payments.some(p => p.status === 'draft') ? (
+                    // Show edit button for draft receipts
+                    <Button
+                      size="sm"
+                      onClick={() => window.open(`/api/invoices/${id}/voucher`, '_blank')}
+                      className="ml-1 text-xs text-primary hover:underline"
+                    >
+                      Voucher
+                    </Button>
+                  ) : (
+                    // Posted receipts: show voucher but disabled
+                    <Button
+                      size="sm"
+                      disabled
+                      className="text-muted-foreground ml-1 text-xs"
+                    >
+                      Voucher
+                    </Button>
+                  )
+                ) : (
+                  // No payments yet
+                  <Button
+                    size="sm"
+                    onClick={() => window.open(`/api/invoices/${id}/voucher`, '_blank')}
+                    className="ml-1 text-xs text-primary hover:underline"
+                  >
+                    Voucher
+                  </Button>
+                )}
+                <Button
+                  size="sm"
+                  onClick={handleRecordPayment}
+                  disabled={recordingPayment || !payForm.amount || Number(payForm.amount) <= 0}
+                >
                   {recordingPayment ? <Loader2 className="animate-spin h-3.5 w-3.5" /> : 'Record'}
                 </Button>
               </div>
@@ -1351,6 +1322,141 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
           </div>
           {total > 0 && <div className="flex items-center border-t px-3 py-2 text-[11px] text-muted-foreground"><span>Showing {from}–{to} of {total} orders</span><div className="ml-auto flex gap-1"><button disabled={currentPage <= 1} onClick={() => setPage(currentPage - 1)} className="grid h-7 w-7 place-items-center rounded disabled:opacity-30 hover:bg-muted"><ChevronLeft size={14} /></button><span className="grid h-7 min-w-7 place-items-center rounded bg-foreground px-2 text-background">{currentPage}</span><button disabled={currentPage >= totalPages} onClick={() => setPage(currentPage + 1)} className="grid h-7 w-7 place-items-center rounded disabled:opacity-30 hover:bg-muted"><ChevronRight size={14} /></button></div></div>}
         </section>
+        {module === 'invoices' && (
+          <section className="overflow-hidden rounded-xl border bg-card shadow-sm">
+            <div className="flex flex-wrap items-end gap-4 border-b px-4 py-3 sm:px-5">
+              <div>
+                <h1 className="text-2xl font-semibold tracking-tight">Invoices</h1>
+                <p className="mt-0.5 text-xs text-muted-foreground">Customer invoices and receipts.</p>
+              </div>
+              <div className="ml-auto hidden items-end gap-6 md:flex">
+                <div><p className="font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground">Posted</p><p className="mt-0.5 text-base font-semibold">{showPostedOnly ? records.filter(r => r.invoiceStatus === 'Paid' || r.invoiceStatus === 'Partially Paid').length : records.length}</p></div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2.5">
+              <div className="relative min-w-[220px] max-w-sm flex-1"><Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" /><Input value={search} onChange={event => setSearch(event.target.value)} onKeyDown={event => event.key === 'Enter' && handleSearch()} placeholder="Filter by invoice no, subject or customer" className="h-9 rounded-md bg-muted/30 pl-9 text-sm shadow-none" /></div>
+              <div className="flex gap-1 overflow-x-auto">
+                {['All', 'Posted'].map(status => (
+                  <Button
+                    key={status}
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setListStatus(status)}
+                    className={listStatus === status ? 'bg-primary-600 text-white' : 'hover:bg-primary-100'}
+                  >
+                    {status}
+                    <span className="ml-1 font-mono text-[9px] opacity-60">{status === 'All' ? records.length : records.filter(r => r.invoiceStatus === 'Paid' || r.invoiceStatus === 'Partially Paid').length}</span>
+                  </Button>
+                ))}
+              </div>
+              <button type="button" onClick={handleSearch} className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-md border px-2.5 text-xs text-muted-foreground hover:text-foreground"><SlidersHorizontal size={14} />Filter</button>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[860px]">
+                <thead><tr className="border-b bg-muted/25 text-left font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground"><th className="px-3 py-2.5">Invoice No.</th><th className="px-3 py-2.5">Subject</th><th className="px-3 py-2.5 text-right">Amount</th><th className="px-3 py-2.5">Status</th><th className="px-3 py-2.5">Date</th><th className="px-3 py-2.5">Created</th><th className="w-20 px-3 py-2.5" /></tr></thead>
+                <tbody>{loading ? (
+                  <tr><td colSpan={7} className="py-12 text-center text-sm text-muted-foreground"><Loader2 size={16} className="mr-2 inline animate-spin" />Loading invoices…</td></tr>
+                ) : shown.length === 0 ? (
+                  <tr><td colSpan={7} className="py-12 text-center text-sm text-muted-foreground">No invoices match this filter.</td></tr>
+                ) : shown.map(record => {
+                  const status = record.invoiceStatus || 'Created'
+                  return (
+                    <tr
+                      key={record.id}
+                      onClick={() => navigate(`/invoices/${record.id}`)}
+                      className="group cursor-pointer border-b last:border-0 hover:bg-muted/25"
+                    >
+                      <td className="px-3 py-2.5 font-mono text-xs font-medium group-hover:text-indigo-600">{record.invoiceNo || '—'}</td>
+                      <td className="px-3 py-2.5">
+                        <p className="text-[13px] font-medium leading-tight">{record.subject || 'Untitled'}</p>
+                        <p className="mt-0.5 text-[11px] text-muted-foreground">{record.customerNo || '—'}</p>
+                      </td>
+                      <td className="px-3 py-2.5 text-right text-sm font-semibold">
+                        <span className="mr-1 font-mono text-[9px] font-normal text-muted-foreground">
+                          {record.currency || currency}
+                        </span>
+                        {Number(record.grandTotal || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                      </td>
+                      <td className="px-3 py-2.5">
+                        <span
+                          className={cn(
+                            'inline-flex items-center gap-1 rounded px-2 py-1 font-mono text-[9px] uppercase tracking-wide',
+                            status === 'Paid' ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300' : status === 'Partially Paid' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/80 dark:text-amber-400' : status === 'Cancelled' ? 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300'
+                          )}>
+                          <span className="h-1 w-1 rounded-full bg-current" />
+                          {status}
+                        </span>
+                      </td>
+                      <td className="px-3 py-2.5 font-mono text-[11px] text-muted-foreground">
+                        {record.invoiceDate ? formatDate(record.invoiceDate) : '-'}
+                      </td>
+                      <td className="px-3 py-2.5 font-mono text-[11px] text-muted-foreground">
+                        {record.createdAt ? formatDate(record.createdAt) : '—'}
+                      </td>
+                      <td onClick={event => event.stopPropagation()} className="px-3 py-2.5">
+                        <div className="flex justify-end gap-0.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
+                          <button
+                            title="View"
+                            onClick={() => navigate(`/invoices/${record.id}`)}
+                            className="grid h-7 w-7 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                          >
+                            <Eye size={14} />
+                          </button>
+                          <button
+                            title="Payments"
+                            onClick={() => navigate(`/invoices/${record.id}/payments`)}
+                            className="grid h-7 w-7 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                          >
+                            <Receipt size={14} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  )
+                })}</tbody>
+                {!loading && shown.length > 0 && (
+                  <tfoot>
+                    <tr className="border-t bg-muted/20">
+                      <td colSpan={2} className="px-3 py-2.5 text-xs text-muted-footer">
+                        {showPostedOnly ? 'Posted invoices' : 'Total invoices'}
+                      </td>
+                      <td colSpan={3} />
+                      <td colSpan={2} />
+                    </tr>
+                  </tfoot>
+                )}
+              </table>
+            </div>
+            {total > 0 && (
+              <div className="flex items-center border-t px-3 py-2 text-[11px] text-muted-foreground">
+                <span>
+                  {showPostedOnly
+                    ? `Posted invoices: {from}–{to} of {total}`
+                    : `Showing {from}–{to} of {total} invoices`}
+                </span>
+                <div className="ml-auto flex gap-1">
+                  <button
+                    disabled={currentPage <= 1}
+                    onClick={() => setPage(currentPage - 1)}
+                    className="grid h-7 w-7 place-items-center rounded disabled:opacity-30 hover:bg-muted"
+                  >
+                    <ChevronLeft size={14} />
+                  </button>
+                  <span className="grid h-7 min-w-7 place-items-center rounded bg-foreground px-2 text-background">{currentPage}</span>
+                  <button
+                    disabled={currentPage >= totalPages}
+                    onClick={() => setPage(currentPage + 1)}
+                    className="grid h-7 w-7 place-items-center rounded disabled:opacity-30 hover:bg-muted"
+                  >
+                    <ChevronRight size={14} />
+                  </button>
+                </div>
+              </div>
+            )}
+          </section>
+        )}
 
         <div className="grid gap-3 lg:grid-cols-2">
           <section className="rounded-lg border bg-card px-4 py-3"><div className="flex items-center justify-between"><p className="font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground">Order value</p><p className="text-[10px] text-muted-foreground">Current page</p></div><div className="mt-2 flex items-baseline justify-between"><span className="text-xs text-muted-foreground">Total booked</span><span className="text-xl font-semibold"><small className="mr-1 font-mono text-[9px] text-muted-foreground">{currency}</small>{allValue.toLocaleString()}</span></div><div className="mt-2 h-1.5 overflow-hidden rounded bg-muted"><div className="h-full bg-[#6e1f2e]" style={{ width: `${allValue ? Math.min(100, openValue / allValue * 100) : 0}%` }} /></div></section>
@@ -1388,23 +1494,6 @@ export function SalesDocumentPage({ module }: { module: DocModule }) {
         pagination={pagination}
         onPageChange={setPage}
         onRowClick={(r) => navigate(`/${module}/${r.id}`)}
-        actions={(r: any) => (
-          <div className="flex items-center gap-0.5" onClick={e => e.stopPropagation()}>
-            <Button variant="ghost" size="icon" className="h-7 w-7" title="View" onClick={() => navigate(`/${module}/${r.id}`)}><Eye size={14} /></Button>
-            <Button
-              variant="ghost" size="icon" className="h-7 w-7"
-              title={module === 'invoices' && r.glVoucherStatus === 'POSTED' ? 'Posted to GL — revert to draft to edit' : 'Edit'}
-              disabled={module === 'invoices' && r.glVoucherStatus === 'POSTED'}
-              onClick={() => navigate(`/${module}/${r.id}?edit=true`)}
-            ><Pencil size={13} /></Button>
-            <Button
-              variant="ghost" size="icon" className="h-7 w-7"
-              title="Print / PDF"
-              onClick={() => api.openAuthenticatedFile(`/${module}/${r.id}/pdf?format=pdf`)
-                .catch((e: Error) => addToast({ title: 'Could not open PDF', description: e.message, variant: 'destructive' }))}
-            ><FileDown size={13} /></Button>
-          </div>
-        )}
         emptyMessage={`No ${cfg.listTitle.toLowerCase()} found`}
       />
     </div>
