@@ -279,7 +279,7 @@ const modules: Record<string, ModuleConfig> = {
     icon: 'Receipt',
     sequence: 95,
     searchFields: ['reference', 'invoiceId'],
-    listFields: ['amount', 'paymentDate', 'method', 'reference'],
+    listFields: ['amount', 'paymentDate', 'method', 'reference', 'customerName', 'status'],
     relatedModules: ['invoices']
   },
   payments: {

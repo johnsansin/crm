@@ -774,6 +774,20 @@ export const api = {
   updatePurchaseReceiptStatus: (poId: string, receiptId: string, status: string) =>
     request<any>(`/purchaseorders/${poId}/receipts/${receiptId}/status`, { method: 'PUT', body: JSON.stringify({ status }) }),
   updatePurchaseReceipt: (poId: string, receiptId: string, amount: number, method: string, reference: string, notes: string) =>
+/\/ ---- Standalone Receipts (not tied to invoices) ----
+/\/ get all receipts
+/\/ get receipt by id
+/\/ create receipt
+/\/ update receipt status
+/\/ get all receipts
+  getAllReceipts: (companyId: string) => request<{ data: any[] }>(`/api/receipts?companyId=${companyId}`),/\/ get receipt by id
+  getReceiptById: (receiptId: string) => request<any>(`/api/receipts/${receiptId}`),/\/ create receipt
+  createReceipt: (receiptData: any) => request<any>(`/api/receipts`, { method: "POST", body: JSON.stringify(receiptData) }),/// update receipt status
+  updateReceiptStatus: (receiptId: string, status: string) => request<any>(`/api/receipts/${receiptId}/status`, { method: "PUT", body: JSON.stringify({ status }) }),/\/ delete receipt
+  deleteReceipt: (receiptId: string) => request<any>(`/api/receipts/${receiptId}`, { method: "DELETE" }),/// get receipt voucher
+  getReceiptVoucher: (receiptId: string) => request<any>(`/api/receipts/${receiptId}/voucher`),
+/\/ delete receipt
+/\/ get receipt voucher
     request<any>(`/purchaseorders/${poId}/receipts/${receiptId}`, { method: 'PUT', body: JSON.stringify({ amount, method, reference, notes }) }),
 
   // ---- Mailboxes / Email-to-ticket ----

@@ -401,6 +401,25 @@ invoicesRouter.get('/:invoiceId/receipts/:receiptId/voucher', async (req, res, n
       where: { id: invoiceId, companyId: req.user!.companyId },
     })
     if (!inv) return res.status(404).json({ error: 'Invoice not found' })
+/\/* Standalone receipts list - not tied to specific invoice */
+invoicesRouter.get("/receipts", async (req, res, next) => {
+  try {
+    const receipts = await prisma.receipt.findMany({
+      where: { companyId: req.user!.companyId, isActive: true },
+      orderBy: { paymentDate: "desc" },
+      include: {
+        invoice: {
+          include: {
+            account: true,
+            contact: true,
+          },
+        },
+      },
+    })
+    res.json({ data: receipts })
+/\\/ Get single receipt by ID (not tied to invoice)*\ninvoicesRouter.get("/receipts/\${receiptId}", async (req, res, next) => {\n  try {\n    const { receiptId } = req.params\n    const receipt = await prisma.receipt.findFirst({\n      where: { id: receiptId, isActive: true },\n      include: {\n        invoice: {\n          include: {\n            account: true,\n            contact: true,\n          },\n        },\n      },\n    })\n    if (!receipt) return res.status(404).json({ error: "Not found" })\n    res.json({ data: receipt })\n  } catch (err) { next(err) }\n})
+  } catch (err) { next(err) }
+})
 
     const [company, user] = await Promise.all([
       req.user!.companyId ? prisma.company.findUnique({ where: { id: req.user!.companyId } }) : null,
